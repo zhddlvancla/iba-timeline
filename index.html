@@ -3840,7 +3840,7 @@ html.lecture .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, 
   .mode-glitch{display:none}
 }
 </style>
-<link rel="stylesheet" href="tablet.css?v=20261109"/>
+<link rel="stylesheet" href="tablet.css?v=20261130"/>
 <link rel="stylesheet" href="globe.css?v=20261117"/>
 <script src="globe.js?v=20261127"></script>
 <script src="iba-globe-records.js?v=20261127"></script>
@@ -36179,6 +36179,26 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
       if (e.target.closest(MAP[i][0])) { window.DENDRO_AUDIO.sfx(MAP[i][1]); return; }
     }
   }, true);                                      // capture — stopPropagation에도 동작
+})();
+</script>
+<script>
+/* 태블릿: 기록줄기 머리줄(.canvas__header)이 접혀 높아지면 그 아래 끝 위치를 .main의 --tl-head-bottom으로 알려 준다 (tablet.css .detail) */
+(function () {
+  if (!window.ResizeObserver) return;
+  var seen = null, queued = false;
+  function update() {
+    queued = false;
+    var h = document.querySelector('.canvas__header'), main = h && h.closest('.main');
+    if (!main) return;
+    var v = Math.round(h.getBoundingClientRect().bottom - main.getBoundingClientRect().top) + 'px';
+    if (main.style.getPropertyValue('--tl-head-bottom') !== v) main.style.setProperty('--tl-head-bottom', v);
+  }
+  var ro = new ResizeObserver(update);
+  new MutationObserver(function () {
+    var h = document.querySelector('.canvas__header');
+    if (h && h !== seen) { if (seen) ro.unobserve(seen); seen = h; ro.observe(h); }
+    if (h && !queued) { queued = true; requestAnimationFrame(update); }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
 </script>
 </body>
