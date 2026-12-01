@@ -102,6 +102,9 @@ def _ser(notes, comment):
     if not secs: return "notes: { sections: [] }"
     out = ["notes: {" + comment, "      sections: ["]
     for i, s in enumerate(secs):
+        if 'body' in s and 'list' not in s:   # 문단형 섹션 { head, body }
+            out.append(' ' * 8 + "{ head: %s, body: %s }" % (_q(s['head']), _q(s['body'])) + (',' if i < len(secs) - 1 else ''))
+            continue
         h = ("{ head: %s, list: [" % _q(s['head'])) if 'head' in s else "{ list: ["
         lines = [' ' * 10 + _item(x) for x in s.get('list', [])]
         out.append(' ' * 8 + h + ('\n' + ',\n'.join(lines) if lines else ''))
@@ -122,7 +125,7 @@ def _bounds(txt, node):
 
 def _flat2(notes):
     for s in notes['sections']:
-        for x in s.get('list', []):
+        for x in s.get('list', []) or []:
             if isinstance(x, dict) and x.get('sub'):
                 out = []
                 for y in x['sub']:
