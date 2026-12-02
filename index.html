@@ -4198,10 +4198,12 @@ html.lecture .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, 
   var bcCur = null;          // 관내 방송(V-BC) — 하단 띠와 따로, 지부 패널 아래 방송 칸에만 뜬다
   var bcVoiceTimer = null;
   var voiceEnabled = true, voiceAudio = null, voiceQueue = [];
+  var VOICE_VER = '20261126';   // 2026-11-26 높이·크기 통일본
   var VOICE_DIR = { 'V-BC':'웹사이트%20반영%20소스/관내%20음성' };   // 관내 방송 음성 폴더
   function voicePath(id) {
     var m = /^(V-[A-Z]+)-\d+$/.exec(id || '');
-    return m && VOICE_DIR[m[1]] ? VOICE_DIR[m[1]] + '/' + id + '.mp3' : null;
+    // 음성 파일을 다시 만들면 VOICE_VER를 올려 브라우저에 남은 옛 음성을 쓰지 않게 한다.
+    return m && VOICE_DIR[m[1]] ? VOICE_DIR[m[1]] + '/' + id + '.mp3?v=' + VOICE_VER : null;
   }
   function playVoice(line) {
     if (!voiceEnabled || !line) return;
@@ -5743,6 +5745,8 @@ RS / 7세기 서가
 너머의 집 안에 나타나는 **존재**다. 몸이 읽을 수 없는 글자로 빽빽이 덮여 있다. 어느 시대의 문자도 아니어서, 적혀 있어도 기록이 되지 않는다.
 제1원리에 따르면 기록되지 않은 것은 인지되지 않는다. 아그라폰은 적히지 않았는데도 집 안에서 움직인다. **집의 법칙으로 설명되지 않는다.**
 
+![원형 열람실 한가운데, 바닥까지 끌리는 읽을 수 없는 글자로 덮인 긴 형체의 뒷모습](../../웹사이트%20반영%20소스/이미지/archive/agraphon-sighting.webp "도판 · 아그라폰")
+
 실제로 본 구성원은 많지 않다. 어디서 나타나는지 알 수 없다. **제1호 사건** 때 처음 발견되었을 뿐이다.
 
 ### 하는 일
@@ -7181,6 +7185,7 @@ VESTIGIUM v2.4 · 최종 갱신 1987
     function attr(t) { return esc(t).replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
     var dimensions = {
       'iba-public-building.webp': [1535, 1024],
+      'agraphon-sighting.webp': [1402, 1122],
       'archive-exterior-london.webp': [1670, 942],
       'archive-exterior-new-york.webp': [1672, 941],
       'archive-exterior-ankara.webp': [1670, 942],

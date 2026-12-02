@@ -28,6 +28,7 @@
 | archive | archive-exterior-moscow.webp | 제07장 · 모스크바 외관 기록 B-11-05 |
 | archive | archive-exterior-beijing.webp | 제07장 · 베이징 외관 기록 B-11-04 |
 | archive | archive-exterior-cape-town.webp | 제07장 · 케이프타운 외관 기록 B-11-10 |
+| archive | agraphon-sighting.webp | 제07장 · 아그라폰 |
 | archive | AR-1949-001.jpg | 제07장 · 서고 외관 두 측량 |
 | archive | FS-1952-000.jpg | 제08장 · 제0열람실 |
 
