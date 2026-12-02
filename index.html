@@ -76,7 +76,8 @@ body::before{
   background:repeating-linear-gradient(0deg,
     rgba(0,0,0,0) 0 2px,
     rgba(0,0,0,.18) 2px 3px);
-  mix-blend-mode:multiply;
+  /* mix-blend-mode:multiply 제거(2026-12-02) — 검은 반투명 줄은 multiply와 normal 결과가 수학적으로 같다((1-a)·바탕).
+     화면 전체를 덮는 혼합 모드 층이 기록줄기가 움직일 때마다 화면 전체를 다시 합성하게 해 아이패드에서 끊겼다. */
 }
 /* CRT vignette */
 body::after{
@@ -2037,7 +2038,7 @@ html.tl-tight.lecture .subnav.subnav--tracks{display:none}
 .sync-dialog::before{
   content:'';position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(0deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.20) 2px 3px);
-  z-index:6;mix-blend-mode:multiply;
+  z-index:6;   /* 검은 줄: multiply와 같은 결과라 혼합 모드를 쓰지 않는다 */
 }
 .sync-dialog::after{
   content:'';position:absolute;inset:0;pointer-events:none;
@@ -2743,7 +2744,7 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
 .sync-mapwrap--google::before{
   content:'';position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(0deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.16) 2px 3px);
-  mix-blend-mode:multiply;z-index:2;
+  z-index:2;   /* 검은 줄: multiply와 같은 결과라 혼합 모드를 쓰지 않는다 */
 }
 .sync-mapwrap--google::after{
   content:'';position:absolute;inset:0;pointer-events:none;
@@ -3192,7 +3193,7 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
 .briefing-view .bf-body::before{
   content:'';position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(0deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.18) 2px 3px);
-  mix-blend-mode:multiply;
+  /* 검은 줄: multiply와 같은 결과라 혼합 모드를 쓰지 않는다 */
 }
 
 /* IBA 관리국 내부판 인장 — 규정 좌측 (구 VESTIGIA 자리) */
@@ -3849,7 +3850,7 @@ html.lecture .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, 
   .mode-glitch{display:none}
 }
 </style>
-<link rel="stylesheet" href="tablet.css?v=20261202b"/>
+<link rel="stylesheet" href="tablet.css?v=20261202c"/>
 <link rel="stylesheet" href="globe.css?v=20261117"/>
 <script src="globe.js?v=20261127"></script>
 <script src="iba-globe-records.js?v=20261127"></script>

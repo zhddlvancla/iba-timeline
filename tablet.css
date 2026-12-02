@@ -237,6 +237,8 @@
 @media (min-width:700px) and (pointer:coarse) {
   .subnav.subnav--tracks{display:none}
   .tl-viewport{touch-action:pinch-zoom}   /* 한 손가락 이동은 모두 기록줄기 끌기로 — 브라우저가 세로 이동으로 가로채 끌기가 끊기지 않게 */
+  .tl-inner{text-shadow:none}   /* 본문 전체에 물려받는 1px 옅은 빛 번짐 — 새로 드러나는 노드 이름표 천여 개를 그릴 때마다 부담. 각자 정한 강조 빛은 그대로 */
+  body{background-attachment:scroll}   /* 페이지가 고정이라 겉모습 같음 */
   .app.timeline-root{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;min-height:0;overflow:hidden}
   .app .main{flex:1 1 auto;min-height:0;padding:6px 8px;gap:6px}
   /* 상단바 한 줄: 휘장·IBA·기구명 / 접속 구분 / DISTORTION·조작·음량 */

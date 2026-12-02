@@ -80,6 +80,7 @@ Related: [timeline-labels-always-visible](timeline-labels-always-visible.md)
     2) 화면 밖 컬링(주 입력이 손가락인 화면만): 화면 앞뒤 한 폭+400px 바깥의 노드·이름표·지시선·눈금은 `.tl-off`(display:none). 요소의 인라인 left/width로 계산하고, 폭이 CSS로 정해지는 축 선은 보일 때 잰 폭을 기억한다. 렌더마다 다시 색인한다.
     3) 노드·이름표·지시선의 등장 애니메이션(forwards)이 끝나면 `.tl-viewport--settled`로 애니메이션을 떼고 마지막 모습을 `!important`로 고정한다(겉모습 동일 — 1952개 요소 비교 차이 0). 끝난 애니메이션 2천여 개가 남아 있던 것을 없앴다. 깜박임·맥박이 있는 `.is-glitching`·`.is-alwayslit`·`.is-risk`는 제외.
     - 검증(모사): 고대~현대 다섯 시대에서 화면 안 요소가 숨겨진 경우 0, 한 번 밀기 동안 긴 프레임(100ms 이상) 0(이전 333·217ms). PC 끌기·휠·화살표·시대 이동·노드 선택·배율·줄기 포커스 정상.
+  - 사용자 기기: 아이패드 미니 6세대(구형 아님). 양방향 모두 끊긴다는 보고로 화면 전체 합성 부담을 뺐다: 화면 전체를 덮는 주사선 층(`body::before`)과 기록 열람·지도·맹세 화면 주사선의 `mix-blend-mode:multiply` 제거(검은 반투명 줄은 multiply와 normal이 같은 결과), 아이패드에서 `.tl-inner`의 물려받은 1px 빛 번짐(text-shadow) 제거, body 배경 `fixed` 해제.
   - 검증(크기 모사 + 같은 규칙 주입, 실제 기기 아님): 가로 1024×768·1180×820·1366×1024, 세로 768×1024·820×1180·1024×1366에서 페이지·기록줄기 세로 스크롤 0. 1024×768에서 한국·서구 포커스와 근대 화면도 0. PC 화면은 상단 패널 유지 확인.
 - 2026-10-10: the era name next to ▸ RECORD STREAM (`.canvas__era`) is a button. It opens a menu of the 6 `TIMELINE_ERAS` and `goEra` pans there. A short era is centred; a long one is placed with its start near the left edge. ESC or an outside click closes the menu.
 
