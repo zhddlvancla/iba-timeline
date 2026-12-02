@@ -231,11 +231,36 @@
 }
 
 /* ===== 아이패드(터치가 주 입력인 화면) — 2026-12-02 =====
-   상단 패널(지부 갈래도·관내 방송·접속자 상황판·기록보관소·검색)을 빼고, 그 높이를 기록줄기에 준다.
-   페이지는 화면 높이에 맞춰 고정 — 세로 모드에서도 문서 전체를 내리지 않는다.
+   상단 패널(지부 갈래도·관내 방송·접속자 상황판·기록보관소·검색)을 빼고, 상단바·머리줄·아래 띠도 한 줄로 줄여
+   그 높이를 모두 기록줄기에 준다. 페이지는 화면 높이에 고정 — 가로·세로 모두 문서 전체를 내리지 않는다.
    (pointer:coarse = 주 입력이 손가락. 마우스를 쓰는 PC·터치 노트북은 해당하지 않는다) */
 @media (min-width:700px) and (pointer:coarse) {
   .subnav.subnav--tracks{display:none}
+  .tl-viewport{touch-action:pinch-zoom}   /* 한 손가락 이동은 모두 기록줄기 끌기로 — 브라우저가 세로 이동으로 가로채 끌기가 끊기지 않게 */
   .app.timeline-root{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;min-height:0;overflow:hidden}
-  .app .main{flex:1 1 auto;min-height:0}
+  .app .main{flex:1 1 auto;min-height:0;padding:6px 8px;gap:6px}
+  /* 상단바 한 줄: 휘장·IBA·기구명 / 접속 구분 / DISTORTION·조작·음량 */
+  .topbar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto;min-height:0}
+  .topbar__brand{grid-column:1;grid-row:1;padding:4px 12px;gap:10px;border-right:1.5px solid var(--amber)}
+  .topbar__emblem svg{width:44px;height:44px}
+  .topbar__mark{font-size:20px;padding:5px 8px 4px}
+  .topbar__brand-text{min-width:0}
+  .topbar__title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.08em}
+  .topbar__sub{display:none}
+  .topbar__systabs{grid-column:2;grid-row:1;border-right:1.5px solid var(--amber)}
+  .topbar__systabs .systab{width:auto;min-width:92px;padding:4px 10px;gap:1px}
+  .systab__k{display:none}
+  .topbar__meta{grid-column:3;grid-row:1;display:flex;align-items:stretch;border-top:0;letter-spacing:.06em}
+  .topbar__meta>span:not(.topbar__sync){display:none}          /* BUREAU · CASE NO. · STAMP */
+  .topbar__meta>.topbar__sync{flex:0 0 auto;min-width:0;padding:4px 10px;border-left:0;justify-content:center}
+  .topbar__ctl,.topbar__sync+.topbar__ctl{flex-direction:row;align-items:center;gap:6px;margin:0 8px}
+  .topbar__actions{grid-template-columns:repeat(3,44px)}
+  .topbar__volume{align-self:center;min-height:44px}
+  /* 기록줄기 머리줄 */
+  .canvas__header{padding:2px 10px;min-height:0;gap:8px}
+  .canvas__title-x{display:none}
+  /* 아래 띠: 좌우 상태 표시를 빼고 방송 문장만 */
+  .footer{min-height:0;padding:4px 12px;justify-content:center}
+  .footer .l,.footer .r{display:none}
+  .footer>.vline{flex:1 1 auto;margin:0;order:0}
 }

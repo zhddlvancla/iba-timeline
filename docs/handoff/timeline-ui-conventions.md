@@ -70,6 +70,11 @@ Related: [timeline-labels-always-visible](timeline-labels-always-visible.md)
   - `tablet.css` 맨 끝 블록 `(min-width:700px) and (pointer:coarse)`: 주 입력이 손가락인 화면에서 상단 패널(`.subnav--tracks` — 지부 갈래도·관내 방송 칸·접속자 상황판·기록보관소·검색)을 숨기고, 페이지를 화면 높이(100dvh)에 고정해 기록줄기가 남은 높이를 모두 쓴다. 마우스·트랙패드가 주 입력인 PC와 터치 노트북은 그대로다.
   - 줄기 간격은 `layoutLanes`가 기록줄기 높이에 맞춰 늘리므로 네 줄기·한 줄기 포커스·서구 갈래 레인 모두 내부 세로 스크롤 없이 들어간다. 줄기 선택·해제는 줄기 이름 상자(FOCUS)를 누르고, 시대 이동은 머리줄의 시대 단추를 쓴다.
   - 아이패드에서는 검색칸과 관내 방송 문구 칸이 보이지 않는다(방송 음성·아래 띠 문구는 그대로).
+  - 같은 날 추가 지시(“기록줄기 칸을 더 늘린다, 다른 구역 칸을 줄여서라도”): 상단바를 한 줄(휘장·IBA·기구명 / 접속 구분 / DISTORTION·조작·음량)로 줄이고 BUREAU·CASE NO.·STAMP·부제를 뺐다. 머리줄 여백, 본문 여백(6px), 아래 띠(좌우 상태 표시를 빼고 방송 문장만)를 줄였다. 1180×820 기준 기록줄기 높이 579→664px, 820×1180 기준 897→1024px.
+  - 기록줄기 터치 영역은 `touch-action:pinch-zoom` — 한 손가락 이동은 모두 기록줄기 끌기로 받는다.
+- **기록줄기 가로 이동을 부드럽게 (2026-12-02 사용자 지시: “아이패드에서 가로 스크롤이 너무 스무스하지 않다”).** 이전에는 손가락이 움직일 때마다 `setPanX`로 기록줄기 전체(노드 천여 개)를 다시 그렸다.
+  - 끌기·휠 이동 중에는 React 상태를 바꾸지 않고 `.tl-inner`의 `transform: translate3d`만 화면 갱신마다 한 번 바꾼다(`panRef`·`liveRef`·`livePan`/`paintPan`). 손을 떼거나 휠이 160ms 멈추면 `commitPan`이 상태에 반영해 머리줄 시대·현재 위치·미니맵을 갱신한다. `.tl-inner`는 `left` 대신 `transform`으로 움직인다.
+  - 손가락·펜으로 밀고 떼면 마지막 100ms 속도로 흐르다 서서히 멈춘다(관성, 프레임당 감쇠 0.94, 최대 6px/ms). 흐르는 중에 누르면 그 자리에서 멈추고, 그 누름은 노드 클릭으로 치지 않는다. 마우스 끌기는 놓은 자리에 바로 멈춘다.
   - 검증(크기 모사 + 같은 규칙 주입, 실제 기기 아님): 가로 1024×768·1180×820·1366×1024, 세로 768×1024·820×1180·1024×1366에서 페이지·기록줄기 세로 스크롤 0. 1024×768에서 한국·서구 포커스와 근대 화면도 0. PC 화면은 상단 패널 유지 확인.
 - 2026-10-10: the era name next to ▸ RECORD STREAM (`.canvas__era`) is a button. It opens a menu of the 6 `TIMELINE_ERAS` and `goEra` pans there. A short era is centred; a long one is placed with its start near the left edge. ESC or an outside click closes the menu.
 
