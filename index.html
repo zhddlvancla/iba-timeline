@@ -1564,6 +1564,15 @@ html.tl-tight.lecture .subnav.subnav--tracks{display:none}
 /* 지시선 — 라벨과 함께 나타난다 */
 .tl-viewport--idle .tl-leader,.tl-viewport--loading .tl-leader,.tl-viewport--branching .tl-leader{opacity:0}
 .tl-viewport--ready .tl-leader{animation:tl-fade-in .5s ease forwards}
+/* 등장이 끝나면 애니메이션을 떼고 그 마지막 모습(불투명도 1, 아래 transform)을 그대로 고정한다 — 겉모습 변화 없음.
+   끝난 forwards 애니메이션 2천여 개가 남아 이동 때마다 합성되던 것을 없앤다 (2026-12-02 아이패드 이동 끊김) */
+/*   깜박임·맥박이 있는 노드(.is-glitching·.is-alwayslit·.is-risk)는 제외 — 자기 규칙을 그대로 쓴다 */
+.tl-viewport--settled .tl-node:not(.is-glitching):not(.is-alwayslit):not(.is-risk),
+.tl-viewport--settled .tl-nodelabel:not(.is-glitching),
+.tl-viewport--settled .tl-leader{animation:none !important;opacity:1 !important}
+.tl-viewport--settled .tl-node:not(.is-glitching):not(.is-alwayslit):not(.is-risk){transform:translate(-50%,-50%) scale(1) !important}
+.tl-viewport--settled .tl-nodelabel:not(.is-glitching){transform:translate(-50%,-100%) !important}
+.tl-inner .tl-off{display:none !important}
 
 /* sticky labels and ticks too — visible from branching onward */
 .tl-viewport--idle .tl-stickylabel,
@@ -33296,12 +33305,24 @@ function IbaGlobeDialog({ event, track, startYear, startRecord, label, onClose, 
   );
 }
 
+/* 가로 이동 값(panStore)이 바뀔 때 자기만 다시 그리는 칸 — 기록줄기 전체를 다시 그리지 않으려고 (2026-12-02) */
+function PanBound({ store, render }) {
+  const [p, setP] = useStateTC(store.v);
+  useEffectTC(() => { setP(store.v); return store.sub(setP); }, [store]);
+  return render(p);
+}
 function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onFocusTrack, onOpenMapRecord, accessMode = 'researcher', study }) {
   const [scale, setScale] = useStateTC(1);
   const axis = useMemoTC(() => focusedTrack ? buildFocusedAxis(focusedTrack) : BASE_TIMELINE_AXIS, [focusedTrack]);
   const projectYear = useCallbackTC(year => axis.xAtYear(year) * scale, [axis, scale]);
   const totalW = axis.width * scale;
   const [phase, setPhase] = useStateTC(study ? 'ready' : 'idle'); // 열람용은 idle → loading → ready
+  const [settled, setSettled] = useStateTC(false);   // 노드 등장 애니메이션(.5s)이 끝난 뒤
+  useEffectTC(() => {
+    if (phase !== 'ready') { setSettled(false); return; }
+    const t = setTimeout(() => setSettled(true), 900);
+    return () => clearTimeout(t);
+  }, [phase]);
   const [mapModal, setMapModal] = useStateTC(null); // 선택한 지부와 현재 연도
   const [eraMenu, setEraMenu] = useStateTC(false);   // 머리줄 시대 이름 → 시대 이동 메뉴
   const eraWrapRef = useRefTC(null);
@@ -33312,26 +33333,26 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
     const x = axis.xAtYear(posYear(ev));
     return Math.max(0, x - 400);
   }, []);
-  const [panX, setPanX] = useStateTC(initialPan);
-  /* 끌기·관성·휠 이동 중에는 React 다시 그리기 없이 tl-inner의 transform만 프레임마다 바꾼다(손을 떼면 상태에 반영).
-     노드가 천 개가 넘어 이동할 때마다 전체를 다시 그리면 아이패드에서 끊겼다 — 2026-12-02 */
+  /* 가로 이동 값은 React 상태가 아니다 — 이동할 때마다 노드 천여 개를 다시 그리면 아이패드에서 끊겼다(2026-12-02).
+     panRef가 유일한 값이고, tl-inner의 transform·미니맵은 직접 고치며, 머리줄(시대·현재 위치)만 panStore를 구독해 다시 그린다. */
   const panRef = useRefTC(initialPan);          // 화면에 실제로 그려진 이동 값
-  const liveRef = useRefTC(false);              // true: 직접 그리는 중 — 렌더도 panRef 값을 쓴다
+  const liveRef = useRefTC(false);              // true: 끌기·관성·휠로 움직이는 중
+  const panStoreRef = useRefTC(null);
+  if (!panStoreRef.current) {
+    const st = { v: initialPan, ls: new Set(),
+      set(x) { if (x === st.v) return; st.v = x; st.ls.forEach(f => f(x)); },
+      sub(f) { st.ls.add(f); return () => st.ls.delete(f); } };
+    panStoreRef.current = st;
+  }
+  const panStore = panStoreRef.current;
+  const headTimerRef = useRefTC(0);
   const innerRef = useRefTC(null);
   const miniRef = useRefTC(null), miniBarRef = useRefTC(null), miniPctRef = useRefTC(null);
   const panRafRef = useRefTC(0), panPendRef = useRefTC(null), momentumRef = useRefTC(0), wheelCommitRef = useRefTC(0);
-  // 가로 스크롤 표시 — 이동하는 동안만 보이고 멈추면 사라진다 (평소엔 기록줄기를 가리지 않도록)
-  const [panActive, setPanActive] = useStateTC(false);
+  // 가로 스크롤 표시(미니맵) — 이동하는 동안만 보이고 멈추면 사라진다 (평소엔 기록줄기를 가리지 않도록). 클래스를 직접 붙였다 뗀다.
   const panHideRef = useRefTC(null);
-  const panFirstRef = useRefTC(true);
-  useEffectTC(() => {
-    if (panFirstRef.current) { panFirstRef.current = false; return; }
-    setPanActive(true);
-    clearTimeout(panHideRef.current);
-    panHideRef.current = setTimeout(() => setPanActive(false), 1200);
-  }, [panX]);
-  useEffectTC(() => () => { clearTimeout(panHideRef.current); cancelAnimationFrame(panRafRef.current); cancelAnimationFrame(momentumRef.current); clearTimeout(wheelCommitRef.current); }, []);
-  useEffectTC(() => { if (!liveRef.current) panRef.current = panX; }, [panX]);
+  useEffectTC(() => () => { clearTimeout(panHideRef.current); clearTimeout(headTimerRef.current); cancelAnimationFrame(panRafRef.current); cancelAnimationFrame(momentumRef.current); clearTimeout(wheelCommitRef.current); }, []);
+  React.useLayoutEffect(() => { buildCull(); applyCull(panRef.current); });
   const viewportRef = useRefTC(null);
   const draggingRef = useRefTC(null);
   const dragClickUntilRef = useRefTC(0);
@@ -33349,21 +33370,21 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
   }, []);
   // 줄기를 바꿔도 같은 연대를 중심에 둔다. 새 노드를 선택한 경우 그 노드로 이동한다.
   const previousView = useRefTC({ axis, scale, selectedId: null });
-  useEffectTC(() => {
+  React.useLayoutEffect(() => {   // 그리기 전에 옮겨 한 프레임 어긋남이 없게
     const previous = previousView.current;
     previousView.current = { axis, scale, selectedId };
     const w = viewportRef.current?.clientWidth || vpW;
     const selected = selectedId && (selectedId !== previous.selectedId || scale !== previous.scale)
       ? TIMELINE_DATA.events.find(event => event.id === selectedId) : null;
-    setPanX(pan => {
-      if (selected) {
-        pan = projectYear(posYear(selected)) - w / 2 + 30;
-      } else if (previous.axis !== axis && pan > 0) {
-        const year = yearAtAxisX(previous.axis, (pan + w / 2) / previous.scale);
-        pan = projectYear(year) - w / 2;
-      }
-      return Math.max(0, Math.min(totalW - w, pan));
-    });
+    let pan = panRef.current;
+    if (selected) {
+      pan = projectYear(posYear(selected)) - w / 2 + 30;
+    } else if (previous.axis !== axis && pan > 0) {
+      const year = yearAtAxisX(previous.axis, (pan + w / 2) / previous.scale);
+      pan = projectYear(year) - w / 2;
+    }
+    pan = Math.max(0, Math.min(totalW - w, pan));
+    if (pan !== panRef.current) setPanTo(pan, true);
   }, [axis, projectYear, scale, selectedId, totalW, vpW]);
 
   // Vertical rail (left-side scroll) refs + drag state
@@ -33746,8 +33767,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
     const w = viewportRef.current?.clientWidth || 1200;
     const xs = projectYear(Math.max(er.start, PRE_START_YEAR)), xe = projectYear(Math.min(er.end, YEAR_END));
     const p = xe - xs <= w ? (xs + xe) / 2 - w / 2 : xs - 40;
-    stopMomentum(); liveRef.current = false; panPendRef.current = null;
-    setPanX(Math.max(0, Math.min(totalW - w, p)));
+    setPanTo(p);
     setEraMenu(false);
     if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('transition');
   };
@@ -33761,16 +33781,62 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
     return () => el.removeEventListener('wheel', block);
   }, []);
   const panLimit = () => Math.max(0, totalW - (viewportRef.current?.clientWidth || 800));
+  /* 화면 밖 컬링(아이패드) — 기록줄기 폭이 10만 px가 넘어 이동할 때 화면 밖 노드·이름표까지 그리느라 끊겼다.
+     화면 앞뒤 한 폭 바깥에 있는 요소는 display:none(.tl-off). 위치는 각 요소의 인라인 left/width로 계산한다. */
+  const cullRef = useRefTC({ items: null, on: false, wid: new WeakMap() });
+  const buildCull = () => {
+    const inner = innerRef.current; const c = cullRef.current;
+    c.on = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+    if (!inner || !c.on) { c.items = null; return; }
+    const items = [];
+    const take = (el) => {
+      const l = parseFloat(el.style.left); if (!isFinite(l)) return false;
+      const off = el.classList.contains('tl-off');
+      let w = parseFloat(el.style.width);
+      if (!isFinite(w)) {   // 폭이 CSS로 정해지는 요소(줄기 축 선 등) — 보일 때 잰 폭을 기억해 둔다
+        if (!off) c.wid.set(el, el.offsetWidth);
+        w = c.wid.get(el) || 0;
+      }
+      items.push({ el, x0: l, x1: l + w, off });
+      return true;
+    };
+    for (const el of inner.children) {
+      if (el.classList.contains('tl-trunk')) continue;
+      if (!take(el)) for (const k of el.children) take(k);   // 줄기 축 안의 눈금 등
+    }
+    c.items = items;
+  };
+  const applyCull = (p) => {
+    const c = cullRef.current; if (!c.items) return;
+    const w = viewportRef.current?.clientWidth || 1200;
+    const lo = p - w - 400, hi = p + 2 * w + 400;   // 라벨은 노드 중심에서 좌우로 퍼지므로 여유 400px
+    for (const it of c.items) {
+      const off = it.x1 < lo || it.x0 > hi;
+      if (off !== it.off) { it.off = off; it.el.classList.toggle('tl-off', off); }
+    }
+  };
   const paintPan = (p) => {
     panRef.current = p;
     const el = innerRef.current; if (el) el.style.transform = `translate3d(${-p}px,0,0)`;
+    applyCull(p);
     if (miniBarRef.current) miniBarRef.current.style.left = `${(p / totalW) * 100}%`;
     if (miniPctRef.current) miniPctRef.current.textContent = (p / totalW * 100).toFixed(1);
     if (miniRef.current) {
       miniRef.current.classList.add('is-visible');
       clearTimeout(panHideRef.current);
-      panHideRef.current = setTimeout(() => setPanActive(false), 1200);
+      panHideRef.current = setTimeout(() => miniRef.current && miniRef.current.classList.remove('is-visible'), 1200);
     }
+    // 머리줄(시대·현재 위치)은 움직이는 동안 0.15초에 한 번만
+    if (!headTimerRef.current) headTimerRef.current = setTimeout(() => { headTimerRef.current = 0; panStore.set(panRef.current); }, 150);
+  };
+  /* 한 번에 옮기기(시대 이동·키보드·세로 막대·선택 노드로 이동) — 다시 그리기 없음 */
+  const setPanTo = (p, quiet) => {
+    stopMomentum(); clearTimeout(wheelCommitRef.current);
+    cancelAnimationFrame(panRafRef.current); panRafRef.current = 0; panPendRef.current = null;
+    liveRef.current = false;
+    paintPan(Math.max(0, Math.min(panLimit(), p)));
+    if (quiet && miniRef.current) { clearTimeout(panHideRef.current); miniRef.current.classList.remove('is-visible'); }
+    panStore.set(panRef.current);
   };
   const livePan = (p) => {       // 다음 화면 갱신 때 한 번만 그린다(포인터 이벤트가 여러 번 와도)
     liveRef.current = true;
@@ -33784,8 +33850,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
     cancelAnimationFrame(panRafRef.current); panRafRef.current = 0;
     if (panPendRef.current != null) { paintPan(panPendRef.current); panPendRef.current = null; }
     liveRef.current = false;
-    setPanActive(true);
-    setPanX(panRef.current);
+    panStore.set(panRef.current);
   };
   const stopMomentum = () => {
     if (!momentumRef.current) return false;
@@ -33867,7 +33932,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
     vrailDragRef.current = { rect };
     const ratio = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
     const w = viewportRef.current?.clientWidth || 800;
-    setPanX(Math.max(0, Math.min(totalW - w, ratio * totalW - w/2)));
+    setPanTo(ratio * totalW - w/2);
   }, [totalW]);
 
   useEffectTC(() => {
@@ -33876,7 +33941,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
       const { rect } = vrailDragRef.current;
       const ratio = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
       const w = viewportRef.current?.clientWidth || 800;
-      setPanX(Math.max(0, Math.min(totalW - w, ratio * totalW - w/2)));
+      setPanTo(ratio * totalW - w/2);
     };
     const onUp = () => { vrailDragRef.current = null; };
     window.addEventListener('mousemove', onMove);
@@ -33943,7 +34008,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
     westasia: { ko: '서아시아·인도', en: 'WEST ASIA · INDIA' }
   };
   const openTrackMap = (track) => {
-    const centerX = panX + (viewportRef.current?.clientWidth || 1200) / 2;
+    const centerX = panRef.current + (viewportRef.current?.clientWidth || 1200) / 2;
     const selected = TIMELINE_DATA.events.find(item => item.id === selectedId && item.track === track);
     let reference = selected;
     if (!reference) {
@@ -33967,8 +34032,8 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
     <section className="canvas">
       <div className="canvas__header">
         <div className="canvas__title">▸ RECORD STREAM<span className="canvas__title-x"> · QUAD-REGION TRACE · 선사 → 현대</span></div>
-        {(() => {
-          // 화면 가운데 연도가 속한 시대
+        <PanBound store={panStore} render={(panX) => {
+          // 화면 가운데 연도가 속한 시대 (panStore가 바뀔 때 이 머리줄만 다시 그린다)
           const w = viewportRef.current?.clientWidth || 1200;
           const cx = panX + w / 2;
           const year = yearAtAxisX(axis, cx / scale);
@@ -34005,7 +34070,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
             )}
             <div className="canvas__pos" aria-live="polite"><span>현재 위치</span>{pos}</div>
           </>;
-        })()}
+        }}/>
         {accessMode === 'response' && (
           <div className="canvas__risk" role="status">
             <span className="canvas__risk-dot" aria-hidden="true"/>
@@ -34021,7 +34086,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
       </div>
 
       <div
-        className={`tl-viewport tl-viewport--quad ${focusedTrack ? 'has-focus' : ''} tl-viewport--${phase} ${accessMode === 'response' ? 'tl-viewport--response' : ''}`}
+        className={`tl-viewport tl-viewport--quad ${focusedTrack ? 'has-focus' : ''} tl-viewport--${phase} ${settled ? 'tl-viewport--settled' : ''} ${accessMode === 'response' ? 'tl-viewport--response' : ''}`}
         data-focus={focusedTrack || ''}
         role="region"
         aria-label="기록줄기. 좌우로 밀어 이동하고 노드 이름을 눌러 열람합니다."
@@ -34039,10 +34104,11 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
           if (e.target !== e.currentTarget || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
           e.preventDefault();
           const limit = Math.max(0, totalW - (viewportRef.current?.clientWidth || 800));
-          setPanX(p => e.key === 'Home' ? 0 : e.key === 'End' ? limit : Math.max(0, Math.min(limit, p + (e.key === 'ArrowLeft' ? -160 : 160))));
+          const p = panRef.current;
+          setPanTo(e.key === 'Home' ? 0 : e.key === 'End' ? limit : p + (e.key === 'ArrowLeft' ? -160 : 160));
         }}
       >
-        <div className="tl-inner" ref={innerRef} style={{width: totalW, height: totalLanesH, transform: `translate3d(${-(liveRef.current ? panRef.current : panX)}px,0,0)`}}>
+        <div className="tl-inner" ref={innerRef} style={{width: totalW, height: totalLanesH, transform: `translate3d(${-panRef.current}px,0,0)`}}>
           {/* Branching trunk — 고대 ORIGIN → 4 tracks */}
           <svg className="tl-trunk"
             style={{position:'absolute',left:0,top:0,width:LEAD_PAD*scale,height:totalLanesH,pointerEvents:'none',zIndex:1,overflow:'visible'}}>
@@ -34385,10 +34451,10 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
         <div className="tl-scan" aria-hidden="true"/>
 
         {/* Minimap */}
-        <div ref={miniRef} className={`tl-minimap ${panActive ? 'is-visible' : ''}`}>
-          <div ref={miniBarRef} className="tl-minimap__bar" style={{left: `${((liveRef.current ? panRef.current : panX) / totalW) * 100}%`, width: `${(viewportRef.current?.clientWidth || 800) / totalW * 100}%`}}/>
+        <div ref={miniRef} className="tl-minimap">
+          <div ref={miniBarRef} className="tl-minimap__bar" style={{left: `${(panRef.current / totalW) * 100}%`, width: `${(viewportRef.current?.clientWidth || 800) / totalW * 100}%`}}/>
           <div className="tl-minimap__label">
-            PAN · <span ref={miniPctRef}>{((liveRef.current ? panRef.current : panX) / totalW * 100).toFixed(1)}</span>%
+            PAN · <span ref={miniPctRef}>{(panRef.current / totalW * 100).toFixed(1)}</span>%
             {focusedTrack && <span style={{marginLeft:12,color:'var(--amber-300)'}}>FOCUS · {trackMeta[focusedTrack].ko}</span>}
           </div>
         </div>
