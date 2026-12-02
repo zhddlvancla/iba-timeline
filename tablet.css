@@ -229,3 +229,13 @@
 @media (max-height:760px) {
   .landing-view .lv-trunk-deco{display:none}
 }
+
+/* ===== 아이패드(터치가 주 입력인 화면) — 2026-12-02 =====
+   상단 패널(지부 갈래도·관내 방송·접속자 상황판·기록보관소·검색)을 빼고, 그 높이를 기록줄기에 준다.
+   페이지는 화면 높이에 맞춰 고정 — 세로 모드에서도 문서 전체를 내리지 않는다.
+   (pointer:coarse = 주 입력이 손가락. 마우스를 쓰는 PC·터치 노트북은 해당하지 않는다) */
+@media (min-width:700px) and (pointer:coarse) {
+  .subnav.subnav--tracks{display:none}
+  .app.timeline-root{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;min-height:0;overflow:hidden}
+  .app .main{flex:1 1 auto;min-height:0}
+}
