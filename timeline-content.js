@@ -4529,7 +4529,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0038",
-        "date": "1987. 03. 03.",
+        "date": "████. 03. 03.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -5276,7 +5276,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0052",
-        "date": "1987. 03. 16.",
+        "date": "████. 03. 16.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -5433,7 +5433,52 @@ window.TIMELINE_DB = {
         caption: 'SCAPIN 제677호 부속 지도',
         note: 'CE 1946년 연합국 최고 사령관 각서 제677호에 딸린 지도이다. 전후 일본의 행정 범위를 다루는 자료로, 당시의 행정 조치와 최종적인 영토 처리의 법적 성격을 구분하여 읽어야 한다.' }
     ],
-    linked: ['k-samil', 'k-annexation', 'k-gwangbokgun', 'k-geonguk', 'k-rok', 'k-gov-rhee', 'w-ww2', 'k-geonjun', 'k-moscow']
+    linked: ['k-samil', 'k-annexation', 'k-gwangbokgun', 'k-geonguk', 'k-rok', 'k-gov-rhee', 'w-ww2', 'k-geonjun', 'k-moscow'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0126",
+        "date": "████. 05. 01.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "함석헌은 광복을 “도둑같이 온 해방”이라 했습니다. 연합국의 승리로 갑자기 주어졌다는 뜻이죠."
+          ],
+          [
+            "RS-4-0809",
+            "반대편은 독립운동의 축적이 카이로 선언에 한국 독립 조항을 넣게 했고, 국내 건국 준비도 있었다고 반박합니다."
+          ],
+          [
+            "RS-4-1146",
+            "날짜도 쟁점입니다. 일왕의 항복 방송은 8월 15일이지만, 국제법상 항복 문서 조인은 9월 2일이죠. 어느 날을 ‘종전’으로 보느냐가 나라마다 다릅니다."
+          ],
+          [
+            "EV-4-003",
+            "광복의 동력 평가는 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "함석헌, 「뜻으로 본 한국역사」 · 카이로 선언(1943)"
+          }
+        ]
+      }
+    ]
   },
 
   // ============================================================
@@ -5588,7 +5633,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0001",
-        "date": "1987. 02. 11.",
+        "date": "████. 02. 11.",
         "place": "제4지부 · 제2열람실",
         "speakers": [
           {
@@ -5811,7 +5856,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0002",
-        "date": "1987. 02. 11.",
+        "date": "████. 02. 11.",
         "place": "제4지부 · 제2열람실",
         "speakers": [
           {
@@ -6019,7 +6064,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0004",
-        "date": "1987. 02. 12.",
+        "date": "████. 02. 12.",
         "place": "제4지부 · 제2열람실",
         "speakers": [
           {
@@ -6228,7 +6273,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0003",
-        "date": "1987. 02. 12.",
+        "date": "████. 02. 12.",
         "place": "제4지부 · 제2열람실",
         "speakers": [
           {
@@ -6427,7 +6472,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0005",
-        "date": "1987. 02. 13.",
+        "date": "████. 02. 13.",
         "place": "제4지부 · 제2열람실",
         "speakers": [
           {
@@ -18454,7 +18499,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0006",
-        "date": "1987. 02. 13.",
+        "date": "████. 02. 13.",
         "place": "제4지부 · 제2열람실",
         "speakers": [
           {
@@ -18553,7 +18598,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0007",
-        "date": "1987. 02. 14.",
+        "date": "████. 02. 14.",
         "place": "제4지부 · 제2열람실",
         "speakers": [
           {
@@ -18648,7 +18693,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0008",
-        "date": "1987. 02. 14.",
+        "date": "████. 02. 14.",
         "place": "제4지부 · 제2열람실",
         "speakers": [
           {
@@ -18750,7 +18795,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0009",
-        "date": "1987. 02. 15.",
+        "date": "████. 02. 15.",
         "place": "제4지부 · 제2열람실",
         "speakers": [
           {
@@ -18881,7 +18926,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0011",
-        "date": "1987. 02. 16.",
+        "date": "████. 02. 16.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -19017,7 +19062,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0012",
-        "date": "1987. 02. 17.",
+        "date": "████. 02. 17.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -19157,7 +19202,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0010",
-        "date": "1987. 02. 16.",
+        "date": "████. 02. 16.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -19280,7 +19325,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0013",
-        "date": "1987. 02. 17.",
+        "date": "████. 02. 17.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -19539,7 +19584,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0014",
-        "date": "1987. 02. 18.",
+        "date": "████. 02. 18.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -19628,7 +19673,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0015",
-        "date": "1987. 02. 18.",
+        "date": "████. 02. 18.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -19717,7 +19762,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0018",
-        "date": "1987. 02. 20.",
+        "date": "████. 02. 20.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -19807,7 +19852,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0019",
-        "date": "1987. 02. 20.",
+        "date": "████. 02. 20.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -19897,7 +19942,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0022",
-        "date": "1987. 02. 22.",
+        "date": "████. 02. 22.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -19997,7 +20042,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0024",
-        "date": "1987. 02. 23.",
+        "date": "████. 02. 23.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -20113,7 +20158,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0025",
-        "date": "1987. 02. 23.",
+        "date": "████. 02. 23.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -20202,7 +20247,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0034",
-        "date": "1987. 02. 28.",
+        "date": "████. 02. 28.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -20308,7 +20353,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0035",
-        "date": "1987. 02. 28.",
+        "date": "████. 02. 28.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -20396,7 +20441,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0017",
-        "date": "1987. 02. 19.",
+        "date": "████. 02. 19.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -20495,7 +20540,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0020",
-        "date": "1987. 02. 21.",
+        "date": "████. 02. 21.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -20599,7 +20644,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0023",
-        "date": "1987. 02. 22.",
+        "date": "████. 02. 22.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -20687,7 +20732,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0026",
-        "date": "1987. 02. 24.",
+        "date": "████. 02. 24.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -20780,7 +20825,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0028",
-        "date": "1987. 02. 25.",
+        "date": "████. 02. 25.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -20879,7 +20924,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0030",
-        "date": "1987. 02. 26.",
+        "date": "████. 02. 26.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -20978,7 +21023,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0032",
-        "date": "1987. 02. 27.",
+        "date": "████. 02. 27.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -21073,7 +21118,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0021",
-        "date": "1987. 02. 21.",
+        "date": "████. 02. 21.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -21176,7 +21221,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0029",
-        "date": "1987. 02. 25.",
+        "date": "████. 02. 25.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -21282,7 +21327,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0031",
-        "date": "1987. 02. 26.",
+        "date": "████. 02. 26.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -21386,7 +21431,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0033",
-        "date": "1987. 02. 27.",
+        "date": "████. 02. 27.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -21483,7 +21528,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0036",
-        "date": "1987. 03. 02.",
+        "date": "████. 03. 02.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -21585,7 +21630,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0016",
-        "date": "1987. 02. 19.",
+        "date": "████. 02. 19.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -21681,7 +21726,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0027",
-        "date": "1987. 02. 24.",
+        "date": "████. 02. 24.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -21791,7 +21836,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0040",
-        "date": "1987. 03. 09.",
+        "date": "████. 03. 09.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -21893,7 +21938,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0041",
-        "date": "1987. 03. 10.",
+        "date": "████. 03. 10.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -21994,7 +22039,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0042",
-        "date": "1987. 03. 10.",
+        "date": "████. 03. 10.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -22095,7 +22140,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0043",
-        "date": "1987. 03. 11.",
+        "date": "████. 03. 11.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -22188,7 +22233,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0044",
-        "date": "1987. 03. 11.",
+        "date": "████. 03. 11.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -22279,7 +22324,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0045",
-        "date": "1987. 03. 12.",
+        "date": "████. 03. 12.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -22380,7 +22425,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0046",
-        "date": "1987. 03. 12.",
+        "date": "████. 03. 12.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -22486,7 +22531,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0047",
-        "date": "1987. 03. 13.",
+        "date": "████. 03. 13.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -22600,7 +22645,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0048",
-        "date": "1987. 03. 13.",
+        "date": "████. 03. 13.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -22734,7 +22779,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0049",
-        "date": "1987. 03. 14.",
+        "date": "████. 03. 14.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -22831,7 +22876,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0050",
-        "date": "1987. 03. 14.",
+        "date": "████. 03. 14.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -22939,7 +22984,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0051",
-        "date": "1987. 03. 15.",
+        "date": "████. 03. 15.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -23047,7 +23092,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0053",
-        "date": "1987. 03. 16.",
+        "date": "████. 03. 16.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -23160,7 +23205,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0054",
-        "date": "1987. 03. 17.",
+        "date": "████. 03. 17.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -23279,7 +23324,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0055",
-        "date": "1987. 03. 17.",
+        "date": "████. 03. 17.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -23377,7 +23422,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0056",
-        "date": "1987. 03. 18.",
+        "date": "████. 03. 18.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -23470,7 +23515,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0057",
-        "date": "1987. 03. 18.",
+        "date": "████. 03. 18.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -23580,7 +23625,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0058",
-        "date": "1987. 03. 19.",
+        "date": "████. 03. 19.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -23671,7 +23716,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0059",
-        "date": "1987. 03. 19.",
+        "date": "████. 03. 19.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -23760,7 +23805,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0060",
-        "date": "1987. 03. 20.",
+        "date": "████. 03. 20.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -23849,7 +23894,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0061",
-        "date": "1987. 03. 20.",
+        "date": "████. 03. 20.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -23938,7 +23983,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0062",
-        "date": "1987. 03. 21.",
+        "date": "████. 03. 21.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -24043,7 +24088,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0063",
-        "date": "1987. 03. 22.",
+        "date": "████. 03. 22.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -24150,7 +24195,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0064",
-        "date": "1987. 03. 22.",
+        "date": "████. 03. 22.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -24246,7 +24291,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0065",
-        "date": "1987. 03. 23.",
+        "date": "████. 03. 23.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -24342,7 +24387,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0066",
-        "date": "1987. 03. 23.",
+        "date": "████. 03. 23.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -24439,7 +24484,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0067",
-        "date": "1987. 03. 24.",
+        "date": "████. 03. 24.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -24543,7 +24588,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0068",
-        "date": "1987. 03. 24.",
+        "date": "████. 03. 24.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -24644,7 +24689,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0069",
-        "date": "1987. 03. 25.",
+        "date": "████. 03. 25.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -24741,7 +24786,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0070",
-        "date": "1987. 03. 25.",
+        "date": "████. 03. 25.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -24891,7 +24936,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0071",
-        "date": "1987. 03. 26.",
+        "date": "████. 03. 26.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -25019,7 +25064,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0072",
-        "date": "1987. 03. 26.",
+        "date": "████. 03. 26.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -25182,7 +25227,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0037",
-        "date": "1987. 03. 02.",
+        "date": "████. 03. 02.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -25408,7 +25453,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0039",
-        "date": "1987. 03. 09.",
+        "date": "████. 03. 09.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -25540,7 +25585,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0074",
-        "date": "1987. 04. 01.",
+        "date": "████. 04. 01.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -25631,7 +25676,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0073",
-        "date": "1987. 03. 27.",
+        "date": "████. 03. 27.",
         "place": "제4지부 · 제3열람실",
         "speakers": [
           {
@@ -25733,7 +25778,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0075",
-        "date": "1987. 04. 01.",
+        "date": "████. 04. 01.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -25862,7 +25907,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0077",
-        "date": "1987. 04. 02.",
+        "date": "████. 04. 02.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -26004,7 +26049,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0078",
-        "date": "1987. 04. 03.",
+        "date": "████. 04. 03.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -26124,7 +26169,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0080",
-        "date": "1987. 04. 04.",
+        "date": "████. 04. 04.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -26260,7 +26305,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0079",
-        "date": "1987. 04. 03.",
+        "date": "████. 04. 03.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -26375,7 +26420,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0081",
-        "date": "1987. 04. 04.",
+        "date": "████. 04. 04.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -26514,7 +26559,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0083",
-        "date": "1987. 04. 05.",
+        "date": "████. 04. 05.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -26665,7 +26710,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0084",
-        "date": "1987. 04. 06.",
+        "date": "████. 04. 06.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -26780,7 +26825,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0111",
-        "date": "1987. 04. 19.",
+        "date": "████. 04. 19.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -26876,7 +26921,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0112",
-        "date": "1987. 04. 20.",
+        "date": "████. 04. 20.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -27020,7 +27065,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0076",
-        "date": "1987. 04. 02.",
+        "date": "████. 04. 02.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -27204,7 +27249,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0082",
-        "date": "1987. 04. 05.",
+        "date": "████. 04. 05.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -27357,7 +27402,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0085",
-        "date": "1987. 04. 06.",
+        "date": "████. 04. 06.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -27457,7 +27502,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P244-허가이.webp',
         caption: '허가이' }
     ],
-    linked: ['k-liberation', 'k-samil', 'k-gov-rhee', 'k-510', 'k-constitution', 'k-yeosun']
+    linked: ['k-liberation', 'k-samil', 'k-gov-rhee', 'k-510', 'k-constitution', 'k-yeosun'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0139",
+        "date": "████. 05. 07.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "1948년 8월 15일을 ‘정부 수립’이라 부를지 ‘건국’이라 부를지, 대한민국 건국 시점 논쟁이 여기서도 이어집니다."
+          ],
+          [
+            "RS-4-1146",
+            "1948년 9월 1일 관보 제1호가 ‘대한민국 30년’을 썼다는 점은 1919년 기점론의 근거, 영토·국민·주권을 갖춘 국가의 성립을 기준으로 하면 1948년 기점론의 근거가 됩니다."
+          ],
+          [
+            "RS-4-0809",
+            "교과서 서술도 시기마다 바뀌어 왔다는 점 자체가 이 논쟁의 정치적 무게를 보여 줍니다."
+          ],
+          [
+            "EV-4-003",
+            "건국 시점 논쟁은 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "「대한민국 관보」 제1호(1948. 9. 1) · 대한민국 헌법 전문"
+          }
+        ]
+      }
+    ]
   },
   'k-era-mudan': {
     notes: {   // 정리 — 사용자 정리본(수능 한국사 연표 정리 2022 개정 작업)
@@ -27801,7 +27891,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0086",
-        "date": "1987. 04. 07.",
+        "date": "████. 04. 07.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -27908,7 +27998,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0087",
-        "date": "1987. 04. 07.",
+        "date": "████. 04. 07.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -28001,7 +28091,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0089",
-        "date": "1987. 04. 08.",
+        "date": "████. 04. 08.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -28118,7 +28208,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0088",
-        "date": "1987. 04. 08.",
+        "date": "████. 04. 08.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -28213,7 +28303,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0090",
-        "date": "1987. 04. 09.",
+        "date": "████. 04. 09.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -28304,7 +28394,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0091",
-        "date": "1987. 04. 09.",
+        "date": "████. 04. 09.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -28392,7 +28482,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0092",
-        "date": "1987. 04. 10.",
+        "date": "████. 04. 10.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -28525,7 +28615,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0093",
-        "date": "1987. 04. 10.",
+        "date": "████. 04. 10.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -28643,7 +28733,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0095",
-        "date": "1987. 04. 11.",
+        "date": "████. 04. 11.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -28735,7 +28825,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0096",
-        "date": "1987. 04. 12.",
+        "date": "████. 04. 12.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -28836,7 +28926,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0097",
-        "date": "1987. 04. 12.",
+        "date": "████. 04. 12.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -28936,7 +29026,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0098",
-        "date": "1987. 04. 13.",
+        "date": "████. 04. 13.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -29041,7 +29131,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0100",
-        "date": "1987. 04. 14.",
+        "date": "████. 04. 14.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -29137,7 +29227,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0099",
-        "date": "1987. 04. 13.",
+        "date": "████. 04. 13.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -29230,7 +29320,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0101",
-        "date": "1987. 04. 14.",
+        "date": "████. 04. 14.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -29324,7 +29414,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0102",
-        "date": "1987. 04. 15.",
+        "date": "████. 04. 15.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -29411,7 +29501,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0106",
-        "date": "1987. 04. 17.",
+        "date": "████. 04. 17.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -29504,7 +29594,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0104",
-        "date": "1987. 04. 16.",
+        "date": "████. 04. 16.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -29603,7 +29693,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0103",
-        "date": "1987. 04. 15.",
+        "date": "████. 04. 15.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -29698,7 +29788,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0105",
-        "date": "1987. 04. 16.",
+        "date": "████. 04. 16.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -29785,7 +29875,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0108",
-        "date": "1987. 04. 18.",
+        "date": "████. 04. 18.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -29895,7 +29985,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0107",
-        "date": "1987. 04. 17.",
+        "date": "████. 04. 17.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -29986,7 +30076,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0109",
-        "date": "1987. 04. 18.",
+        "date": "████. 04. 18.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -30073,7 +30163,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0110",
-        "date": "1987. 04. 19.",
+        "date": "████. 04. 19.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -30173,7 +30263,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0113",
-        "date": "1987. 04. 20.",
+        "date": "████. 04. 20.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -30270,7 +30360,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0114",
-        "date": "1987. 04. 21.",
+        "date": "████. 04. 21.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -30370,7 +30460,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0115",
-        "date": "1987. 04. 21.",
+        "date": "████. 04. 21.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -30462,7 +30552,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0116",
-        "date": "1987. 04. 22.",
+        "date": "████. 04. 22.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -30566,7 +30656,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0117",
-        "date": "1987. 04. 22.",
+        "date": "████. 04. 22.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -30668,7 +30758,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0119",
-        "date": "1987. 04. 23.",
+        "date": "████. 04. 23.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -30761,7 +30851,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0121",
-        "date": "1987. 04. 24.",
+        "date": "████. 04. 24.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -30856,7 +30946,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0122",
-        "date": "1987. 04. 25.",
+        "date": "████. 04. 25.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -30977,7 +31067,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0124",
-        "date": "1987. 04. 26.",
+        "date": "████. 04. 26.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -31075,7 +31165,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0123",
-        "date": "1987. 04. 25.",
+        "date": "████. 04. 25.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -31171,7 +31261,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0125",
-        "date": "1987. 04. 26.",
+        "date": "████. 04. 26.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -31298,7 +31388,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0118",
-        "date": "1987. 04. 23.",
+        "date": "████. 04. 23.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -31408,7 +31498,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0120",
-        "date": "1987. 04. 24.",
+        "date": "████. 04. 24.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {
@@ -31483,7 +31573,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P234-여운형.webp',
         caption: '여운형' }
     ],
-    linked: ['k-geonguk', 'k-liberation', 'k-moscow']
+    linked: ['k-geonguk', 'k-liberation', 'k-moscow'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0127",
+        "date": "████. 05. 01.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "건국 준비 위원회가 9월 6일 서둘러 조선 인민 공화국을 선포한 이유를 두고, 미군 진주 전에 기정사실을 만들려 했다는 해석이 유력합니다."
+          ],
+          [
+            "RS-4-1146",
+            "그 과정에서 여운형의 중도 노선보다 박헌영 쪽 공산주의 세력이 주도권을 잡았다는 가설도 있죠. 그 탓에 우익과 미군정 모두 인공을 인정하지 않았다는 거예요."
+          ],
+          [
+            "RS-4-0809",
+            "건준 지부가 전국 145곳에 이르렀다는 사실은, 해방 직후 자치 역량이 상당했다는 근거로도 쓰입니다."
+          ],
+          [
+            "EV-4-003",
+            "건준·인공의 성격은 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "「매일신보」 1945. 9 · 이만규, 「여운형 투쟁사」"
+          }
+        ]
+      }
+    ]
   },
   'k-moscow': {
     notes: {   // 정리 — 사용자 정리본 (2026-10-11 위계 정리: 내용 그대로, 머리 항목·세부 항목 구분)
@@ -31523,7 +31658,69 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P236-신탁통치-반대-전국대회.webp',
         caption: '신탁 통치 반대 전국 대회' }
     ],
-    linked: ['k-geonjun', 'k-jointcomm1', 'k-liberation', 'w-moscow']
+    linked: ['k-geonjun', 'k-jointcomm1', 'k-liberation', 'w-moscow'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0128",
+        "date": "████. 05. 02.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "1945년 12월 27일 동아일보 1면, “소련은 신탁 통치 주장, 미국은 즉시 독립 주장.” 결정문이 공식 발표되기도 전에 나온 오보였죠."
+          ],
+          [
+            "RS-4-0809",
+            "실제 회의에서 신탁 통치에 더 적극적이었던 건 미국이었습니다. 미국은 최대 10년, 소련은 최대 5년을 말했고, 결정문은 임시 정부 수립을 먼저 앞세웠어요."
+          ],
+          [
+            "RS-4-1146",
+            "같은 기사가 미군 신문 「태평양 성조기」에도 실린 점을 들어, 맥아더 사령부나 군정청이 관여했을 개연성을 제기하는 연구도 있습니다. 결정적 증거는 없고요."
+          ],
+          [
+            "NOTE",
+            "1945년 12월 27일자 신문 사본을 펼치는 소리"
+          ],
+          [
+            "RS-4-0809",
+            "이 오보로 반탁과 찬탁이 좌우 대립으로 굳어졌다는 평가는 학계에서 넓게 공유됩니다."
+          ],
+          [
+            "EV-4-003",
+            "오보의 배후는 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "「소련은 신탁 통치 주장」 오보와 정용욱의 분석(프레시안, 해방일기)",
+            "u": "https://www.pressian.com/pages/articles/65801"
+          },
+          {
+            "t": "모스크바 3상회의 미·소 입장(프레시안)",
+            "u": "https://pressian.com/pages/articles/185901"
+          },
+          {
+            "t": "[글로벌 On&Out] 73년 전의 모스크바 3상회의의 결정과 분단(서울신문, 2018)",
+            "u": "https://m.seoul.co.kr/news/2018/12/04/20181204500087"
+          }
+        ]
+      }
+    ]
   },
   'k-jointcomm1': {
     notes: {   // 정리 — 사용자 정리본 (2026-10-11 위계 정리: 내용 그대로, 머리 항목·세부 항목 구분)
@@ -31558,7 +31755,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P237-이승만.webp',
         caption: '이승만' }
     ],
-    linked: ['k-moscow', 'k-jwau', 'k-jointcomm2', 'w-jointcomm1']
+    linked: ['k-moscow', 'k-jwau', 'k-jointcomm2', 'w-jointcomm1'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0129",
+        "date": "████. 05. 02.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "제1차 미·소 공동 위원회는 ‘누구와 협의해 임시 정부를 만드느냐’에서 막혔습니다. 소련은 반탁 단체를 빼자고, 미국은 표현의 자유를 내세워 포함하자고 했죠."
+          ],
+          [
+            "RS-4-1146",
+            "결렬 책임을 두고 냉전사 연구에서도 시각이 갈립니다. 소련이 친소 정부를 보장받으려 했다는 쪽, 미국도 남쪽 우익을 지키려 양보하지 않았다는 쪽."
+          ],
+          [
+            "RS-4-0809",
+            "이 결렬 직후 정읍 발언이 나왔다는 점에서, 단독 정부 노선의 출발점으로 보는 해석이 많습니다."
+          ],
+          [
+            "EV-4-003",
+            "결렬 책임은 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "미·소 공동위원회 회의록(1946) · 미 국무부 FRUS 1946 Vol. VIII"
+          }
+        ]
+      }
+    ]
   },
   'k-jwau': {
     notes: {   // 정리 — 사용자 정리본 (2026-10-11 위계 정리: 내용 그대로, 머리 항목·세부 항목 구분)
@@ -31592,7 +31834,52 @@ window.TIMELINE_DB = {
         caption: '좌우 합작 운동을 그린 만평',
         ref: '여운형과 김규식이 손을 맞잡고, 극좌와 극우가 각각 뒤에서 두 사람을 잡아당기고 있다.' }
     ],
-    linked: ['k-jointcomm1', 'k-jeongeup', 'k-jointcomm2', 'k-geonjun']
+    linked: ['k-jointcomm1', 'k-jeongeup', 'k-jointcomm2', 'k-geonjun'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0130",
+        "date": "████. 05. 03.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "좌우 합작 운동을 미군정이 적극 지원했죠. 그 의도를 두고 가설이 갈립니다. 진정한 통일 정부 구상이었느냐, 극우·극좌를 견제할 중간파 육성이었느냐."
+          ],
+          [
+            "RS-4-0809",
+            "1947년 여운형 암살로 운동이 사실상 끝나면서, 중도 세력이 설 자리가 사라졌다는 평가가 일반적입니다."
+          ],
+          [
+            "RS-4-1146",
+            "합작 7원칙의 토지 정책이 북한의 무상 몰수·무상 분배와 남쪽 우익의 유상 매수 사이 절충이었다는 점도 주목받습니다."
+          ],
+          [
+            "EV-4-003",
+            "미군정의 의도는 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "「좌우합작 7원칙」(1946. 10) · 미군정 정치고문 보고"
+          }
+        ]
+      }
+    ]
   },
   'k-jointcomm2': {
     notes: {   // 정리 — 사용자 정리본 그대로
@@ -31622,7 +31909,52 @@ window.TIMELINE_DB = {
     },
     sources: [],
     artifacts: [],
-    linked: ['k-jointcomm1', 'k-un-ga', 'w-coldwar', 'w-jointcomm2']
+    linked: ['k-jointcomm1', 'k-un-ga', 'w-coldwar', 'w-jointcomm2'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0131",
+        "date": "████. 05. 03.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "제2차 미·소 공동 위원회 결렬 뒤 미국은 곧장 한국 문제를 유엔에 넘깁니다. 미국이 이미 유엔 이관을 준비하고 있었다는 가설이 있어요."
+          ],
+          [
+            "RS-4-1146",
+            "트루먼 독트린(1947. 3)으로 냉전 노선이 굳어진 뒤라, 공동 위원회는 형식적 절차였다는 해석이죠."
+          ],
+          [
+            "RS-4-0809",
+            "반론은 미국도 막판까지 협상 재개를 시도한 문서가 있다는 겁니다. 결정 시점을 어디로 보느냐의 문제예요."
+          ],
+          [
+            "EV-4-003",
+            "이관 결정 시점은 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "미 국무부 FRUS 1947 Vol. VI · 트루먼 독트린(1947. 3. 12)"
+          }
+        ]
+      }
+    ]
   },
   'k-un-ga': {
     notes: {   // 정리 — 사용자 정리본 그대로
@@ -31651,7 +31983,52 @@ window.TIMELINE_DB = {
     },
     sources: [],
     artifacts: [],
-    linked: ['k-jointcomm2', 'k-un-little', 'w-ww2', 'w-un-ga']
+    linked: ['k-jointcomm2', 'k-un-little', 'w-ww2', 'w-un-ga'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0132",
+        "date": "████. 05. 04.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "유엔 총회가 인구 비례 총선거를 결의했을 때, 소련은 유엔에 이 문제를 다룰 권한이 없다며 반대했습니다."
+          ],
+          [
+            "RS-4-0809",
+            "그래서 유엔 이관 자체를 미국이 다수표를 가진 무대로 옮긴 것으로 보는 해석과, 국제기구를 통한 합법적 해결 시도로 보는 해석이 갈리죠."
+          ],
+          [
+            "RS-4-1146",
+            "소련이 대안으로 내놓은 미·소 양군 동시 철수안도 같이 기록해야 공정하다는 지적이 있습니다."
+          ],
+          [
+            "EV-4-003",
+            "유엔 이관의 성격은 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "유엔 총회 결의 112(II)(1947. 11. 14) · 소련 양군 철수 제안(1947. 9)"
+          }
+        ]
+      }
+    ]
   },
   'k-un-little': {
     notes: {   // 정리 — 사용자 정리본 그대로
@@ -31680,7 +32057,52 @@ window.TIMELINE_DB = {
     },
     sources: [],
     artifacts: [],
-    linked: ['k-un-ga', 'k-samcheonman', 'k-nambuk', 'k-510', 'w-un-little']
+    linked: ['k-un-ga', 'k-samcheonman', 'k-nambuk', 'k-510', 'w-un-little'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0133",
+        "date": "████. 05. 04.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "유엔 소총회가 ‘선거가 가능한 지역’에서 선거를 결의했죠. 그리고 그해 말 총회 결의 195호가 대한민국 정부를 합법 정부로 승인합니다."
+          ],
+          [
+            "RS-4-1146",
+            "결의 195호의 ‘한반도에서 유일한 합법 정부’라는 표현을 두고 해석이 갈립니다. 한반도 전체에 대한 유일 합법이냐, 유엔 감시 선거가 치러진 지역에 한한 합법이냐."
+          ],
+          [
+            "RS-4-0809",
+            "원문 문구가 ‘유엔 임시 위원단이 감시·협의할 수 있었던 지역에 대해’라는 단서를 달고 있어서, 후자 해석에도 근거가 있습니다."
+          ],
+          [
+            "EV-4-003",
+            "결의 해석은 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "유엔 총회 결의 195(III)(1948. 12. 12) 원문"
+          }
+        ]
+      }
+    ]
   },
   'k-jeju43': {
     notes: {   // 정리 — 사용자 정리본(수능 한국사 연표 정리 2022 개정 작업)
@@ -31718,7 +32140,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P283-4-3-사건-위령제-묵념.webp',
         caption: '제주 4·3 사건 위령제' }
     ],
-    linked: ['k-un-little', 'k-510', 'k-yeosun']
+    linked: ['k-un-little', 'k-510', 'k-yeosun'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0137",
+        "date": "████. 05. 06.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "제주 4·3의 희생자 규모, 2003년 정부 진상 조사 보고서는 2만 5,000~3만 명으로 추정했습니다."
+          ],
+          [
+            "RS-4-1146",
+            "명칭은 ‘사건’, ‘항쟁’, ‘봉기’ 등으로 갈리고, 법률상 공식 명칭은 ‘제주 4·3 사건’입니다. 무장대의 봉기와 군경의 과잉 진압, 그 속의 민간인 희생을 함께 기록하자는 게 보고서의 정리였죠."
+          ],
+          [
+            "RS-4-0809",
+            "2003년 대통령의 공식 사과, 2021년 특별법 개정으로 희생자 보상이 시작된 것도 기록에 남깁니다. 성격 규정 논쟁은 아직 진행 중입니다."
+          ],
+          [
+            "EV-4-003",
+            "성격 규정은 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "「제주4·3사건 진상조사보고서」(정부, 2003) · 제주4·3특별법 개정(2021)"
+          }
+        ]
+      }
+    ]
   },
   'k-nambuk': {
     notes: {   // 정리 — 사용자 정리본 (2026-10-11 위계 정리: 내용 그대로, 머리 항목·세부 항목 구분)
@@ -31752,7 +32219,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P238-김구남북협상.webp',
         caption: '남북 협상에 나선 김구' }
     ],
-    linked: ['k-un-little', 'k-samcheonman', 'k-510', 'k-jwau']
+    linked: ['k-un-little', 'k-samcheonman', 'k-510', 'k-jwau'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0138",
+        "date": "████. 05. 07.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "남북 협상에 대한 평가가 둘입니다. 김구·김규식이 북쪽에 이용당했다는 시각과, 분단을 막으려 한 마지막 노력이라는 시각."
+          ],
+          [
+            "RS-4-0809",
+            "협상 당시 북쪽에 이미 인민군이 창설되고 헌법 초안이 준비되고 있었다는 점에서 전자의 근거가 있고, 김구의 「삼천만 동포에게 읍고함」이 남긴 상징성은 후자의 근거죠."
+          ],
+          [
+            "RS-4-1146",
+            "협상 직후 북이 단전을 단행한 것도, 협상의 한계를 보여 준 사건으로 함께 기록됩니다."
+          ],
+          [
+            "EV-4-003",
+            "협상의 평가는 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "김구, 「삼천만 동포에게 읍고함」(1948. 2) · 남북 제정당·사회단체 연석회의 문서"
+          }
+        ]
+      }
+    ]
   },
   'k-510': {
     notes: {   // 정리 — 사용자 정리본 그대로
@@ -31790,7 +32302,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P241-제헌국회의원.webp',
         caption: '제헌 국회의원' }
     ],
-    linked: ['k-un-little', 'k-nambuk', 'k-jeju43', 'k-constitution', 'k-rok']
+    linked: ['k-un-little', 'k-nambuk', 'k-jeju43', 'k-constitution', 'k-rok'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0134",
+        "date": "████. 05. 05.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "5·10 총선거의 투표율은 95% 남짓. 민주 선거에 대한 열기였다는 해석과, 향보단 등을 통한 동원과 압력이 있었다는 지적이 함께 있습니다."
+          ],
+          [
+            "RS-4-0809",
+            "김구·김규식 계열과 좌익이 불참했고, 제주 두 선거구는 4·3으로 무효가 됐죠. 그래서 ‘남한 단독 선거’라는 성격 규정이 함께 따라다닙니다."
+          ],
+          [
+            "RS-4-1146",
+            "그럼에도 보통·평등·직접·비밀 원칙의 첫 민주 선거였다는 의의는 대체로 인정됩니다."
+          ],
+          [
+            "EV-4-003",
+            "선거의 성격은 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "국회선거위원회 선거 결과 발표(1948. 5) · 유엔 임시 한국위원단 보고서"
+          }
+        ]
+      }
+    ]
   },
   'k-constitution': {
     notes: {   // 정리 — 사용자 정리본(수능 한국사 연표 정리 2022 개정 작업) 「제헌 헌법 공포(1948)」 항목 그대로
@@ -31844,7 +32401,52 @@ window.TIMELINE_DB = {
         caption: '제헌 헌법이 실린 관보',
         note: 'CE 1948년 9월 1일 발행된 대한민국 첫 관보로, 제헌 헌법이 실려 있다. 대한민국 임시 정부와 3·1 운동을 계승한다는 인식과 정부 수립 당시의 헌정 질서를 살펴보는 자료이다.' }
     ],
-    linked: ['k-510', 'k-rok', 'k-gov-rhee', 'k-pres1', 'k-provisional', 'k-amend1']
+    linked: ['k-510', 'k-rok', 'k-gov-rhee', 'k-pres1', 'k-provisional', 'k-amend1'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0135",
+        "date": "████. 05. 05.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "제헌 헌법의 권력 구조가 원래 내각 책임제였다는 사실, 유진오의 초안이 그랬죠. 이승만의 반대로 막판에 대통령제로 바뀌었습니다."
+          ],
+          [
+            "RS-4-1146",
+            "그래서 국무총리와 국무원이 남은 ‘혼합형’ 구조가 됐다는 거예요. 이 어정쩡한 구조가 이후 개헌 파동의 씨앗이었다는 가설이 있습니다."
+          ],
+          [
+            "RS-4-0809",
+            "경제 조항의 균등·통제 경제 성격도 눈에 띄는데, 바이마르 헌법과 임시 정부 건국 강령의 영향을 함께 보는 견해가 많습니다."
+          ],
+          [
+            "EV-4-003",
+            "권력 구조 변경 경위는 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "유진오, 「헌법기초회고록」 · 제헌국회 속기록(1948. 6)"
+          }
+        ]
+      }
+    ]
   },
   'k-yeosun': {
     notes: {
@@ -31877,7 +32479,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P239-여수주민들.webp',
         caption: '여수 주민들' }
     ],
-    linked: ['k-jeju43', 'k-rok', 'k-gov-rhee']
+    linked: ['k-jeju43', 'k-rok', 'k-gov-rhee'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0140",
+        "date": "████. 05. 08.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "오랫동안 ‘여순 반란 사건’으로 불렸는데, 2021년 특별법은 ‘여수·순천 10·19 사건’으로 이름을 정했습니다."
+          ],
+          [
+            "RS-4-0809",
+            "14연대 군인들의 봉기라는 사실과, 진압 과정에서 협력자 색출로 민간인이 대거 희생된 사실을 함께 기록하자는 취지죠."
+          ],
+          [
+            "RS-4-1146",
+            "이 사건이 국가 보안법 제정(1948. 12)과 숙군으로 이어졌다는 점에서, 대한민국 초기 국가 체제를 만든 사건으로 보는 연구가 많습니다."
+          ],
+          [
+            "EV-4-003",
+            "사건의 명칭·성격은 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "여수·순천 10·19사건 진상규명 및 희생자 명예회복에 관한 특별법(2021)"
+          }
+        ]
+      }
+    ]
   },
   'k-625': {
     notes: {   // 정리 — 사용자 정리본 (2026-10-11 위계 정리: 내용 그대로, 머리 항목·세부 항목 구분)
@@ -31958,7 +32605,61 @@ window.TIMELINE_DB = {
         { from: [175, 60], to: [220, 200], label: '남침' },
         { from: [200, 100], to: [175, 35], label: '북진' }
       ]
-    }
+    },
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0141",
+        "date": "████. 05. 08.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "6·25 전쟁의 기원 논쟁은 크게 세 단계였습니다. 북한의 남침을 강조한 전통주의, 내전적 기원을 강조한 커밍스 등의 수정주의, 그리고 소련 문서 공개 뒤의 재정리."
+          ],
+          [
+            "RS-4-1146",
+            "1990년대 공개된 구소련 문서로 김일성이 스탈린과 마오쩌둥의 동의를 얻어 전쟁을 준비하고 개시했다는 사실은 분명해졌습니다."
+          ],
+          [
+            "RS-4-0809",
+            "커밍스는 그 뒤에도 “내전은 어느 한쪽이 시작하는 게 아니라 복잡한 역사 속에서 자라난다”는 입장을 유지했죠. 개전 책임과 전쟁의 구조적 배경을 구분하자는 논점으로 남아 있습니다."
+          ],
+          [
+            "EV-4-003",
+            "개전 책임은 문서로 확인된 사실로 기록하고, 구조적 배경 논쟁은 주해로만 둔다."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "「한국전쟁 기원」 논쟁(서울신문, 새로 쓰는 한국현대사, 1995)",
+            "u": "https://m.seoul.co.kr/news/1995/08/21/19950821012001"
+          },
+          {
+            "t": "[한국전쟁 名著] 커밍스 수정주의는 반박과 극복의 대상(서울신문, 2010)",
+            "u": "https://m.seoul.co.kr/news/2010/06/23/20100623011003"
+          },
+          {
+            "t": "「김일성·모택동·스탈린의 합작극」 드러나(서울신문, 1994)",
+            "u": "https://www.seoul.co.kr/news/1994/07/21/19940721009001"
+          }
+        ]
+      }
+    ]
   },
   // ── 경제 개발 5개년 계획 묶음 (2026-10-10) — 개요: 동아출판 한국사2 Ⅱ-4 본문 ──
   'k-era-econ12': {
@@ -32183,7 +32884,52 @@ window.TIMELINE_DB = {
         { from: [175, 60], to: [220, 200], label: '남침' },
         { from: [200, 100], to: [175, 35], label: '북진' }
       ]
-    }
+    },
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0136",
+        "date": "████. 05. 06.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "이승만 정부 평가는 극단으로 갈립니다. 대한민국 건국과 한·미 동맹, 농지 개혁을 이끈 지도자라는 평가와, 장기 집권·부정 선거로 4·19를 부른 독재자라는 평가."
+          ],
+          [
+            "RS-4-0809",
+            "농지 개혁의 실질 주도권을 두고도 가설이 있습니다. 이승만의 결단이었느냐, 조봉암 농림부 장관과 국회가 밀어붙인 것이냐."
+          ],
+          [
+            "RS-4-1146",
+            "두 평가가 한 인물에 동시에 성립한다는 걸 기록하는 게 이 녹취의 목적입니다. 한쪽만 남기면 기록이 기울죠."
+          ],
+          [
+            "EV-4-003",
+            "인물 평가는 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "「농지개혁법」(1949) 국회 심의 기록 · 「3·15 부정선거 관련 판결」"
+          }
+        ]
+      }
+    ]
   },
   'k-gov-chang': {
     notes: {   // 정리 — 사용자 정리본 (2026-10-11 위계 정리: 내용 그대로, 머리 항목·세부 항목 구분)
@@ -32227,7 +32973,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P260-5-16-박정희.webp',
         caption: '5·16 군사 정변과 박정희' }
     ],
-    linked: ['k-gov-rhee', 'k-gov-park']
+    linked: ['k-gov-rhee', 'k-gov-park'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0142",
+        "date": "████. 05. 09.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "장면 내각은 ‘무능한 정부’라는 평가가 오래 따라다녔습니다. 5·16 세력이 쿠데타의 명분으로 그 이미지를 키운 면도 있다는 지적이 있죠."
+          ],
+          [
+            "RS-4-0809",
+            "재평가의 근거는 경제 개발 5개년 계획 초안이 장면 정부 때 이미 마련돼 있었다는 점입니다. 이후 정부가 이를 수정해 계승했다는 가설이에요."
+          ],
+          [
+            "RS-4-1146",
+            "9개월이라는 짧은 집권 기간에 정책 성과를 판단하기 어렵다는 점도 같이 기록합니다."
+          ],
+          [
+            "EV-4-003",
+            "정부 평가는 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "부흥부·경제기획원 「경제개발 5개년계획(시안)」(1960~1961)"
+          }
+        ]
+      }
+    ]
   },
   'k-gov-park': {
     notes: {   // 정리 — 사용자 정리본 (2026-10-11 위계 정리: 내용 그대로, 머리 항목·세부 항목 구분)
@@ -32358,7 +33149,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P276-하기식.webp',
         caption: '하기식' }
     ],
-    linked: ['k-gov-chang', 'k-gov-choi', 'e-vietwar-end']
+    linked: ['k-gov-chang', 'k-gov-choi', 'e-vietwar-end'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0143",
+        "date": "████. 05. 09.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "1960~70년대 고도성장의 원인을 두고 가설이 여럿입니다. 국가가 산업을 이끈 ‘발전 국가론’, 수출 시장과 냉전 원조·베트남 특수 같은 국제 여건, 그리고 교육받은 노동력."
+          ],
+          [
+            "RS-4-1146",
+            "성장의 공과 함께 유신 체제의 인권 침해와 노동 탄압도 같은 시기의 기록입니다. 두 측면을 떼어 내면 어느 쪽이든 기록이 기웁니다."
+          ],
+          [
+            "RS-4-0809",
+            "최근엔 성장의 원인을 지도자 개인보다 제도와 국제 환경의 결합으로 설명하는 연구가 늘고 있습니다."
+          ],
+          [
+            "EV-4-003",
+            "성장 요인과 정부 평가는 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "경제기획원 「경제개발 5개년계획」 · 유신헌법(1972)"
+          }
+        ]
+      }
+    ]
   },
   'k-gov-choi': {
     notes: {   // 정리 — 사용자 정리본(수능 한국사 연표 정리 2022 개정 작업)
@@ -32405,7 +33241,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P267-전일빌딩헬기.webp',
         caption: '전일빌딩의 헬기 사격 흔적' }
     ],
-    linked: ['k-gov-park', 'k-gov-chun']
+    linked: ['k-gov-park', 'k-gov-chun'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0144",
+        "date": "████. 05. 10.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "최규하 정부는 12·12 사태와 5·18 시기의 대통령 정부인데, 당시 대통령의 실제 역할은 공백으로 남아 있습니다."
+          ],
+          [
+            "RS-4-0809",
+            "1990년대 재판에서 최규하 전 대통령이 증언을 끝내 거부하면서, 그가 무엇을 알고 무엇을 결정했는지 확인할 길이 막혔죠."
+          ],
+          [
+            "RS-4-1146",
+            "그래서 ‘허수아비 대통령’이었다는 해석과, 제한된 권한 안에서 나름의 판단을 했다는 해석 모두 증거가 부족합니다."
+          ],
+          [
+            "EV-4-003",
+            "대통령의 역할은 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "12·12 및 5·18 사건 재판 기록(1996~1997)"
+          }
+        ]
+      }
+    ]
   },
   'k-gov-chun': {
     notes: {   // 정리 — 사용자 정리본 (2026-10-11 위계 정리: 내용 그대로, 머리 항목·세부 항목 구분)
@@ -32484,7 +33365,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P282-직선제개헌기사.webp',
         caption: '직선제 개헌 기사' }
     ],
-    linked: ['k-gov-choi', 'k-gov-roh']
+    linked: ['k-gov-choi', 'k-gov-roh'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0145",
+        "date": "████. 05. 10.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "전두환 정부 시기 물가 안정과 고성장을 두고, 정책의 성과냐 저유가·저금리·저달러의 ‘3저 호황’ 덕이냐 논쟁이 있습니다."
+          ],
+          [
+            "RS-4-1146",
+            "경제 지표와 별개로, 12·12 군사 반란과 5·18 민주화 운동 유혈 진압은 1997년 대법원 판결로 사법적 판단이 내려진 사실입니다."
+          ],
+          [
+            "RS-4-0809",
+            "그래서 이 녹취에서 가설로 다룰 수 있는 건 경제 성과의 원인 배분까지라는 점을 분명히 해 둡니다."
+          ],
+          [
+            "EV-4-003",
+            "경제 성과의 원인은 주해로만. 사법 판단이 내려진 사실은 확정 기록 그대로."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "대법원 1997. 4. 17. 선고 96도3376 판결(12·12, 5·18 사건)"
+          }
+        ]
+      }
+    ]
   },
   'k-gov-roh': {
     notes: {   // 정리 — 사용자 정리본 (머리 항목 아래 세부 항목으로 배치 정리, 2026-10-10)
@@ -32529,7 +33455,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P301-남북한유엔동시가입.webp',
         caption: '남북한 유엔 동시 가입' }
     ],
-    linked: ['k-gov-chun', 'k-gov-kys', 'w-world-order']
+    linked: ['k-gov-chun', 'k-gov-kys', 'w-world-order'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0146",
+        "date": "████. 05. 11.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "노태우 정부의 북방 정책, 소련·중국과의 수교를 이룬 성과죠. 그 구상의 기원을 두고 가설이 있습니다."
+          ],
+          [
+            "RS-4-0809",
+            "전두환 정부 말기 외교 라인에서 이미 북방 정책 구상이 있었고, 1988년 올림픽이 공산권과의 접촉 통로가 됐다는 해석이요."
+          ],
+          [
+            "RS-4-1146",
+            "또 남북 기본 합의서와 한반도 비핵화 공동 선언(1991)이 이후 남북 관계의 출발점이 됐다는 평가도 함께 기록합니다."
+          ],
+          [
+            "EV-4-003",
+            "정책 기원은 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "남북 기본합의서(1991) · 한·소 수교(1990), 한·중 수교(1992)"
+          }
+        ]
+      }
+    ]
   },
   'k-gov-kys': {
     notes: {   // 정리 — 사용자 정리본 (머리 항목 아래 세부 항목으로 배치 정리, 2026-10-10)
@@ -32587,7 +33558,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P291-금모으기운동.webp',
         caption: '금 모으기 운동' }
     ],
-    linked: ['k-gov-roh', 'k-gov-kdj']
+    linked: ['k-gov-roh', 'k-gov-kdj'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0147",
+        "date": "████. 05. 11.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "1997년 외환 위기의 원인, 정부의 정책 실패냐 구조적 요인이냐로 갈립니다."
+          ],
+          [
+            "RS-4-1146",
+            "단기 외채 급증과 재벌의 과잉 투자, 금융 감독 부실 같은 국내 요인과, 태국에서 시작된 아시아 금융 위기의 전염이라는 국제 요인이 겹쳤다는 게 대체적 결론이죠."
+          ],
+          [
+            "RS-4-0809",
+            "금융 실명제·하나회 해체 같은 개혁 성과와 위기의 책임이 한 정부에 함께 기록되는 셈입니다."
+          ],
+          [
+            "EV-4-003",
+            "외환 위기 원인 배분은 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "국회 IMF 환란 국정조사 보고서(1999) · 금융실명제 긴급명령(1993)"
+          }
+        ]
+      }
+    ]
   },
   'k-gov-kdj': {
     notes: {   // 정리 — 사용자 정리본 (머리 항목 아래 세부 항목으로 배치 정리, 2026-10-10)
@@ -32662,7 +33678,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P305-여성국제전범법정.webp',
         caption: '여성 국제 전범 법정' }
     ],
-    linked: ['k-gov-kys', 'k-gov-rmh']
+    linked: ['k-gov-kys', 'k-gov-rmh'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0148",
+        "date": "████. 05. 12.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "외환 위기 극복 과정에서 IMF가 요구한 고금리·긴축 처방이 옳았느냐는 논쟁이 국제적으로 있었습니다. 스티글리츠 같은 경제학자는 과도한 긴축이 위기를 키웠다고 비판했죠."
+          ],
+          [
+            "RS-4-0809",
+            "구조 조정으로 빠르게 위기를 넘겼다는 평가와, 그 과정에서 비정규직 확대 등 노동 시장 구조가 바뀌었다는 평가가 함께 있습니다."
+          ],
+          [
+            "RS-4-1146",
+            "대북 포용 정책과 첫 남북 정상 회담(2000)에 대한 평가도 여전히 엇갈리는 영역이라, 쟁점별로 근거를 나눠 적습니다."
+          ],
+          [
+            "EV-4-003",
+            "정책 평가는 주해로만. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "Joseph Stiglitz, 「Globalization and Its Discontents」(2002) · 6·15 남북 공동 선언(2000)"
+          }
+        ]
+      }
+    ]
   },
   'k-gov-rmh': {
     fileRef: '동아출판 한국사1·2',
@@ -32726,7 +33787,52 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P306-공동역사교과서3.webp',
         caption: '한·중·일 공동 역사 교재 3' }
     ],
-    linked: ['k-gov-kdj', 'k-gov-lmb']
+    linked: ['k-gov-kdj', 'k-gov-lmb'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0149",
+        "date": "████. 05. 12.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "노무현 정부 이후의 기록은 아직 역사학의 가설을 세울 만큼 사료가 열리지 않았습니다. 대통령 지정 기록물은 최대 15년, 사생활 관련은 30년까지 보호되거든요."
+          ],
+          [
+            "RS-4-1146",
+            "이 정부 때 대통령 기록물 관리법(2007)이 만들어져 기록 이관이 제도화됐다는 점은 기록할 만합니다. 퇴임 뒤 기록 사본 반출을 둘러싼 논란도 있었고요."
+          ],
+          [
+            "RS-4-0809",
+            "평가가 진행 중인 시기라, 쟁점은 사실 관계 중심으로만 적어 둡니다."
+          ],
+          [
+            "EV-4-003",
+            "현재사 평가는 보류. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "「대통령기록물 관리에 관한 법률」(2007) 지정기록물 보호기간 조항"
+          }
+        ]
+      }
+    ]
   },
   'k-gov-lmb': {
     fileRef: '동아출판 한국사1·2',
@@ -32773,7 +33879,48 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P295-4대강녹조.webp',
         caption: '4대강 녹조' }
     ],
-    linked: ['k-gov-rmh', 'k-gov-pgh']
+    linked: ['k-gov-rmh', 'k-gov-pgh'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0150",
+        "date": "████. 05. 13.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "2008년 세계 금융 위기 대응은 비교적 빠른 회복으로 평가받는 반면, 4대강 사업은 효과와 환경 영향을 두고 감사와 조사가 여러 차례 이어졌습니다."
+          ],
+          [
+            "RS-4-0809",
+            "같은 정부에 대해 경제 위기 대응과 대형 국책 사업 평가가 따로 움직이는 셈이죠. 결론은 아직 학계의 영역이 아닙니다."
+          ],
+          [
+            "EV-4-003",
+            "현재사 평가는 보류. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "감사원 4대강 사업 감사 결과(2013·2018) · G20 정상회의(2010)"
+          }
+        ]
+      }
+    ]
   },
   'k-gov-pgh': {
     fileRef: '동아출판 한국사1·2',
@@ -32830,7 +33977,48 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P302-이산가족상봉(2014).webp', span: true,
         caption: '이산가족 상봉(2014)' }
     ],
-    linked: ['k-gov-lmb', 'k-gov-moon']
+    linked: ['k-gov-lmb', 'k-gov-moon'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0151",
+        "date": "████. 05. 13.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "2017년 3월 10일 헌법 재판소가 대통령 탄핵을 인용했습니다. 헌정사 첫 대통령 파면이죠."
+          ],
+          [
+            "RS-4-1146",
+            "이후 대통령 기록물을 권한 대행이 지정 기록물로 봉인한 범위를 두고 논란이 있었습니다. 사료가 언제 어디까지 열릴지가 이 시기 연구의 전제 조건입니다."
+          ],
+          [
+            "EV-4-003",
+            "현재사 평가는 보류. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "헌법재판소 2017. 3. 10. 2016헌나1 결정"
+          }
+        ]
+      }
+    ]
   },
   'k-gov-moon': {
     fileRef: '동아출판 한국사1·2',
@@ -32889,7 +34077,48 @@ window.TIMELINE_DB = {
       { slot: 'auto', src: 'assets/w1/근현대/한국/미래엔/P303-카누단일팀.webp',
         caption: '카누 남북 단일팀' }
     ],
-    linked: ['k-gov-pgh', 'k-gov-yoon']
+    linked: ['k-gov-pgh', 'k-gov-yoon'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0152",
+        "date": "████. 05. 14.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-1146",
+            "2018년 세 차례 남북 정상 회담과 첫 북·미 정상 회담이 이 시기의 큰 사건이었습니다. 그 성과와 한계에 대한 평가는 정치적 입장에 따라 크게 갈립니다."
+          ],
+          [
+            "RS-4-0809",
+            "기록물 보호 기간이 끝나지 않아 교섭 과정의 1차 사료가 대부분 닫혀 있습니다. 가설을 세우기엔 이른 시기예요."
+          ],
+          [
+            "EV-4-003",
+            "현재사 평가는 보류. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "4·27 판문점 선언(2018) · 9월 평양 공동 선언(2018)"
+          }
+        ]
+      }
+    ]
   },
   'k-gov-yoon': {
     fileRef: '동아출판 한국사1·2',
@@ -32912,7 +34141,52 @@ window.TIMELINE_DB = {
     },
     sources: [],
     artifacts: [],
-    linked: ['k-gov-moon']
+    linked: ['k-gov-moon'],
+    annex: [
+      {
+        "type": "녹취",
+        "no": "TR-KR-0153",
+        "date": "████. 05. 14.",
+        "place": "제4지부 · 현대사 열람실",
+        "speakers": [
+          {
+            "code": "RS-4-1146",
+            "role": "근현대 주해관"
+          },
+          {
+            "code": "RS-4-0809",
+            "role": "사료 판독관"
+          },
+          {
+            "code": "EV-4-003",
+            "role": "평가관"
+          }
+        ],
+        "lines": [
+          [
+            "RS-4-0809",
+            "2024년 12월 3일 비상계엄 선포와 국회의 해제 의결, 그리고 2025년 4월 4일 헌법 재판소의 파면 결정이 이 시기 기록의 중심입니다."
+          ],
+          [
+            "RS-4-1146",
+            "관련 형사 재판과 조사가 이어지고 있어, 역사적 평가는커녕 사실 관계 확정도 진행 중입니다."
+          ],
+          [
+            "RS-4-0809",
+            "이 기록은 확정된 결정문과 공식 기록만 대조 근거로 삼고, 가설은 남기지 않습니다."
+          ],
+          [
+            "EV-4-003",
+            "현재사 평가는 보류. 확정 기록 유지."
+          ]
+        ],
+        "refs": [
+          {
+            "t": "헌법재판소 2025. 4. 4. 2024헌나8 결정"
+          }
+        ]
+      }
+    ]
   },
   'k-samil': {
     notes: {   // 정리 — 사용자 정리본(수능 한국사 연표 정리 2022 개정 작업)
@@ -33033,7 +34307,7 @@ window.TIMELINE_DB = {
       {
         "type": "녹취",
         "no": "TR-KR-0094",
-        "date": "1987. 04. 11.",
+        "date": "████. 04. 11.",
         "place": "제4지부 · 근현대 열람실",
         "speakers": [
           {

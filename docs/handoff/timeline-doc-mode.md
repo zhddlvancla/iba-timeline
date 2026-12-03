@@ -41,3 +41,14 @@ On 2026-09-22 the user asked to restyle 기록 열람 (SyncDialog) as scanned pa
 **How to apply:** when extending to other risk nodes, write `{{원본|왜곡}}` pairs plus a `lumina` block, and keep the originals identical to textbook wording.
 
 Related: [timeline-node-terminology](timeline-node-terminology.md)
+
+
+## 2026-12-03 — 부속 자료 녹취록 · 상기 작전 보고 · 기록 두께 폐지
+
+- **기록 두께 게이지 폐지.** 기록 열람 머리의 부속 자료 버튼은 `등재 N건`(= `db.annex.length`)만 보여 준다. `window.recordThickness`는 삭제했다.
+- **부속 자료 = 연구원 녹취록.** `db.annex`에 `{ type:'녹취', no, date, place, speakers:[{code,role}], lines:[[code|'NOTE', text]], refs:[{t,u?}] }`를 넣으면 `AnnexTranscripts`가 문서 배경 없이 글씨만으로 그린다(녹취가 없으면 옛 EntryList). 내용은 노드별로 검색한 **비정설 가설**을 연구원들이 논하고, 평가관(EV)이 “주해로만, 확정 기록 유지”로 닫는 형식이다. 날짜는 `████. MM. DD.`(연도 판독 불가) — 1987 같은 실제 연도를 쓰면 최근 연구 인용과 시대가 어긋난다.
+  - 원본: `work/annex/k1~k4.py`(한국 줄기 153건 완료), 공통 화자·형식 `work/annex/common.py`, 변환 `python3 work/annex/dump.py korea k1` → `k1.json`, 등재 `python3 work/annex/apply_annex.py work/annex/k1.json …`. 연구원 코드: 지부 번호 RS-4-xxxx(한국)·RS-2(동아시아)·RS-1(유럽·미주)·RS-3(서아시아·인도), 평가관 EV-n-00x.
+  - 현대사(2003년 이후 정부)는 사료 보호기간 때문에 가설을 세우지 않고 “평가 보류”로 기록했다. 사법 판단이 내려진 사실(12·12·5·18 등)은 가설로 다루지 않는다.
+  - 남은 작업: 유럽·미주, 동아시아, 서아시아·인도 줄기의 메인 노드 녹취록.
+- **상기 작전 보고 탭**(`research`, ANAMNESIS)은 대응요원 접속에서만 보인다. 학생 보고는 교사가 구글 설문·클래스룸으로 받아 승인한 것만 `python3 tools/add_report.py reports.json`으로 등재한다. 입력 `[{node, code, date, op, body}]` → `db.research`에 `{type:'작전 보고', op, author_code, year, body}` 추가(중복 건너뜀). 학생 실명 금지, 등록 코드만.
+- **위험 노드 왜곡 보고 탭**은 본문 `{{원본|왜곡}}`이 없어도 `db.lumina`가 있으면 대응요원 접속에서 열린다(개작 시도 차단형 — 봉인 없음, 차단 현황 표). 자세한 내용은 `timeline-node-terminology.md` 2026-12-03 절.
