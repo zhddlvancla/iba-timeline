@@ -17,3 +17,12 @@ Render logic: the `is-sync` class is added only when `!e.linkTo && !e.noSync`, s
 **Why:** The user refers to nodes by these terms in future conversations.
 
 **2026-11-18 중국 국가·왕조 표기.** 동아시아 줄기의 중국 국가·왕조 노드에는 `수(隋)`처럼 국가명에 한자를 병기한다. 같은 이름을 쓰는 남조·북조의 국가와 현대 중국의 국가명에도 적용한다. 역사 지구본의 해당 명칭도 노드와 맞춘다.
+
+
+## 2026-12-03 — 한국 줄기 위험 노드 확대
+
+- The user asked for every Korea-track node **before liberation (1945)** to be a 위험 노드, with content drawn from searched 동북공정 (Chinese Northeast Project) and Japanese history-distortion material. Scope: 125 main nodes before 1945 plus the four period nodes (`k-era-samguk/mudan/munhwa/malsal`). 1945 nodes (`k-liberation`, `k-geonjun`, `k-moscow`) and everything after stay clean. Total risk nodes: 130 (incl. the older `k-russo-japan` sub node).
+- `risk.kind` is one of `동북 공정` · `식민 사관` · `일본의 역사 왜곡`. Each has `note` (what LUMINA is trying to rewrite) and `evidence` (the real-world distortion it mirrors + `원본 기록:` the textbook fact).
+- Every one of them also has `TIMELINE_DB[id].lumina` (claims = the distorted statements, evidence = event body + textbook facts, cite by kind). Source data and the apply script: `work/risk_data.py` → `work/risk_data.json`, `work/apply_risk.py`.
+- **No `{{원본|왜곡}}` redactions were added** — textbook-derived text is untouched. A risk node without redactions now still shows the red LUMINA 왜곡 보고 tab in 대응요원 접속, rendered as a *blocked attempt* (차단 현황 table, no sealed tabs; guidance points the student to 상기 작전 보고). Nodes with redactions (발해 etc.) keep the old correct-to-unseal flow.
+- Real-world anchors used (searched 2026-12-03): 동북공정 고구려·발해·부여 지방정권론, 요하문명론, 한사군 한반도설, 수·당 전쟁 국내전론, 고려의 고구려 계승 부정, 번속국론; 식민사관 정체성론(후쿠다 도쿠조)·타율성론·당파성론(시데하라 「한국정쟁지」)·금석병용기·삼국사기 초기기록 불신론·토지 국유론; 일본 교과서 임나일본부설 재등장(지유샤 2015), 칠지도 헌상설, 임진왜란 ‘조선 출병’, 강화도 조약·을사조약 합법론, 3·1 운동 축소(2017 검정), 관동 대지진 학살 각주 처리(2017)·일본 정부 ‘기록 없음’(2023), 강제 연행→동원 수정(2022·2025 검정), 아소 다로 창씨개명 발언(2003), 샌프란시스코 회의 교전국 불인정.
