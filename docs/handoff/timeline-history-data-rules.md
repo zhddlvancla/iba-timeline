@@ -67,6 +67,7 @@ User rules for timeline-app history data, set 2026-09-29 during DENDRO P0:
 
 9. **Korea 삼국 시대 (user, 2026-10-09):**
    - The 4 갈래 now start at the 신라 node (BRANCH_YEAR −57). 고구려 −37, 백제 −18 and 가야 42 sit on their lanes. The hourglass and lane captions were removed.
+   - **2026-12-03 한국 줄기 주요 사건 서브 노드 17개 추가**(사용자 지시: “한국 줄기에서 주요 사건 서브 노드로 만든다 예를 들면 살수대첩처럼”). 모두 `kind: 'event', noSync: true, focusOnly: true`(기록 열람 없음, 본문만). 본문은 각 상위 노드 기록(교과서 정리·용어 풀이)의 문장을 그대로 옮겼다: 평양 천도 427(고구려 갈래) · 관산성 전투 554(백제 갈래) · 살수 대첩 612 · 안시성 전투 645(고구려 갈래) · 매소성 전투 675 · 기벌포 전투 676 · 서희의 외교 담판 993 · 귀주 대첩 1019 · 동북 9성 1107 · 강화도 천도 1232 · 처인성 전투 1232 · 삼별초 항쟁 1270~1273 · 위화도 회군 1388 · 한산도 대첩 1592 · 진주 대첩 1592 · 행주 대첩 1593 · 명량 대첩 1597. 추가 스크립트 `work/add_subnodes.py`(비공개). 노량 해전은 기록에 설명 문장이 없어 넣지 않았다. 검증: PC·아이패드 모사(1024×768·820×1180)에서 네 줄기 1,072개·한국 포커스 281개 이름표 겹침 0.
    - **2026-12-03 변경(사용자 지시: “메인 기록줄기 4개 모두 표시될 때 한국 줄기의 주요 사건과 조선까지 왕들의 노드가 표시되도록”):** focusOnly 노드 59개(삼국·고려·조선의 왕·사건)는 이제 네 줄기 전체 화면에서도 보인다. 숨는 것은 다른 줄기를 포커스했을 때뿐이다. 전체 화면에서는 갈래(sub) 없이 한국 본선 위에 놓이고, 갈래는 한국 포커스에서만 나뉜다. 검증: PC 1372×892·1280×800, 아이패드 모사 1024×768·1180×820·820×1180에서 이름표 1,055개 겹침 0·상자 밖 0. 아래 ‘show only when the Korea track is focused’는 이 변경 전 설명이다.
    - 25 **focusOnly** main nodes (`focusOnly: true`) show only when the Korea track is focused. They have records. Kings are placed at the start of their reign, with yearLabel showing the reign (e.g. '391~412 CE') taken from the textbook appendix 왕 계보표.
      - 고구려 lane (sub 0): 태조왕 … 장수왕, 고구려-수 전쟁 598~614, 고구려-당 전쟁 645, 고구려 멸망 668.
