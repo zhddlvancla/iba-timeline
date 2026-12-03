@@ -67,6 +67,7 @@ User rules for timeline-app history data, set 2026-09-29 during DENDRO P0:
 
 9. **Korea 삼국 시대 (user, 2026-10-09):**
    - The 4 갈래 now start at the 신라 node (BRANCH_YEAR −57). 고구려 −37, 백제 −18 and 가야 42 sit on their lanes. The hourglass and lane captions were removed.
+   - **2026-12-03 변경(사용자 지시: “메인 기록줄기 4개 모두 표시될 때 한국 줄기의 주요 사건과 조선까지 왕들의 노드가 표시되도록”):** focusOnly 노드 59개(삼국·고려·조선의 왕·사건)는 이제 네 줄기 전체 화면에서도 보인다. 숨는 것은 다른 줄기를 포커스했을 때뿐이다. 전체 화면에서는 갈래(sub) 없이 한국 본선 위에 놓이고, 갈래는 한국 포커스에서만 나뉜다. 검증: PC 1372×892·1280×800, 아이패드 모사 1024×768·1180×820·820×1180에서 이름표 1,055개 겹침 0·상자 밖 0. 아래 ‘show only when the Korea track is focused’는 이 변경 전 설명이다.
    - 25 **focusOnly** main nodes (`focusOnly: true`) show only when the Korea track is focused. They have records. Kings are placed at the start of their reign, with yearLabel showing the reign (e.g. '391~412 CE') taken from the textbook appendix 왕 계보표.
      - 고구려 lane (sub 0): 태조왕 … 장수왕, 고구려-수 전쟁 598~614, 고구려-당 전쟁 645, 고구려 멸망 668.
      - 백제 lane (sub 1): 고이왕 … 성왕, 백제 멸망 660.

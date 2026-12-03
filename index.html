@@ -32165,7 +32165,7 @@ function SemanticPop({ sem, st, onPick, onClose }) {
 function SubNav({ tracks, setTracks, query, setQuery, focusedTrack, onFocusTrack, accessMode = 'researcher' }) {
   const toggle = (k) => setTracks({ ...tracks, [k]: !tracks[k] });
 
-  const visibleCount = TIMELINE_DATA.events.filter(e => tracks[e.track] && (!focusedTrack || e.track === focusedTrack) && (!e.focusOnly || focusedTrack === e.track)).length;
+  const visibleCount = TIMELINE_DATA.events.filter(e => tracks[e.track] && (!focusedTrack || e.track === focusedTrack) && (!e.focusOnly || !focusedTrack || focusedTrack === e.track)).length;
   const totalCount = TIMELINE_DATA.events.length;
   const activeCount = Object.values(tracks).filter(Boolean).length;
   // 대응요원 접속 — 상황판을 왜곡 대응 모드로 바꾼다
@@ -32179,7 +32179,7 @@ function SubNav({ tracks, setTracks, query, setQuery, focusedTrack, onFocusTrack
     return TIMELINE_DATA.events.filter(e => {
       if (!tracks[e.track]) return false;
       if (focusedTrack && e.track !== focusedTrack) return false;
-      if (e.focusOnly && focusedTrack !== e.track) return false;
+      if (e.focusOnly && focusedTrack && focusedTrack !== e.track) return false;
       return [e.label, e.en, e.state, e.theme, String(e.year), e.body]
         .some(v => v && String(v).toLowerCase().includes(q));
     }).length;
@@ -33401,7 +33401,8 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
       if (e.hidden) return false;
       if (!tracks[e.track]) return false;
       if (focusedTrack && e.track !== focusedTrack) return false;   // 포커스 — 다른 줄기는 숨김
-      if (e.focusOnly && focusedTrack !== e.track) return false;   // 삼국 시대 왕·사건 — 그 줄기를 눌렀을 때만
+      // 한국 줄기 왕·사건(focusOnly) — 네 줄기 전체 화면과 한국 포커스에서 보이고, 다른 줄기를 포커스하면 숨는다 (2026-12-03 사용자 지시)
+      if (e.focusOnly && focusedTrack && focusedTrack !== e.track) return false;
       if (!q) return true;
       return [e.label, e.en, e.state, e.theme, String(e.year), e.body].some(v => v && v.toLowerCase().includes(q));
     });
