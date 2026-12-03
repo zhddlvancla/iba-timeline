@@ -3726,8 +3726,19 @@ html.lecture .footer__trace,html.lecture .footer__ro{display:none}
 .d2-layer__bar{display:block;height:17px}
 .d2-layer__end{display:block;height:1px}
 
-/* 기록 두께 게이지 옆 건수 */
-.sync-head__ratio-n{font-family:var(--font-ko);font-size:12px;color:var(--amber-dim);margin-top:3px;white-space:nowrap}
+/* 부속 자료 — 연구원 녹취록: 문서 배경 없이 글씨만 */
+.annex-tr{display:flex;flex-direction:column;gap:28px;padding:14px 16px 18px;font-family:var(--font-ko);color:var(--amber)}
+.annex-tr__meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--amber-dim)}
+.annex-tr__who{margin-top:4px;font-family:var(--font-mono);font-size:12px;color:var(--amber-dim);word-break:keep-all}
+.annex-tr__lines{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.annex-tr__line{margin:0;display:grid;grid-template-columns:minmax(120px,auto) minmax(0,1fr);gap:4px 14px;font-size:16px;line-height:1.75;word-break:keep-all}
+.annex-tr__line b{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--amber-2);padding-top:4px;white-space:nowrap}
+.annex-tr__note{margin:0;font-size:14px;color:var(--amber-dim);font-style:italic}
+.annex-tr__refs{margin-top:14px;font-size:13px;line-height:1.6;color:var(--amber-dim)}
+.annex-tr__refs ol{margin:4px 0 0;padding-left:20px}
+.annex-tr__refs a{color:var(--amber-dim);text-decoration:underline;text-underline-offset:3px}
+.annex-tr__end{margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--amber-dim);letter-spacing:.06em}
+@media (max-width:959px){.annex-tr__line{grid-template-columns:1fr}.annex-tr__line b{padding-top:0}}
 /* 부속 자료 — 벽 주해처럼 계단식 */
 .annex-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .annex-item{border-left:2px solid var(--amber-line);padding:6px 0 6px 14px}
@@ -3927,19 +3938,7 @@ html.lecture .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, 
     var dash = function (t) { return t.split(/\s+—\s+/).map(dot).filter(Boolean).join(' — '); };
     return s.split(/\s+\/\s+/).map(dash).filter(Boolean).concat(keep).join(' / ').replace(/\s{2,}/g, ' ').trim();
   };
-  /* 기록 두께 (DENDRO P3-3) — 부속 자료(annex) 수와 출처(사료·탐구 자료) 수로 잰다. 기준은 이 한 곳에서 바꾼다.
-     부속 자료가 한 건도 없으면 출처가 많아도 「얇음」이다 (정본 제09장 · 기록의 두께) */
-  window.RECORD_THICKNESS = window.RECORD_THICKNESS || { annexWeight: 3, sourceWeight: 1, thick: 12, full: 24, thinCap: 0.3 };
-  window.recordThickness = function (db) {
-    var C = window.RECORD_THICKNESS;
-    var annexN = (db && Array.isArray(db.annex)) ? db.annex.length : 0;
-    var srcN = (db && Array.isArray(db.sources)) ? db.sources.filter(function (s) { return !s.ph; }).length : 0;
-    var score = annexN * C.annexWeight + srcN * C.sourceWeight;
-    var level = annexN === 0 ? '얇음' : (score >= C.thick ? '두꺼움' : '보통');
-    var fill = Math.min(1, score / C.full);
-    if (annexN === 0) fill = Math.min(fill, C.thinCap);
-    return { annexN: annexN, srcN: srcN, score: score, level: level, fill: fill };
-  };
+  /* 기록 두께(DENDRO P3-3)는 2026-12-03 총람 개정(기록의 두께 폐지)에 따라 없앴다. 부속 자료는 등재 건수만 표시한다. */
   /* 말소 (DENDRO P3-6) — 노드 데이터 redacted: [{ field: 'body'|'summary'|'sources', text: '가릴 구간', kind: 1|2 }]
      위치와 종류는 데이터에서만 정한다(자동 생성 금지). 제1종은 부속 자료가 등재되면 걷히고, 제2종은 걷히지 않는다 */
   window.redactText = function (text, db, field) {
@@ -34774,8 +34773,10 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
     { id: 'artifacts', label: 'ARTIFACTS',  ko: '자료',   icon: <SyncIcon.Image/> },
     { id: 'sources',   label: 'INQUIRY',    ko: '탐구',   icon: <SyncIcon.Doc/> },
     { id: 'linked',    label: 'LINKED',     ko: '연결',   icon: <SyncIcon.Link/> },
-    { id: 'research',  label: 'RESEARCH',   ko: '연구원 기록', icon: <SyncIcon.Doc/> },
+    { id: 'research',  label: 'ANAMNESIS', ko: '상기 작전 보고', icon: <SyncIcon.Doc/> },
   ];
+  // 상기 작전 보고 — 대응요원 접속에서만 (2026-12-03 사용자 지시). 학생(연구원)이 낸 보고를 교사(평가관)가 등재한다
+  if (accessMode !== 'response') TABS = TABS.filter(t => t.id !== 'research');
   // 위험 노드 왜곡 — 대응요원 접속이고 기록에 {{원본|왜곡}}이 있을 때만
   const distN = db ? docCountRedactions(db) : 0;
   const redactOn = accessMode === 'response' && !!event.risk && distN > 0;
@@ -34795,7 +34796,7 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
 
   const yearStr = window.eventYearText(event);
   const memId = window.eventCallNo(event);
-  const thick = window.recordThickness(db);
+  const annexN = db && Array.isArray(db.annex) ? db.annex.length : 0;   // 2026-12-03 기록 두께 폐지(총람 개정) — 등재 건수만
 
   return (
     <>
@@ -34842,18 +34843,9 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
               <button className="sync-annexbtn" onClick={openAnnex} title="부속 자료 열람 — 주해·증언·분기 기록·복원">
                 <span className="sync-annexbtn__k">ANNEX · 부속 자료</span>
                 <span className="sync-annexbtn__v"><SyncIcon.Doc/><span>열람</span></span>
-                <span className="sync-annexbtn__n">등재 {thick.annexN}건</span>
+                <span className="sync-annexbtn__n">등재 {annexN}건</span>
               </button>
             )}
-            {/* 기록 두께 — 부속 자료·출처가 쌓일수록 찬다 (얇음 · 보통 · 두꺼움) */}
-            <div className="sync-head__ratio" title={`기록 두께 · 부속 자료 ${thick.annexN}건 · 출처 ${thick.srcN}건`}>
-              <div className="sync-head__ratio-k">기록 두께</div>
-              <div className="sync-head__ratio-v">{db ? thick.level : '——'}</div>
-              <div className="sync-head__ratio-bar">
-                <div className="sync-head__ratio-fill" style={{ width: `${Math.round(thick.fill * 100)}%` }}/>
-              </div>
-              <div className="sync-head__ratio-n">부속 자료 {thick.annexN}건</div>
-            </div>
             <button className="sync-close" onClick={onClose} aria-label="닫기">
               <SyncIcon.Close/>
             </button>
@@ -34962,6 +34954,40 @@ function EntryList({ list, hint, empty, emptyHint, cls }) {
   );
 }
 
+/* 부속 자료 — 연구원 녹취록 (2026-12-03 사용자 지시: 문서 배경 없이 글씨만)
+   db.annex 항목 { type:'녹취', no, date, place, speakers:[{code, role}], lines:[[code 또는 'NOTE', 말]], refs:[{t, u}] }
+   대화 내용은 학계의 정설이 아닌 여러 가설 — 출처(refs)를 녹취 끝에 붙인다. 본문(확정 기록)은 고치지 않는다. */
+function AnnexTranscripts({ list }) {
+  return (
+    <div className="annex-tr">
+      {list.map((a, i) => a && a.type === '녹취' ? (
+        <section key={a.no || i} className="annex-tr__doc">
+          <div className="annex-tr__meta">
+            <span>녹취 · {a.no || '번호 없음'}</span>
+            {a.date && <span>{a.date}</span>}
+            {a.place && <span>{a.place}</span>}
+          </div>
+          {Array.isArray(a.speakers) && a.speakers.length > 0 && (
+            <div className="annex-tr__who">참석 — {a.speakers.map(p => `${p.code}${p.role ? ` (${p.role})` : ''}`).join(' · ')}</div>
+          )}
+          <div className="annex-tr__lines">
+            {(a.lines || []).map(([who, text], k) => who === 'NOTE'
+              ? <p key={k} className="annex-tr__note">[{text}]</p>
+              : <p key={k} className="annex-tr__line"><b>{who}</b><span>{text}</span></p>)}
+          </div>
+          {Array.isArray(a.refs) && a.refs.length > 0 && (
+            <div className="annex-tr__refs">
+              <div>// 녹취 중 언급된 가설의 출처</div>
+              <ol>{a.refs.map((r, k) => <li key={k}>{r.u ? <a href={r.u} target="_blank" rel="noopener noreferrer">{r.t}</a> : r.t}</li>)}</ol>
+            </div>
+          )}
+          <div className="annex-tr__end">— 녹취 끝 · 이 녹취는 확정 기록이 아니다. 가설은 주해로만 남는다 —</div>
+        </section>
+      ) : null)}
+    </div>
+  );
+}
+
 /* 부속 자료 열람 창 — 기록 열람 창 위 가운데에 떠 있는 창. db.annex */
 function AnnexModal({ event, db, onClose }) {
   const n = Array.isArray(db.annex) ? db.annex.length : 0;
@@ -34974,12 +35000,14 @@ function AnnexModal({ event, db, onClose }) {
           <div>
             <div className="annexmodal__k">▸ 부속 자료 열람 · ANNEX // {window.eventCallNo(event)}</div>
             <div className="annexmodal__t">{event.label}</div>
-            <div className="annexmodal__sub">주해 · 증언 · 분기 기록 · 복원 · 등재 {n}건</div>
+            <div className="annexmodal__sub">연구원 녹취 · 주해 · 증언 · 분기 기록 · 복원 · 등재 {n}건</div>
           </div>
           <button className="sync-close" onClick={onClose} aria-label="닫기"><SyncIcon.Close/></button>
         </header>
         <div className="annexmodal__body">
-          <EntryList list={db.annex} cls="sync-pane--annex" hint="// ANNEX · 부속 자료" empty="등재된 부속 자료가 없습니다." emptyHint="// MNEMOSYNE V-RD-011"/>
+          {Array.isArray(db.annex) && db.annex.some(a => a && a.type === '녹취')
+            ? <AnnexTranscripts list={db.annex}/>
+            : <EntryList list={db.annex} cls="sync-pane--annex" hint="// ANNEX · 부속 자료" empty="등재된 부속 자료가 없습니다." emptyHint="// MNEMOSYNE V-RD-011"/>}
         </div>
         <footer className="annexmodal__foot">
           <span>// 확정 기록 옆에 등재된 사본 · 본문은 고치지 않는다</span>
@@ -35014,7 +35042,7 @@ const DOC_META = {
   artifacts: { no: '04', head: '부속 자료철',   en: 'ANNEXED PLATES' },
   sources:   { no: '05', head: '사료 탐구 보고', en: 'SOURCE INQUIRY' },
   linked:    { no: '06', head: '관련 기록 대조', en: 'CROSS-REFERENCE' },
-  research:  { no: '07', head: '연구원 기록',   en: 'RESEARCHER LOG' },
+  research:  { no: '07', head: '상기 작전 보고', en: 'ANAMNESIS OPERATION REPORT' },
 };
 const DOC_PAGES = 7;
 const DOC_TRACK = { korea: 'KR', eastasia: 'EA', west: 'EU', westasia: 'WA' };
@@ -35409,16 +35437,18 @@ function DocView({ tab, db, event, redactOn, restored, onRestore, onJumpTo }) {
     </>;
     tail = '행을 누르면 해당 기록으로 이동한다.';
   } else if (tab === 'research') {
-    // 연구원 기록 — db.research (부속 자료와 별개). 등재 항목만 보인다
+    // 상기 작전 보고 — db.research. 조(대응요원 + 연구원)가 상기 작전을 마치고 낸 보고. 평가관(교사) 검토를 거친 것만 등재된다.
+    //   항목 { type:'작전 보고', author_code(학생이 접속할 때 입력한 코드), year(제출일), op(작전 번호), body }
     const list = Array.isArray(db.research) ? db.research : [];
     body = <>
-      <h4 className="docx-h">등재 기록{list.length ? ` · ${list.length}건` : ''}:</h4>
-      {list.length === 0 ? <p className="docx-p docx-void">등재된 연구원 기록 없음.</p> : (
+      <h4 className="docx-h">등재 보고{list.length ? ` · ${list.length}건` : ''}:</h4>
+      {list.length === 0 ? <p className="docx-p docx-void">이 기록에는 아직 상기 작전 보고가 등재되지 않았다.</p> : (
         <ol className="docx-log">
           {entryRows(list).map(({ a, k, depth }) => (
             <li key={k} className={depth ? 'is-reply' : ''} style={{ marginLeft: `${Math.min(depth, 6) * 34}px` }}>
               <div className="docx-log__meta">
-                <span className="docx-log__type">{a.type || '주해'}</span>
+                <span className="docx-log__type">{a.type || '작전 보고'}</span>
+                {a.op && <span>작전 {a.op}</span>}
                 <span>{a.author_code || '—'}</span>
                 <span>{a.year || '연도 없음'}</span>
                 {depth > 0 && <span className="docx-log__re">↳ 반박</span>}
@@ -35429,7 +35459,7 @@ function DocView({ tab, db, event, redactOn, restored, onRestore, onJumpTo }) {
         </ol>
       )}
     </>;
-    tail = '확정 기록의 본문은 고치지 않는다 — 소견은 이 문서에 덧붙여 등재한다.';
+    tail = '평가관 검토를 거친 보고만 등재한다 — 덧쓰인 세계와 원본의 차이를 함께 적는다.';
   }
 
   return (
