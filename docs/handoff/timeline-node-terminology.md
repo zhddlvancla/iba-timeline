@@ -26,3 +26,11 @@ Render logic: the `is-sync` class is added only when `!e.linkTo && !e.noSync`, s
 - Every one of them also has `TIMELINE_DB[id].lumina` (claims = the distorted statements, evidence = event body + textbook facts, cite by kind). Source data and the apply script: `work/risk_data.py` → `work/risk_data.json`, `work/apply_risk.py`.
 - **No `{{원본|왜곡}}` redactions were added** — textbook-derived text is untouched. A risk node without redactions now still shows the red LUMINA 왜곡 보고 tab in 대응요원 접속, rendered as a *blocked attempt* (차단 현황 table, no sealed tabs; guidance points the student to 상기 작전 보고). Nodes with redactions (발해 etc.) keep the old correct-to-unseal flow.
 - Real-world anchors used (searched 2026-12-03): 동북공정 고구려·발해·부여 지방정권론, 요하문명론, 한사군 한반도설, 수·당 전쟁 국내전론, 고려의 고구려 계승 부정, 번속국론; 식민사관 정체성론(후쿠다 도쿠조)·타율성론·당파성론(시데하라 「한국정쟁지」)·금석병용기·삼국사기 초기기록 불신론·토지 국유론; 일본 교과서 임나일본부설 재등장(지유샤 2015), 칠지도 헌상설, 임진왜란 ‘조선 출병’, 강화도 조약·을사조약 합법론, 3·1 운동 축소(2017 검정), 관동 대지진 학살 각주 처리(2017)·일본 정부 ‘기록 없음’(2023), 강제 연행→동원 수정(2022·2025 검정), 아소 다로 창씨개명 발언(2003), 샌프란시스코 회의 교전국 불인정.
+
+## 2026-12-04 — 왜곡 보고 탭 용어를 총람에 맞춤 · 개작 문장별 대조
+- 사용자 지시: ‘LUMINA가 끼워 넣은 주장’이 총람 용어와 맞지 않는다 → 총람의 개축·개작·덧쓰다·원본으로 바꾼다. 저들의 주장과 대조 근거를 조금 더 자세히 보인다.
+- 제목: 봉인 없는 노드는 `덧쓰려 한 문장 — 개작 시도`, 말소·정정 노드(발해)는 `덧쓰인 문장 — 개작 본문`. 지침·설명의 ‘끼워 넣은 주장’ → ‘덧쓰려 한 문장’, ‘LUMINA가 바꿔 쓴 문장’ → ‘덧쓰인 문장’. 부속 자료철 ‘열람 봉인/봉인 해제’ → ‘열람 제한/제한 해제’(총람의 봉인은 개축된 방). `risk.note`의 ‘끼워 넣어/넣으려’ → ‘끌어와 덧써/덧쓰려’(13곳).
+- `db.lumina.claims` 항목은 문자열 또는 `{ t, from, check }`. `from` = 저들이 끌어온 기존 왜곡 논리(동북 공정의 지방 정권론, 식민 사학의 정체성·당파성·타율성론, 『일본서기』 각색, 일본 정부 주장 등), `check` = 대조(사료·고고 자료·학계 연구). 129개 노드 278문장 전부 채웠다. 원본은 `work/lumina/l1~l6.py` → `work/lumina_claims.json`, 적용 `work/patch_lumina.py`.
+- 교과서에서 온 `evidence`(대조 근거 — 원본 기록)와 `cite`는 바꾸지 않았다.
+- 총람(md와 앱 내장 사본) 제08장 「돌아오지 않은 자들」 벽의 끝자리 SIT 두 줄을 RVK·OLM으로 바꿨다. SIT는 학생(접속자) 코드의 끝자리다.
+
