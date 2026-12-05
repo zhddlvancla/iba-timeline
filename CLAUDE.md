@@ -22,6 +22,7 @@ git config --local user.email "iba-timeline@local"
 
 ## 작업별로 이어 볼 곳
 
+- **사용자 원칙**(교과서 문장 불변, 총람 push 조건, 미리보기 먼저, 아이패드 미니 6 크롬, 세계관 설정 원칙, 한국 줄기 노드·녹취 규칙)은 대화에서 정해진 것을 모았다. 작업 전에 먼저 읽는다. [사용자 원칙](docs/handoff/timeline-user-principles.md)
 - **연표와 역사 기록**은 `timeline-content.js`와 `index.html`을 함께 수정한다. 여섯 시대의 경계와 연표의 시각적 간격은 별도로 관리한다. 중국 국가·왕조 이름표는 수(隋) 형식을 따른다. [역사 데이터 규칙](docs/handoff/timeline-history-data-rules.md) · [노드 표기](docs/handoff/timeline-node-terminology.md)
 - **지구본**은 `index.html`의 `IbaGlobeDialog`, `globe.js`, `globe.css`, `iba-globe-records.js`에서 이어간다. 줄기의 ‘위치 확인’은 전체 시대를 열고, 노드의 ‘지도’는 해당 연도·기간만 연다. 녹색 네모에서 기존 기록으로 이동한다. 화면 하단에는 ‘지도 자료 출처·라이선스’ 링크 하나를 둔다. 42 Apps의 코드·화면·그래픽을 가져오지 않는다는 사용자 결정을 따른다. [지도 동작](docs/handoff/timeline-doc-mode.md) · [데이터 출처와 재생성 방법](assets/geography/ATTRIBUTION.md)
 - **총람**은 [제16판 원문](docs/handoff/IBA_VESTIGIUM_canon.md)과 앱 내장 원문을 함께 유지한다. 도판의 현행 목록과 사용자가 폐기한 조직·루미나 복장 도판은 [총람 이미지 목록](웹사이트%20반영%20소스/이미지/README.md)에서 확인한다.
