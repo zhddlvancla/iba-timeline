@@ -33,6 +33,8 @@ If a placement fails, the nodes that failed are placed first and the layout is r
 
 **Estimate must match CSS (2026-12-05):** `estHeight` assumes 51 px for a main label (name box 28 + gap 1 + year badge 22). The label gap was 2 px, which made the real height 52 and gave 1 px overlaps between tightly stacked labels (1500×960 Europe 1990). If label padding, border, line height or gap changes, update `estHeight`/`estWidth` too.
 
+**Upper lane first (2026-12-05):** within one track, nodes with the same `posYear` but different lanes are placed upper lane first (smaller `subDy`) in every try (asc, desc, failed-first). A lower-lane label has to climb over the upper lane's marker. If it is placed first, its leader can box in the upper-lane label (Europe focus 60%, 1918.11). Without focus `subDy` is 0 everywhere, so the all-tracks view is unchanged.
+
 **Performance:** the placement search filters obstacles locally with `around(lo, hi)` and tries the elbow only when band and trunk both fail. An unfiltered version froze the tab on resize.
 
 Related: [timeline-node-terminology](timeline-node-terminology.md) [timeline-ui-conventions](timeline-ui-conventions.md)

@@ -65447,7 +65447,14 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
     laneOrder.forEach(tk => {
       const list = buckets[tk];
       if (!list) return;
-      const asc = [...list].sort((a, b) => posYear(a) - posYear(b));
+      /* 같은 연도에 레인이 다른 노드가 겹치면 위 레인(subDy 가 작은 쪽)을 먼저 놓는다 — 방향(asc/desc)과 상관없이.
+         아래 레인 라벨은 위 레인 마커를 넘어 올라가야 하므로, 먼저 놓이면 위 레인 라벨의 자리와 지시선 길을 막는다
+         (유럽 포커스 60%의 1918.11 — 독일 갈래 킬 군항·오스트리아 공화국이 먼저 놓여 지시선 두 개가 마커 양옆으로 내려오고,
+          본선 제1차 세계대전 종전이 그 사이에 갇혀 마커 위에 겹쳐 놓였다, 2026-12-05).
+         포커스가 없으면 subDy 가 모두 0이라 순서가 바뀌지 않는다 */
+      const upFirst = (a, b) => subDy(a) - subDy(b);
+      const asc = [...list].sort((a, b) => posYear(a) - posYear(b) || upFirst(a, b));
+      const descOf = (arr) => [...arr].reverse().sort((a, b) => posYear(b) - posYear(a) || upFirst(a, b));
       /* 밀집 구간은 먼저 놓인 라벨이 빈자리를 차지하므로 처리 순서에 따라 결과가 달라진다.
          왼쪽→오른쪽, 오른쪽→왼쪽 두 번 배치해 보고
          한계 초과(fallback) → 지시선 수 → 이동량 순으로 적은 쪽을 쓴다. */
@@ -65463,7 +65470,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
         });
         return res;
       };
-      const tries = [placeBucket(lift(asc)), placeBucket(lift([...asc].reverse()))];
+      const tries = [placeBucket(lift(asc)), placeBucket(lift(descOf(asc)))];
       const rank = (a, b) => a.fallbacks - b.fallbacks || a.leaders - b.leaders || a.total - b.total;
       tries.sort(rank);
       /* 보완 — 자리를 못 찾은 노드가 남으면 그 노드들을 맨 먼저 놓고 다시 배치해 본다(최대 3회).
@@ -65471,7 +65478,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
       for (let pass = 0; pass < 3 && tries[0].fallbacks > 0; pass++) {
         const failed = new Set(tries[0].out.filter(o => o._fallback).map(o => o.id));
         const first = asc.filter(e => failed.has(e.id)), rest = asc.filter(e => !failed.has(e.id));
-        tries.push(placeBucket([...first, ...rest]), placeBucket([...first, ...[...rest].reverse()]));
+        tries.push(placeBucket([...first, ...rest]), placeBucket([...first, ...descOf(rest)]));
         tries.sort(rank);
       }
       placed.push(...tries[0].out);
