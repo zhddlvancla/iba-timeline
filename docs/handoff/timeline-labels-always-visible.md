@@ -29,6 +29,8 @@ If a placement fails, the nodes that failed are placed first and the layout is r
 - It applies only when the needed height (`needMin`, lanes at the minimum gap) exceeds the uncollapsed height + 24px. The collapsed gain is subtracted to avoid flip-flopping.
 - With no track focused, 1280×800 stays expanded.
 
+**Shared marker stub (2026-12-05):** this applies in the **focused** track only. When a label has failed every search and would be dropped on its marker, it gets one more `search(ceilTop)` with `relaxStub` on. In that search, the channel test ignores the `mk` stubs (tagged `stubX`) of leaders that start from the same marker. Nothing else is re-laid. A first version re-ran whole buckets four more times and added up to about 200 ms per zoom step, so it was dropped.
+
 **Performance:** the placement search filters obstacles locally with `around(lo, hi)` and tries the elbow only when band and trunk both fail. An unfiltered version froze the tab on resize.
 
 Related: [timeline-node-terminology](timeline-node-terminology.md) [timeline-ui-conventions](timeline-ui-conventions.md)

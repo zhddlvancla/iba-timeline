@@ -65275,6 +65275,11 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
     events.forEach(e => { if (!e.hidden) clusterN[clusterKey(e)] = (clusterN[clusterKey(e)] || 0) + 1; });
     const placeBucket = (order) => {
       const rects = order.length ? obstaclesOf(order[0].track, order) : [];   // 놓인 라벨·지시선·장애물 사각형(트랙선 기준)
+      /* relaxStub — 같은 마커(같은 x)에서 나가는 지시선끼리 마커 위 짧은 기둥(mk)을 함께 쓰게 한다 (2026-12-05).
+         같은 해 노드 둘이 모두 지시선을 내야 할 때, 먼저 놓인 쪽의 기둥이 다른 쪽 가로 통로의 출발을 막아
+         빈자리를 끝내 못 찾는 라벨에만, 포커스한 줄기에서 켠다(아래 best 계산) */
+      let relaxStub = false;
+      const chLoc = (loc, x) => relaxStub ? loc.filter(q => q.stubX !== x) : loc;   // 가로 통로 판정에서 같은 마커의 기둥은 뺀다
       const out = [], abs = [];
       const seenCluster = new Set();
       let fallbacks = 0, leaders = 0, total = 0;
@@ -65318,9 +65323,9 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
             for (const bd of LEADER_BANDS) {
               const ch = { l: Math.min(x, cx) - 1, r: Math.max(x, cx) + 1, t: lane - bd - 1.5, b: lane - bd + 1.5 };
               const co = { l: cx - 2, r: cx + 2, t: lane - dy, b: lane - bd };
-              if (hit(loc, ch.l, ch.r, ch.t, ch.b) || hit(loc, co.l, co.r, co.t, co.b)) continue;
+              if (hit(chLoc(loc, x), ch.l, ch.r, ch.t, ch.b) || hit(loc, co.l, co.r, co.t, co.b)) continue;
               // 마커 위 짧은 기둥도 등록 — 뒤에 놓일 지시선의 가로 통로가 이것을 가로지르지 못하게
-              const mk = { l: x - 1.5, r: x + 1.5, t: lane - bd, b: lane - 7 };
+              const mk = { l: x - 1.5, r: x + 1.5, t: lane - bd, b: lane - 7, stubX: x };
               segs = [ch, co, mk]; band = bd; break;
             }
             if (!segs) return null;
@@ -65383,8 +65388,8 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
               const ch = { l: Math.min(x, xc) - 1, r: Math.max(x, xc) + 1, t: lane - bd - 1.5, b: lane - bd + 1.5 };
               const co = { l: xc - 1.5, r: xc + 1.5, t: yb - 1.5, b: lane - bd };
               const br = { l: Math.min(xc, edge), r: Math.max(xc, edge), t: yb - 1.5, b: yb + 1.5 };
-              if (hit(loc, ch.l, ch.r, ch.t, ch.b) || hit(loc, co.l, co.r, co.t, co.b) || hit(loc, br.l, br.r, br.t, br.b)) continue;
-              const mk = { l: x - 1.5, r: x + 1.5, t: lane - bd, b: lane - 7 };
+              if (hit(chLoc(loc, x), ch.l, ch.r, ch.t, ch.b) || hit(loc, co.l, co.r, co.t, co.b) || hit(loc, br.l, br.r, br.t, br.b)) continue;
+              const mk = { l: x - 1.5, r: x + 1.5, t: lane - bd, b: lane - 7, stubX: x };
               const cost = Math.abs(dx) + (dy - BASE_DY) * 1.2 + 90;   // 같은 자리라면 일반 지시선·줄기보다 늘 비싸게 — 막혔을 때만 쓴다
               return { dx, dy, l, r, segs: [ch, co, br, mk], band: bd, cost, mode: 'elbow', branchDy: bDy, edgeDx: edge - x, colDx: xc - x };
             }
@@ -65414,7 +65419,17 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
         // 그 전에 옆으로 더 멀리(최대 3배) 찾아본다 — 지시선으로 이어지므로 위로 넘겨 가리는 것보다 낫다
         if (!best) best = search(ceilTop, MAX_DX * 3);
         const hardCeil = laneOrder.indexOf(e.track) <= 0 ? ceilTop : -Infinity;
-        if (!best) best = { ...(search(hardCeil) || fit(0, hardCeil) || search(-Infinity) || fit(0, -Infinity) || { dx: 0, dy: BASE_DY, l: x - w / 2, r: x + w / 2, segs: null }), fallback: true };
+        if (!best) {
+          let alt = search(hardCeil) || fit(0, hardCeil) || search(-Infinity) || fit(0, -Infinity);
+          // 그래도 없으면 마커 위에 그냥 놓여 겹친다 — 포커스한 줄기에서는 같은 마커의 지시선 기둥을 함께 쓰게 하고 한 번 더 찾는다
+          //   (예: 한국 포커스 60%의 궁예 901 — 같은 901 마커의 후고구려 지시선 기둥이 가로 통로 출발을 막았다)
+          if (!alt && focusedTrack === e.track) {
+            relaxStub = true;
+            alt = search(ceilTop);                       // 기본 거리(MAX_DX)까지만 — 더 멀리 찾으면 배치 계산이 눈에 띄게 느려진다
+            relaxStub = false;
+          }
+          best = { ...(alt || { dx: 0, dy: BASE_DY, l: x - w / 2, r: x + w / 2, segs: null }), fallback: true };
+        }
 
         const own = [{ l: best.l, r: best.r, t: lane - best.dy - h, b: lane - best.dy }, ...(best.segs || [])];
         own.forEach(q => { rects.push(q); abs.push({ l: q.l, r: q.r, t: q.t + lineY[e.track], b: q.b + lineY[e.track] }); });
