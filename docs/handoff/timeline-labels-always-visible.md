@@ -35,6 +35,15 @@ If a placement fails, the nodes that failed are placed first and the layout is r
 
 **Upper lane first (2026-12-05):** within one track, nodes with the same `posYear` but different lanes are placed upper lane first (smaller `subDy`) in every try (asc, desc, failed-first). A lower-lane label has to climb over the upper lane's marker. If it is placed first, its leader can box in the upper-lane label (Europe focus 60%, 1918.11). Without focus `subDy` is 0 everywhere, so the all-tracks view is unchanged.
 
+**All-tracks view at low zoom (2026-12-05):** with four tracks in a short strip (80 px apart at 1280×800), lower-track labels never fit under their ceiling, so `_fallback` is set on almost all of them and says nothing. Placement now tracks `_stuck` (dumped on the marker), `_crossed` and `showYear` (merged leader). In the all-tracks view only, after the unbounded search fails, the steps are:
+1. Keep the clean marker spot if it touches no other label box (height ≥ 28 px). This keeps 100 % identical to before.
+2. Search up to 3 × `MAX_DX`.
+3. Search with `relaxStub`.
+4. Search with `relaxSeg = true`, which allows perpendicular leader crossings only.
+5. Search with `relaxSeg = 'all'`, which also allows same-direction overlap. The label then shows its year (`.tl-nodelabel--year`), even on a sub node.
+
+No label rises above the strip top (`boxTop`). Tries are ranked by stuck → merged → crossed only when some try has any of these. Otherwise the old ranking applies. Leader segment rects carry `seg:true`, so the relaxed tests can tell lines from labels. Focus views are unchanged.
+
 **Performance:** the placement search filters obstacles locally with `around(lo, hi)` and tries the elbow only when band and trunk both fail. An unfiltered version froze the tab on resize.
 
 Related: [timeline-node-terminology](timeline-node-terminology.md) [timeline-ui-conventions](timeline-ui-conventions.md)

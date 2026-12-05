@@ -1059,6 +1059,8 @@ html.tl-tight.lecture .subnav.subnav--tracks{display:none}
 /* 클릭(선택) 시 — 이름·연도를 라인 위쪽에 온전히 표시
    (라벨은 하단 기준 앵커라 연도가 추가되면 위로 자라남 → 항상 라인 위) */
 .tl-nodelabel--sub.active .tl-nodelabel__year{display:block}
+/* 지시선이 이웃 지시선과 한 줄을 함께 쓰는 라벨(전체 보기 밀집 구간의 마지막 수단) — 어느 해인지 알 수 있게 서브 노드도 연도를 보인다 */
+.tl-nodelabel--sub.tl-nodelabel--year .tl-nodelabel__year{display:block}
 .tl-nodelabel--sub.active .tl-nodelabel__l{
   font-size:16px;
   opacity:1;
@@ -65263,7 +65265,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
           rs.push({ l: q.l, r: q.r, t: q.t + dy, b: q.b + dy });
         });
       });
-      placedAbs.forEach(q => rs.push({ l: q.l, r: q.r, t: q.t - lineY[t], b: q.b - lineY[t] }));
+      placedAbs.forEach(q => rs.push({ l: q.l, r: q.r, t: q.t - lineY[t], b: q.b - lineY[t], ...(q.seg ? { seg: true } : {}) }));
       return rs;
     };
     const placed = [];
@@ -65280,10 +65282,18 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
          같은 해 노드 둘이 모두 지시선을 내야 할 때, 먼저 놓인 쪽의 기둥이 다른 쪽 가로 통로의 출발을 막아
          빈자리를 끝내 못 찾는 라벨에만, 포커스한 줄기에서 켠다(아래 best 계산) */
       let relaxStub = false;
-      const chLoc = (loc, x) => relaxStub ? loc.filter(q => q.stubX !== x) : loc;   // 가로 통로 판정에서 같은 마커의 기둥은 뺀다
+      const chLoc = (loc, x) => lk(relaxStub ? loc.filter(q => q.stubX !== x) : loc, true);   // 가로 통로 판정에서 같은 마커의 기둥은 뺀다
+      /* relaxSeg — 전체 보기에서 끝내 자리가 없을 때만, 지시선이 다른 지시선을 가로지르는 것을 허용한다 (2026-12-05).
+         마커 위 지시선 가로 통로(두 줄)가 이웃 지시선으로 꽉 차 라벨이 마커 위에 겹쳐 놓이던 곳 — 이름표 겹침보다 선 교차가 낫다.
+         직각으로 엇갈리는 교차(+)만 먼저 허용한다 — 가로선은 다른 가로선을, 세로선은 다른 세로선을 여전히 피해 같은 방향으로 포개지지 않는다.
+         그래도 없으면(가로 통로 두 줄을 먼 라벨의 긴 지시선이 모두 지나가고 마커 바로 위에 라벨이 앉은 곳) 같은 방향 포개짐까지 허용한다.
+         라벨 사각형은 여전히 모든 것(다른 라벨·지시선·마커·눈금)을 피한다 */
+      let relaxSeg = false;
+      const isH = (q) => q.r - q.l >= q.b - q.t;
+      const lk = (arr, horiz) => relaxSeg === 'all' ? arr.filter(q => !q.seg) : relaxSeg ? arr.filter(q => !q.seg || isH(q) === horiz) : arr;
       const out = [], abs = [];
       const seenCluster = new Set();
-      let fallbacks = 0, leaders = 0, total = 0;
+      let fallbacks = 0, stuck = 0, merged = 0, crossed = 0, leaders = 0, total = 0;
       order.forEach(e => {
         const x = projectYear(posYear(e));
         let w = estWidth(e), h = estHeight(e);
@@ -65324,7 +65334,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
             for (const bd of LEADER_BANDS) {
               const ch = { l: Math.min(x, cx) - 1, r: Math.max(x, cx) + 1, t: lane - bd - 1.5, b: lane - bd + 1.5 };
               const co = { l: cx - 2, r: cx + 2, t: lane - dy, b: lane - bd };
-              if (hit(chLoc(loc, x), ch.l, ch.r, ch.t, ch.b) || hit(loc, co.l, co.r, co.t, co.b)) continue;
+              if (hit(chLoc(loc, x), ch.l, ch.r, ch.t, ch.b) || hit(lk(loc, false), co.l, co.r, co.t, co.b)) continue;
               // 마커 위 짧은 기둥도 등록 — 뒤에 놓일 지시선의 가로 통로가 이것을 가로지르지 못하게
               const mk = { l: x - 1.5, r: x + 1.5, t: lane - bd, b: lane - 7, stubX: x };
               segs = [ch, co, mk]; band = bd; break;
@@ -65342,7 +65352,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
           if (!(l >= x + TRUNK_GAP || r <= x - TRUNK_GAP)) return null;
           const edge = dx > 0 ? cx - nameW / 2 : cx + nameW / 2;
           const loc = around(Math.min(x, l) - 20, Math.max(x, r) + 20);
-          const others = loc.filter(q => q.trunkX !== x);
+          const others = loc.filter(q => q.trunkX !== x && !(relaxSeg && q.stubX === x)), othersV = lk(others, false), othersH = lk(others, true);
           let dy = BASE_DY;
           for (let guard = 0; guard < 80; guard++) {
             const top = lane - dy - h, bottom = lane - dy;
@@ -65353,8 +65363,8 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
             const yb = lane - bDy;
             const tr = { l: x - 1.5, r: x + 1.5, t: yb - 1.5, b: lane - 9, trunkX: x };   // 마커 충돌 영역(±8) 위부터
             const br = { l: Math.min(x, edge), r: Math.max(x, edge), t: yb - 1.5, b: yb + 1.5, trunkX: x };
-            if (others.some(q => tr.l < q.r && q.l < tr.r && tr.t < q.b && q.t < tr.b)) return null;   // 줄기 길이 막힘 — 올려도 소용없다
-            const bb = others.find(q => br.l < q.r && q.l < br.r && br.t < q.b && q.t < br.b);
+            if (othersV.some(q => tr.l < q.r && q.l < tr.r && tr.t < q.b && q.t < tr.b)) return null;   // 줄기 길이 막힘 — 올려도 소용없다
+            const bb = othersH.find(q => br.l < q.r && q.l < br.r && br.t < q.b && q.t < br.b);
             if (bb) { dy += 4; continue; }              // 가지가 막히면 조금씩 올려 본다
             const cost = Math.abs(edge - x) + (dy - BASE_DY) * 1.2 + 30;
             return { dx, dy, l, r, segs: [tr, br], cost, mode: 'trunk', branchDy: bDy, edgeDx: edge - x };
@@ -65389,7 +65399,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
               const ch = { l: Math.min(x, xc) - 1, r: Math.max(x, xc) + 1, t: lane - bd - 1.5, b: lane - bd + 1.5 };
               const co = { l: xc - 1.5, r: xc + 1.5, t: yb - 1.5, b: lane - bd };
               const br = { l: Math.min(xc, edge), r: Math.max(xc, edge), t: yb - 1.5, b: yb + 1.5 };
-              if (hit(chLoc(loc, x), ch.l, ch.r, ch.t, ch.b) || hit(loc, co.l, co.r, co.t, co.b) || hit(loc, br.l, br.r, br.t, br.b)) continue;
+              if (hit(chLoc(loc, x), ch.l, ch.r, ch.t, ch.b) || hit(lk(loc, false), co.l, co.r, co.t, co.b) || hit(lk(loc, true), br.l, br.r, br.t, br.b)) continue;
               const mk = { l: x - 1.5, r: x + 1.5, t: lane - bd, b: lane - 7, stubX: x };
               const cost = Math.abs(dx) + (dy - BASE_DY) * 1.2 + 90;   // 같은 자리라면 일반 지시선·줄기보다 늘 비싸게 — 막혔을 때만 쓴다
               return { dx, dy, l, r, segs: [ch, co, br, mk], band: bd, cost, mode: 'elbow', branchDy: bDy, edgeDx: edge - x, colDx: xc - x };
@@ -65413,36 +65423,70 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
           }
           return found;
         };
-        let best = search(ceilTop);
+        /* 한계 안에 라벨 한 장도 못 들어가면(전체 보기의 낮은 화면 — 1280×800은 줄기 간격 80px, 한계 −55 < 16+51)
+           어느 자리를 따져도 ceilTop 검색은 실패하므로 건너뛴다. 결과는 같고 계산만 준다 (2026-12-05) */
+        const roomy = lane - BASE_DY - h >= ceilTop;
+        let best = roomy ? search(ceilTop) : null;
         // 한계 안에 빈자리가 없으면(포커스 시 좁아진 레인 등) — 감추지 않고 한계를 풀어 가장 가까운 빈자리에 둔다.
         // 장애물(위 트랙 눈금·브래킷·마커)은 그대로 피한다.
         // 맨 위 트랙은 한계를 풀어도 박스 윗변을 넘지 않는다 (잘려 보이지 않도록)
         // 그 전에 옆으로 더 멀리(최대 3배) 찾아본다 — 지시선으로 이어지므로 위로 넘겨 가리는 것보다 낫다
-        if (!best) best = search(ceilTop, MAX_DX * 3);
-        const hardCeil = laneOrder.indexOf(e.track) <= 0 ? ceilTop : -Infinity;
+        if (!best && roomy) best = search(ceilTop, MAX_DX * 3);
+        /* 전체 보기에서는 어느 줄기 라벨도 박스 윗변을 넘지 않는다 — 데스크톱은 기록줄기 맨 위(scrollTop 0)보다 위는 스크롤로도 닿지 않는다 (2026-12-05).
+           포커스 화면은 예전 그대로(맨 위 트랙은 박스 윗변 한계, 그래도 없으면 한계 없이) */
+        const boxTop = ERA_STRIP_H + 4 - lineY[e.track];
+        const hardCeil = laneOrder.indexOf(e.track) <= 0 ? ceilTop : focusedTrack ? -Infinity : boxTop;
         if (!best) {
-          let alt = search(hardCeil) || fit(0, hardCeil) || search(-Infinity) || fit(0, -Infinity);
-          // 그래도 없으면 마커 위에 그냥 놓여 겹친다 — 포커스한 줄기에서는 같은 마커의 지시선 기둥을 함께 쓰게 하고 한 번 더 찾는다
+          let alt = search(hardCeil) || fit(0, hardCeil)
+            || (focusedTrack && hardCeil !== -Infinity ? (search(-Infinity) || fit(0, -Infinity)) : null);
+          /* 전체 보기 — 마커 바로 위 기본 자리가 다른 라벨과 닿지 않으면 그 자리를 쓴다(지시선 없이, 예전과 같은 모습).
+             아래 단계들이 이런 라벨까지 멀리 옮겨 기본 배율(100%)의 배치가 바뀌지 않게 한다.
+             라벨 사각형만 본다 — 높이 28px 이상(서브 노드 한 줄 28, 마커 16·눈금 글자 20·묶음 라벨 26은 해당 없음) */
+          if (!alt && !focusedTrack) {
+            const dl = x - w / 2, dr = x + w / 2, dt = lane - BASE_DY - h, db = lane - BASE_DY;
+            if (!near.some(q => !q.seg && q.b - q.t >= 27.5 && dl < q.r && q.l < dr && dt < q.b && q.t < db)) alt = { dx: 0, dy: BASE_DY, l: dl, r: dr, segs: null };
+          }
+          /* 전체 보기 — 한계를 푼 검색도 옆으로 최대 3배까지 넓힌다. 줄기 간격이 좁아 거의 모든 라벨이 이 단계까지 오는데,
+             넓은 검색은 한계 안 검색에만 있어 밀집 구간(1914~1918 유럽 등)의 라벨이 마커 위에 겹쳐 놓였다 (2026-12-05) */
+          if (!alt && !focusedTrack) alt = search(hardCeil, MAX_DX * 3);
+          // 그래도 없으면 마커 위에 그냥 놓여 겹친다 — 같은 마커의 지시선 기둥을 함께 쓰게 하고 한 번 더 찾는다
           //   (예: 한국 포커스 60%의 궁예 901 — 같은 901 마커의 후고구려 지시선 기둥이 가로 통로 출발을 막았다)
-          if (!alt && focusedTrack === e.track) {
+          if (!alt && (focusedTrack === e.track || !focusedTrack)) {
             relaxStub = true;
-            alt = search(ceilTop);                       // 기본 거리(MAX_DX)까지만 — 더 멀리 찾으면 배치 계산이 눈에 띄게 느려진다
+            alt = focusedTrack ? search(ceilTop)         // 기본 거리(MAX_DX)까지만 — 더 멀리 찾으면 배치 계산이 눈에 띄게 느려진다
+              : search(hardCeil);
             relaxStub = false;
           }
-          best = { ...(alt || { dx: 0, dy: BASE_DY, l: x - w / 2, r: x + w / 2, segs: null }), fallback: true };
+          if (!alt && !focusedTrack) {
+            relaxSeg = relaxStub = true;                 // 같은 마커의 기둥도 함께 쓴다
+            alt = search(hardCeil);
+            if (!alt) {
+              // 같은 줄을 쓰면 선만 보고는 어느 마커의 라벨인지 모른다 — 연도를 숨기는 라벨(서브 노드·같은 해 묶음)도 연도를 달고 그 높이로 찾는다
+              const h0 = h, w0 = w;
+              if (e.noSync || dropYear) { h += 20; w = Math.max(w, yearW(e)); }
+              relaxSeg = 'all'; alt = search(hardCeil);
+              if (alt) alt = { ...alt, showYear: true }; else { h = h0; w = w0; }
+            }
+            relaxSeg = relaxStub = false;
+            if (alt) alt = { ...alt, crossed: true };
+          }
+          best = { ...(alt || { dx: 0, dy: BASE_DY, l: x - w / 2, r: x + w / 2, segs: null }), fallback: true, stuck: !alt };
         }
 
-        const own = [{ l: best.l, r: best.r, t: lane - best.dy - h, b: lane - best.dy }, ...(best.segs || [])];
-        own.forEach(q => { rects.push(q); abs.push({ l: q.l, r: q.r, t: q.t + lineY[e.track], b: q.b + lineY[e.track] }); });
+        const own = [{ l: best.l, r: best.r, t: lane - best.dy - h, b: lane - best.dy }, ...(best.segs || []).map(q => ({ ...q, seg: true }))];
+        own.forEach(q => { rects.push(q); abs.push({ l: q.l, r: q.r, t: q.t + lineY[e.track], b: q.b + lineY[e.track], ...(q.seg ? { seg: true } : {}) }); });
         out.push({ ...e, x, labelDx: best.dx, labelDy: best.dy,
                    leader: !!best.segs, leaderMode: best.mode, leaderBand: best.band,
                    branchDy: best.branchDy, edgeDx: best.edgeDx, colDx: best.colDx, _l: best.l, _r: best.r,
-                   ...(dropYear ? { hideYear: true } : {}) });
+                   ...(dropYear && !best.showYear ? { hideYear: true } : {}), ...(best.showYear ? { showYear: true, hideYear: false } : {}) });
         if (best.fallback) { fallbacks++; out[out.length - 1]._fallback = true; }
+        if (best.stuck) { stuck++; out[out.length - 1]._stuck = true; }
+        if (best.crossed) { crossed++; out[out.length - 1]._crossed = true; }
+        if (best.showYear) merged++;
         if (best.segs) leaders++;
         total += best.cost || 0;
       });
-      return { out, abs, fallbacks, leaders, total };
+      return { out, abs, fallbacks, stuck, merged, crossed, leaders, total };
     };
     laneOrder.forEach(tk => {
       const list = buckets[tk];
@@ -65471,12 +65515,20 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
         return res;
       };
       const tries = [placeBucket(lift(asc)), placeBucket(lift(descOf(asc)))];
-      const rank = (a, b) => a.fallbacks - b.fallbacks || a.leaders - b.leaders || a.total - b.total;
+      /* 전체 보기는 줄기 간격이 좁아(1280×800에서 80px) 아래 세 줄기 라벨이 거의 모두 한계를 넘는다 — fallback 수만으로는 겹침을 줄이지 못한다 (2026-12-05).
+         끝내 마커 위에 놓인 수(stuck)·지시선이 한 줄로 포개진 수(merged)·직각 교차한 수(crossed)가 있는 배치는 그것부터 적은 쪽을 고르고,
+         재시도도 그 노드들을 먼저 놓는다. 문제가 없는 배치끼리는 예전 기준(fallback → 지시선 수 → 이동량) 그대로라 넉넉한 배율의 모습은 바뀌지 않는다.
+         포커스 화면은 예전 기준 그대로 */
+      const bad = (t) => focusedTrack ? 0 : t.stuck + t.merged + t.crossed;
+      const rank = (a, b) => (bad(a) > 0) - (bad(b) > 0)
+        || (bad(a) > 0 ? a.stuck - b.stuck || a.merged - b.merged || a.crossed - b.crossed : 0)
+        || a.fallbacks - b.fallbacks || a.leaders - b.leaders || a.total - b.total;
       tries.sort(rank);
       /* 보완 — 자리를 못 찾은 노드가 남으면 그 노드들을 맨 먼저 놓고 다시 배치해 본다(최대 3회).
          먼저 놓인 라벨이 옆 마커 위 자리를 차지해 밀려난 경우를 풀어 준다 */
       for (let pass = 0; pass < 3 && tries[0].fallbacks > 0; pass++) {
-        const failed = new Set(tries[0].out.filter(o => o._fallback).map(o => o.id));
+        const t0 = tries[0];
+        const failed = new Set(t0.out.filter(o => bad(t0) > 0 ? (o._stuck || o._crossed) : o._fallback).map(o => o.id));
         const first = asc.filter(e => failed.has(e.id)), rest = asc.filter(e => !failed.has(e.id));
         tries.push(placeBucket([...first, ...rest]), placeBucket([...first, ...descOf(rest)]));
         tries.sort(rank);
@@ -65490,7 +65542,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
       const stackedAbove = placed.some(o => o !== e && o.track === e.track && (!o.noSync || e.noSync) && subDy(o) === subDy(e)
         && (o.sub ?? 'main') === (e.sub ?? 'main') && posYear(o) === posYear(e)
         && o.labelDy < e.labelDy && o._l < e._r && e._l < o._r);
-      return stackedAbove ? { ...e, hideYear: true } : e;
+      return stackedAbove && !e.showYear ? { ...e, hideYear: true } : e;
     });
   }, [events, projectYear, focusedTrack, tracks, ticks, vpH]);
 
@@ -66160,7 +66212,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
                   </svg>
                 )}
                 <div
-                  className={`tl-nodelabel ${isSub ? 'tl-nodelabel--sub' : ''} ${isSelected ? 'active' : ''} ${isGlitching ? 'is-glitching' : ''} ${isFocused ? 'is-focused' : ''} ${e.alwaysLit ? 'is-alwayslit' : ''} ${isRisk ? 'is-risk' : ''}`}
+                  className={`tl-nodelabel ${isSub ? 'tl-nodelabel--sub' : ''} ${e.showYear ? 'tl-nodelabel--year' : ''} ${isSelected ? 'active' : ''} ${isGlitching ? 'is-glitching' : ''} ${isFocused ? 'is-focused' : ''} ${e.alwaysLit ? 'is-alwayslit' : ''} ${isRisk ? 'is-risk' : ''}`}
                   style={{left: labelX, top: y + labelOffset}}
                   data-text={e.label}
                   onClick={(ev) => { ev.stopPropagation(); onSelect(isSelected ? null : e.id); }}
