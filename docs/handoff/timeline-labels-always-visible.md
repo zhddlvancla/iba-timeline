@@ -31,6 +31,8 @@ If a placement fails, the nodes that failed are placed first and the layout is r
 
 **Shared marker stub (2026-12-05):** this applies in the **focused** track only. When a label has failed every search and would be dropped on its marker, it gets one more `search(ceilTop)` with `relaxStub` on. In that search, the channel test ignores the `mk` stubs (tagged `stubX`) of leaders that start from the same marker. Nothing else is re-laid. A first version re-ran whole buckets four more times and added up to about 200 ms per zoom step, so it was dropped.
 
+**Estimate must match CSS (2026-12-05):** `estHeight` assumes 51 px for a main label (name box 28 + gap 1 + year badge 22). The label gap was 2 px, which made the real height 52 and gave 1 px overlaps between tightly stacked labels (1500×960 Europe 1990). If label padding, border, line height or gap changes, update `estHeight`/`estWidth` too.
+
 **Performance:** the placement search filters obstacles locally with `around(lo, hi)` and tries the elbow only when band and trunk both fail. An unfiltered version froze the tab on resize.
 
 Related: [timeline-node-terminology](timeline-node-terminology.md) [timeline-ui-conventions](timeline-ui-conventions.md)

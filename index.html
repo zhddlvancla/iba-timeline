@@ -998,7 +998,8 @@ html.tl-tight.lecture .subnav.subnav--tracks{display:none}
 .tl-nodelabel{
   position:absolute;transform:translate(-50%,-100%);
   pointer-events:auto;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
+  /* gap 1px — 이름 상자(28)+연도 뱃지(22)+간격이 배치 계산의 추정 높이 51과 맞도록 (2026-12-05, 2px이면 52가 되어 위아래로 쌓인 라벨이 1px 겹쳤다) */
+  display:flex;flex-direction:column;align-items:center;gap:1px;
   z-index:3;white-space:nowrap;
   /* 트랙 오른쪽 끝 라벨이 남은 폭에 맞춰 줄바꿈되며 키가 커지는 것을 막는다 — 배치 계산의 크기 추정과 일치시킴 */
   width:max-content;
