@@ -108,6 +108,8 @@ Related: [timeline-node-terminology](timeline-node-terminology.md)
   - 문장 수는 2~4문장, 글자 수는 평균 109자(68~190자)다.
   - 작성 원본은 `work/lumina/from_dbgj.py`(동북 공정), `from_smsg.py`(식민 사관), `from_ilbon.py`(일본의 역사 왜곡)에 있다. 반영 스크립트는 `work/patch_lumina_from.py`다.
 - 의미 검색 색인(`search-index.js`)에는 lumina 글이 들어 있지 않아 다시 만들지 않았다.
-- **남은 것:**
-  - `k-russo-japan`은 위험 노드이지만 lumina 기록이 없어서 그대로 두었다.
-  - 상세 패널의 「원본 기록 근거」(`risk.evidence`)는 왜곡 보고 밖에 있어서 손대지 않았다. 지울지는 사용자 결정에 맡긴다.
+- **남은 것:** `k-russo-japan`은 위험 노드이지만 lumina 기록이 없어서 그대로 두었다.
+- **2026-12-06 추가 (사용자 지시 “네, 지워 주세요”):**
+  - 대응요원 접속 상세 패널의 「원본 기록 근거」 칸(`.detail__risk-foot`)과 그 CSS를 지웠다.
+  - 두 데이터 사본에서 `risk.evidence` 125건(문자열 122건, 배열 3건)도 지웠다. 패널에는 `risk.note`(상황)만 남는다.
+  - 같이 고친 것: `rec_json.set_fields`는 따옴표 없는 키(`lumina:`)만 찾는다. 그래서 JSON 형식으로 쓰인 레코드 4곳(k-geumgwan, k-daegaya, k-era-nambuk, k-era-husamguk)에는 옛 `"lumina"` 블록이 남아 있었고, 그 뒤에 새 `lumina`가 하나 더 붙어 키가 둘이 되었다. JS는 뒤의 값을 쓰므로 화면은 새 값이었지만, 옛 블록에 대조 내용이 남아 있어 지웠다. 앞으로 `set_fields`로 고칠 때는 따옴표 키 레코드가 있는지 확인한다.

@@ -109,7 +109,7 @@ python3 tools/audit_notes.py       # 정리본 원문 보존 감사
   - **메인 노드:** `kind:'turning'`, 기록 열람 있음.
   - **서브 노드:** `noSync:true`, 본문(`body`)만 있음.
   - **기간 노드:** `hidden:true`이고 `NODE_GROUPS`의 괄호 표시로만 보인다. 기록 열람이 있고 `syncRatio`가 필요하다.
-  - **위험 노드:** `risk:{by:'LUMINA', kind, level, note, evidence}`. 대응요원 접속에서만 적색으로 보인다.
+  - **위험 노드:** `risk:{by:'LUMINA', kind, level, note}`. 대응요원 접속에서만 적색으로 보인다.
 - **기록(`TIMELINE_DB[id]`):**
   - `notes`(요약 = 사용자 정리본)
   - `overview{summary, terms, timeline}`(상세. summary는 '이름 — …'으로 시작)
