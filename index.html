@@ -4220,7 +4220,7 @@ html.lecture .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, 
   var bcCur = null;          // 관내 방송(V-BC) — 하단 띠와 따로, 지부 패널 아래 방송 칸에만 뜬다
   var bcVoiceTimer = null;
   var voiceEnabled = true, voiceAudio = null, voiceQueue = [];
-  var VOICE_VER = '20261202';   // 2026-12-02 총람 반영 5개 재합성·051 추가 (11-26 음량 통일본 기준)
+  var VOICE_VER = '20261206';   // 2026-12-06 V-BC-051 문구 OD로 변경·재합성
   var VOICE_DIR = { 'V-BC':'웹사이트%20반영%20소스/관내%20음성' };   // 관내 방송 음성 폴더
   function voicePath(id) {
     var m = /^(V-[A-Z]+)-\d+$/.exec(id || '');
