@@ -27,7 +27,7 @@ Claude Code는 저장소 루트의 `CLAUDE.md`를 통해 이 안내서를 읽는
 | `iba-emblem.js` | 기관 인장 SVG 생성기 |
 | `semantic-search.js`, `semantic-worker.js`, `search-index.js` | 검색창 Enter 의미 검색(e5-small) |
 | `assets/w1/<시대>/…` | 역사 노드 이미지(webp). 시대 폴더는 고대·중세·근세·근현대 |
-| `웹사이트 반영 소스/이미지/` | 총람 도판 전용. `management/` 관리국, `lumina/` 루미나, `archive/` 서고 사진. 목록은 `웹사이트 반영 소스/이미지/README.md`. 폴더 바로 아래의 인장·대표 이미지는 공개하지 않는다 |
+| `웹사이트 반영 소스/이미지/` | 총람 도판 전용. `management/` 관리국, `conditores/` 콘디토레스, `archive/` 서고 사진. 목록은 `웹사이트 반영 소스/이미지/README.md`. 폴더 바로 아래의 인장·대표 이미지는 공개하지 않는다 |
 | `웹사이트 반영 소스/관내 음성/` | 므네모시네 관내 방송 음성 `V-BC-001~050.mp3`, `manifest.json`, README |
 | `웹사이트 반영 소스/배경 음악/` | 배경음악을 합성하는 `audio-engine.js`의 보관용 사본(공개하지 않음). 사이트는 루트의 `audio-engine.js`를 쓰므로 수정은 루트 파일에 하고 사본을 맞춘다 |
 | `tools/` | 데이터·이미지 작업 도구(아래 5절) |
@@ -63,7 +63,7 @@ Claude Code는 저장소 루트의 `CLAUDE.md`를 통해 이 안내서를 읽는
 6. **글자 크기:** 최소 12px, 기록 본문 16px 이상.
 7. **화면 겹침 0:** 1280×800, 1440, 1500×960, 1920×1080에서 연구원 접속과 대응요원 접속 두 모드 모두 확인한다.
 8. **세계관 용어:**
-   - **LUMINA는 적(역사를 왜곡하려는 세력)의 이름이다. 작전명으로 쓰지 않는다.**
+   - **CONDITORES는 적(역사를 왜곡하려는 세력)의 이름이다. 작전명으로 쓰지 않는다.**
    - 「제3층」은 관리국 복원 규정의 허구 재구성 층(허구 표시 의무)이다. 왜곡과 다르다.
    - 옛 용어 지역국, DENDRO, TVA, AC는 화면에 쓰지 않는다(현재는 지부 BR-1~4, VESTIGIUM, MNEMOSYNE).
    - 화면 문구에 학번·학교 같은 현실 메타 단어를 쓰지 않는다.
@@ -109,7 +109,7 @@ python3 tools/audit_notes.py       # 정리본 원문 보존 감사
   - **메인 노드:** `kind:'turning'`, 기록 열람 있음.
   - **서브 노드:** `noSync:true`, 본문(`body`)만 있음.
   - **기간 노드:** `hidden:true`이고 `NODE_GROUPS`의 괄호 표시로만 보인다. 기록 열람이 있고 `syncRatio`가 필요하다.
-  - **위험 노드:** `risk:{by:'LUMINA', kind, level, note}`. 대응요원 접속에서만 적색으로 보인다.
+  - **위험 노드:** `risk:{by:'CONDITORES', kind, level, note}`. 대응요원 접속에서만 적색으로 보인다.
 - **기록(`TIMELINE_DB[id]`):**
   - `notes`(요약 = 사용자 정리본)
   - `overview{summary, terms, timeline}`(상세. summary는 '이름 — …'으로 시작)

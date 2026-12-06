@@ -98,6 +98,6 @@ Related: [timeline-labels-always-visible](timeline-labels-always-visible.md)
 - Access-mode switch: `.mode-glitch` + `is-mode-glitch`, a weaker version of the landing title 「제1보존서고 접근 주의」 glitch. Three random horizontal bands jump, 1–2px red/cyan RGB offset, 0.5s, colors swap at 60ms.
   - Rejected: flash/scan line/stamp, and the dim-lights → emergency-lamp version.
 - Typewriter sfx (`key`/`carriageReturn`) follows the ambient toggle via `DENDRO_AUDIO.typing()`.
-- **LUMINA is the enemy, never an operation name.** 「제3층」 means the bureau's own restoration layer (fiction that must be labelled), not distortion. Response-zone broadcasts talk about 왜곡/정정.
+- **CONDITORES is the enemy, never an operation name.** 「제3층」 means the bureau's own restoration layer (fiction that must be labelled), not distortion. Response-zone broadcasts talk about 왜곡/정정.
 
 **2026-11-18 시대 구분.** 유럽·미주 교과서의 전개에 맞춘 공통 여섯 단계다. 경계는 3500 BCE, 476 CE, 1300 CE경, 1642 CE, 1914 CE다. 노드 간격 계산은 별도의 연도별 배치 계수를 써서 시대 변경으로 간격이 과도하게 벌어지지 않게 한다.

@@ -1,5 +1,7 @@
 # timeline-node-terminology
 
+> 2026-12-06: 총람 개정으로 LUMINA는 CONDITORES(콘디토레스), 개축은 증축, PL(팔림프세스트)은 OD(오이코도메), 아그라폰은 스퀴발론으로 바뀌었다. 이 문서의 옛 기록에 남은 옛 표기는 당시 기록이므로 그대로 둔다.
+
 > timeline-app 노드 명명 규칙 — 메인 노드 / 서브 노드 / 기간 노드(옛 주제 노드) / 위험 노드 정의
 
 Node naming rules in timeline-app (`index.html`):

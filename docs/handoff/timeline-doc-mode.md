@@ -1,6 +1,6 @@
 # timeline-doc-mode
 
-> timeline-app 기록 열람 "스캔 문서" 연출(db.docMode) — 탭 지도·요약·상세·자료·탐구, 위험 노드는 {{원본|왜곡}} 찾아 정정 + 대응반 전용 LUMINA 보고 탭, 검은 막대=LUMINA 접근 흔적
+> timeline-app 기록 열람 "스캔 문서" 연출(db.docMode) — 탭 지도·요약·상세·자료·탐구, 위험 노드는 {{원본|왜곡}} 찾아 정정 + 대응반 전용 CONDITORES 보고 탭, 검은 막대=CONDITORES 접근 흔적
 
 On 2026-09-22 the user asked to restyle 기록 열람 (SyncDialog) as scanned paper documents, first on 발해 (`k-balhae`, also a 위험 노드).
 
@@ -21,7 +21,7 @@ On 2026-09-22 the user asked to restyle 기록 열람 (SyncDialog) as scanned pa
 - src-less artifacts/sources show as 「도판 결락」 plates (`DocVoid`).
 - Sources render as 사료 blocks: quote, 해설, gallery.
 - Doc breakpoints are `@container` rules on `.docx-desk`, so lecture mode stacks when the desk is ≤1000px.
-- LUMINA/`{{}}` mechanics switch on only when the record has distortions (`docCountRedactions>0`). The LUMINA tab appears only if `db.lumina` exists.
+- CONDITORES/`{{}}` mechanics switch on only when the record has distortions (`docCountRedactions>0`). The CONDITORES tab appears only if `db.lumina` exists.
 
 - Opt-in: `TIMELINE_DB[id].docMode = true` (+ `docNo`). Tabs are 지도·요약·상세·자료·탐구.
   - 요약 shows the former 정리 content (`notes`); 상세 shows the former 개요 content (`overview`). The 연결 tab is dropped.
@@ -33,9 +33,9 @@ On 2026-09-22 the user asked to restyle 기록 열람 (SyncDialog) as scanned pa
 - **Risk-node mechanic (user feedback 2026-09-26):** risk nodes must not simply hide text. They carry distorted content based on the node, and 대응반 finds and fixes it.
   - 데이터 문법은 `{{원본|왜곡}}`이며 지도·요약·상세 데이터에 사용한다. 지도 데이터의 왜곡은 대응요원 접속 시 「왜곡 보고 → 지리 조사 정정」에서, 보고서가 없는 기록은 상세 탭에서 정정한다. 왜곡을 눌러 줄을 긋고 원본을 옆에 표시한다.
   - Distortions must be the real claims of the risk kind (e.g. 동북공정: 말갈인 건국, 당의 지방 정권, 발해군왕, 홀한주 도독부). Originals stay textbook-accurate.
-  - **Images inside risk nodes get no black treatment** — no ink over images (`inquiry.redact` was removed). Black appears only as `████` unreadable fields in the LUMINA report. The black-bar sweep on doc open was removed — don't re-add it.
-  - **자료·탐구 are sealed in 대응반 mode.** Tabs are LUMINA · 지도 · 요약 · 상세. When every distortion is fixed (원본 복원), the 자료 and 탐구 tabs appear with a short RGB-split glitch (`sync-tab--unlock`) and a transition sfx. 연구원 mode always shows all 5 tabs. Fixes reset when the dialog closes.
-  - **LUMINA 왜곡 보고 tab** is the first tab, left of 지도, styled red (`sync-tab--risk`). It appears only in 대응반 mode and is the default tab there. Data is `db.lumina`, and its 정정 현황 table lists 04/05 as 열람 봉인 → 봉인 해제.
+  - **Images inside risk nodes get no black treatment** — no ink over images (`inquiry.redact` was removed). Black appears only as `████` unreadable fields in the CONDITORES report. The black-bar sweep on doc open was removed — don't re-add it.
+  - **자료·탐구 are sealed in 대응반 mode.** Tabs are CONDITORES · 지도 · 요약 · 상세. When every distortion is fixed (원본 복원), the 자료 and 탐구 tabs appear with a short RGB-split glitch (`sync-tab--unlock`) and a transition sfx. 연구원 mode always shows all 5 tabs. Fixes reset when the dialog closes.
+  - **CONDITORES 왜곡 보고 tab** is the first tab, left of 지도, styled red (`sync-tab--risk`). It appears only in 대응반 mode and is the default tab there. Data is `db.lumina`, and its 정정 현황 table lists 04/05 as 열람 봉인 → 봉인 해제.
 - 발해 has 6 fixes (지도 1, 요약 3, 상세 2). Images come from 동아출판 한국사1 p.23, in `assets/w1/고대/한국/`.
 
 **How to apply:** when extending to other risk nodes, write `{{원본|왜곡}}` pairs plus a `lumina` block, and keep the originals identical to textbook wording.
@@ -85,7 +85,7 @@ Related: [timeline-node-terminology](timeline-node-terminology.md)
 
 ## 왜곡 보고 탭 — 대조 삭제와 끌어온 논리 상세화 (2026-12-06)
 
-- **사용자 지시:** 대조와 대조 근거는 학생이 직접 해야 하는 활동이다. 왜곡 보고에 두면 힌트가 너무 많아지므로 없앤다. 대신 「끌어온 논리」에는 LUMINA가 무엇을 구체적으로 개작하려 했는지 자세히 쓰고, 이를 전체 위험 노드에 적용한다.
+- **사용자 지시:** 대조와 대조 근거는 학생이 직접 해야 하는 활동이다. 왜곡 보고에 두면 힌트가 너무 많아지므로 없앤다. 대신 「끌어온 논리」에는 CONDITORES가 무엇을 구체적으로 개작하려 했는지 자세히 쓰고, 이를 전체 위험 노드에 적용한다.
 - **화면 변경**(`DocView`의 `tab === 'lumina'`):
   - 문장마다 붙어 있던 「대조」 줄을 지웠다.
   - 「대조 근거 — 원본 기록」 칸을 지웠다.
@@ -98,7 +98,7 @@ Related: [timeline-node-terminology](timeline-node-terminology.md)
   - `cite`는 화면에 표시하지 않는 데이터 필드로 남겼다.
   - 지운 대조 내용의 원본은 공개되지 않는 `work/lumina/l1~l6.py`에 그대로 남아 있다.
 - **`from` 작성 원칙:**
-  - 저들(LUMINA) 쪽 논리만 쓴다.
+  - 저들(CONDITORES) 쪽 논리만 쓴다.
     - 어떤 기존 왜곡 논리를 끌어왔는가. 출처가 분명한 것만 적는다(정체성론과 후쿠다 도쿠조, 『삼국사기』 초기 기록 불신론과 쓰다 소키치, 동북 공정 2002~2007, 『일본서기』 해당 기사 등).
     - 원본의 어느 대목을 겨냥했는가.
     - 그 대목을 무엇으로 지우거나 바꾸거나 부풀렸는가.

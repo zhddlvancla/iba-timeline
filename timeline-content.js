@@ -65,8 +65,8 @@
  *   inquiry   : { title, src, cite, question, findings:[{ who, src, text }], conclusion }
  *                                                                  → 탐구 탭 (문서 연출)
  *   lumina    : { detected, route, accessor, method, claims:[{t, on?, from}], cite }
- *                                                                  → 대응요원 전용 LUMINA 접근·왜곡 보고 탭
- *   {{원본|왜곡}} : 위험 노드에서 LUMINA가 바꿔 쓴 문장 (지도·요약·상세에만). 연구원 접속은 원본, 대응요원 접속은 왜곡(빨간 글씨)이 보이고
+ *                                                                  → 대응요원 전용 CONDITORES 접근·왜곡 보고 탭
+ *   {{원본|왜곡}} : 위험 노드에서 CONDITORES가 바꿔 쓴 문장 (지도·요약·상세에만). 연구원 접속은 원본, 대응요원 접속은 왜곡(빨간 글씨)이 보이고
  *               찾아 누르면 왜곡에 줄을 긋고 원본을 옆에 적는다(정정).
  *               모두 정정하면 봉인된 자료·탐구 탭이 열린다. 다른 화면에서 쓸 때는 {{원본|왜곡}} → 원본. ████ = 접근 흔적(판독 불가)
  *
@@ -153,48 +153,48 @@ window.TIMELINE_DATA = {
       state: '구석기', theme: '사회', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 “한반도에는 구석기 시대가 없었다”는 일제 관학자의 주장을 되살려, 한국사의 시작을 끌어내리려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 “한반도에는 구석기 시대가 없었다”는 일제 관학자의 주장을 되살려, 한국사의 시작을 끌어내리려 하고 있다.'
       },
       body: '약 70만 년 전부터 한반도에 인류가 거주. 단양 금굴·공주 석장리·연천 전곡리 유적에서 뗀석기와 동굴 거주 흔적이 발견된다. 채집·사냥·이동 생활.' },
     { id: 'k-neolithic', track: 'korea', year: -8000, yearLabel: '8000 BCE 무렵 ~', label: '신석기 시대', en: 'Neolithic',
       state: '신석기', theme: '사회', kind: 'turning',
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 중국의 ‘요하 문명론’을 앞세워 만주·한반도의 신석기 문화를 중화 문명의 한 갈래로 편입하려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 중국의 ‘요하 문명론’을 앞세워 만주·한반도의 신석기 문화를 중화 문명의 한 갈래로 편입하려 하고 있다.'
       },
       body: '기원전 8000년 무렵부터 빗살무늬토기·간석기를 사용. 농경과 정착 생활이 시작되며 강가·바닷가에 마을을 이루고 평등한 부족 사회를 형성. 서울 암사동·부산 동삼동 유적이 대표적.' },
     { id: 'k-gojoseon', track: 'korea', year: -2333, label: '고조선', en: 'Gojoseon',
       state: '고조선', theme: '정치', kind: 'turning',
       // 위험 노드 — 동북 공정
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 동북 공정의 논리를 앞세워 고조선을 ‘중국사’로 편입하려는 기록 변조를 시도하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 동북 공정의 논리를 앞세워 고조선을 ‘중국사’로 편입하려는 기록 변조를 시도하고 있다.'
       },
       body: '단군왕검이 청동기 문화를 바탕으로 우리 역사 최초의 국가 고조선을 건국. 8조법으로 사회 질서를 유지하였다. 주요 사건: 고조선 멸망(BCE 108).' },
     { id: 'k-bronze', track: 'korea', year: -2000, yearLabel: '20~15세기 BCE 무렵', label: '청동기 시대', en: 'Bronze Age',
       state: '청동기', theme: '사회', kind: 'turning',
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 비파형 동검을 북방 민족(동호·산융)의 유물로 돌려, 고조선의 청동기 문화를 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 비파형 동검을 북방 민족(동호·산융)의 유물로 돌려, 고조선의 청동기 문화를 지우려 하고 있다.'
       },
       body: '비파형 동검·고인돌·민무늬토기로 대표되는 청동기 문화. 계급 사회와 군장 국가 형성의 물질적 기반이 마련된다.' },
     { id: 'k-iron', track: 'korea', year: -450, yearLabel: '5세기 BCE경', label: '철기 시대', en: 'Iron Age',
       state: '철기', theme: '경제', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 일제의 ‘금석병용기’ 학설을 끌어와 덧써, 한반도의 금속 문화는 한(漢)의 군현을 통해서야 들어왔다는 기록으로 바꾸려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 일제의 ‘금석병용기’ 학설을 끌어와 덧써, 한반도의 금속 문화는 한(漢)의 군현을 통해서야 들어왔다는 기록으로 바꾸려 하고 있다.'
       },
       body: '중국 전국시대의 영향으로 철기가 한반도에 보급. 농업 생산력이 크게 증가하고 여러 나라가 등장하기 시작.' },
     { id: 'k-buyeo', track: 'korea', year: -200, yearLabel: '2세기 BCE경', label: '부여', en: 'Buyeo',
       state: '부여', theme: '정치', kind: 'turning',
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 부여를 중국 왕조에 속한 ‘지방 정권’으로, 시조 동명을 중국 황제(黃帝)의 후예로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 부여를 중국 왕조에 속한 ‘지방 정권’으로, 시조 동명을 중국 황제(黃帝)의 후예로 바꿔 쓰려 하고 있다.'
       },
       body: '만주 송화강 유역에 부여가 성립. 왕 아래 마가·우가·저가·구가 등 제가가 사출도를 다스린 연맹 왕국. 영고(迎鼓) 제천 행사와 순장·1책 12법 풍속.' },
     { id: 'k-wiman', track: 'korea', year: -190, yearLabel: '2세기 BCE 무렵', label: '위만 집권', en: 'Wiman Takes the Throne',
@@ -204,24 +204,24 @@ window.TIMELINE_DATA = {
       state: '옥저', theme: '정치', kind: 'turning',
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 옥저를 한의 군현 아래 놓인 ‘중국 변경의 주민’으로만 남기려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 옥저를 한의 군현 아래 놓인 ‘중국 변경의 주민’으로만 남기려 하고 있다.'
       },
       body: '함경도 동해안 일대에 옥저가 성립. 해산물과 소금이 풍부하였으나 고구려에 복속됨. 민며느리제와 골장제(가족 공동묘) 풍속.' },
     { id: 'k-dongye', track: 'korea', year: -120, yearLabel: '2세기 BCE경', label: '동예', en: 'Dongye',
       state: '동예', theme: '정치', kind: 'turning',
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 동예를 낙랑군에 속한 ‘중국 군현의 일부’로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 동예를 낙랑군에 속한 ‘중국 군현의 일부’로 바꿔 쓰려 하고 있다.'
       },
       body: '강원도 북부 동해안 일대에 동예가 성립. 단궁·과하마·반어피가 특산. 책화(責禍)와 족외혼 풍속, 무천(舞天) 제천 행사.' },
     { id: 'k-samhan', track: 'korea', year: -110, yearLabel: '2세기 BCE 말', label: '삼한', en: 'Samhan',
       state: '삼한', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 ‘삼한 정벌’ 전설을 끌어와 덧써, 한반도 남부가 일찍부터 왜(倭)의 지배 아래 있었다는 기록으로 바꾸려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 ‘삼한 정벌’ 전설을 끌어와 덧써, 한반도 남부가 일찍부터 왜(倭)의 지배 아래 있었다는 기록으로 바꾸려 하고 있다.'
       },
       body: '한반도 남부에 마한 54국·진한 12국·변한 12국의 삼한이 성립. 정치적 지도자 신지·읍차, 제사장 천군과 신성 구역 소도(蘇塗)를 두었다.' },
     { id: 'k-gojoseon-fall', track: 'korea', year: -108, label: '고조선 멸망', en: 'Fall of Gojoseon',
@@ -231,24 +231,24 @@ window.TIMELINE_DATA = {
       state: '신라', theme: '정치', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 「삼국사기」 초기 기록 불신론을 앞세워 신라의 건국과 성장을 수백 년 늦춰 기록하려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 「삼국사기」 초기 기록 불신론을 앞세워 신라의 건국과 성장을 수백 년 늦춰 기록하려 하고 있다.'
       },
       body: '박혁거세가 사로국(신라)을 건국. 6촌 촌장이 알에서 태어난 혁거세를 추대했다는 건국 신화가 전한다. 신라는 갈래 없이 원줄기로 이어진다. 주요 사건: 삼국시대 성립(1세기 BCE).' },
     { id: 'k-goguryeo', track: 'korea', year: -37, label: '고구려', en: 'Goguryeo',
       state: '고구려', theme: '정치', kind: 'turning', sub: 0,
       // 위험 노드 — 동북 공정
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 동북 공정의 논리를 앞세워 고구려를 중국의 지방 정권으로 기록을 바꾸려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 동북 공정의 논리를 앞세워 고구려를 중국의 지방 정권으로 기록을 바꾸려 하고 있다.'
       },
       body: '주몽(동명성왕)이 졸본에 고구려를 건국. 부여계 유이민과 압록강 유역 토착민이 결합한 정복 국가. 주요 사건: 고구려 멸망(668).' },
     { id: 'k-baekje', track: 'korea', year: -18, label: '백제', en: 'Baekje',
       state: '백제', theme: '정치', kind: 'turning', sub: 1,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 「일본서기」의 기록을 앞세워 백제를 왜에 볼모를 보내고 조공한 ‘번국(蕃國)’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 「일본서기」의 기록을 앞세워 백제를 왜에 볼모를 보내고 조공한 ‘번국(蕃國)’으로 바꿔 쓰려 하고 있다.'
       },
       body: '고구려에서 내려온 부여·고구려계 유이민(온조)과 한강 유역의 토착 세력이 결합하여 위례성에서 백제를 건국. 주요 사건: 백제 멸망(660).' },
     { id: 'k-baekgang', track: 'korea', year: 663, label: '백강 전투', en: 'Battle of Baekgang',
@@ -258,24 +258,24 @@ window.TIMELINE_DATA = {
       state: '가야', theme: '정치', kind: 'turning', sub: 3,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 폐기된 ‘임나일본부설’을 되살려, 왜가 가야에 통치 기관을 두고 한반도 남부를 200년 동안 지배하였다는 기록으로 바꾸려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 폐기된 ‘임나일본부설’을 되살려, 왜가 가야에 통치 기관을 두고 한반도 남부를 200년 동안 지배하였다는 기록으로 바꾸려 하고 있다.'
       },
       body: '낙동강 하류 김해 일대에 여러 소국이 가야 연맹을 이루었고, 초기에는 김수로왕의 금관가야가 연맹을 이끌었다. 풍부한 철 생산과 해상 교역으로 번성. 주요 사건: 가야 멸망(562).' },
     { id: 'k-geumgwan', track: 'korea', year: 42, yearLabel: '42~532 CE', label: '금관가야', en: 'Geumgwan Gaya',
       state: '가야', theme: '정치', kind: 'turning', sub: 3, focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-04 삼국~후삼국 정리)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 금관가야를 ‘임나’의 중심지로 바꿔 써, 김해에 왜의 통치 기관이 있었다는 기록으로 덧쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 금관가야를 ‘임나’의 중심지로 바꿔 써, 김해에 왜의 통치 기관이 있었다는 기록으로 덧쓰려 하고 있다.'
       },
       body: '금관가야는 변한의 구야국(김해)에서 출발하여 덩이쇠 등 철을 낙랑과 왜에 수출하는 중계 무역으로 번영하였다.' },
     { id: 'k-daegaya', track: 'korea', year: 42, yearLabel: '42~562 CE', label: '대가야', en: 'Daegaya',
       state: '가야', theme: '정치', kind: 'turning', sub: 3, focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-04 삼국~후삼국 정리)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 대가야를 ‘임나 10국’ 가운데 하나로 묶어, 고령의 대가야가 왜의 지배 아래 있었다는 기록으로 바꾸려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 대가야를 ‘임나 10국’ 가운데 하나로 묶어, 고령의 대가야가 왜의 지배 아래 있었다는 기록으로 바꾸려 하고 있다.'
       },
       body: '5세기 후반에는 고령의 대가야가 가야를 주도하는 세력으로 성장하였다.' },
     { id: 'k-okjeo-fall', track: 'korea', year: 80, yearLabel: '1세기 후반 CE', label: '옥저 멸망', en: 'Fall of Okjeo',
@@ -292,24 +292,24 @@ window.TIMELINE_DATA = {
       state: '고구려', theme: '정치', kind: 'turning', sub: 0, focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 태조왕의 정복 활동을 ‘중국 군현에 대한 지방 세력의 반란’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 태조왕의 정복 활동을 ‘중국 군현에 대한 지방 세력의 반란’으로 바꿔 쓰려 하고 있다.'
       },
       body: '1세기 후반 옥저를 복속시키고 한 군현을 공격하면서 왕권을 강화하였다.' },
     { id: 'k-gogukcheon', track: 'korea', year: 179, yearLabel: '179~197 CE', label: '고국천왕', en: 'King Gogukcheon',
       state: '고구려', theme: '사회', kind: 'turning', sub: 0, focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 동북 공정의 ‘지방 정권론’을 고국천왕의 개혁에까지 덧씌워, 고구려의 제도를 중원 왕조의 지방 행정으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 동북 공정의 ‘지방 정권론’을 고국천왕의 개혁에까지 덧씌워, 고구려의 제도를 중원 왕조의 지방 행정으로 바꿔 쓰려 하고 있다.'
       },
       body: '진대법을 실시하여(194) 봄에 곡식을 빌려주고 수확한 뒤 갚게 하였다.' },
     { id: 'k-gaya-early', track: 'korea', year: 200, yearLabel: '2~4세기 CE', label: '전기 가야 연맹', en: 'Early Gaya Confederacy',
       state: '가야', theme: '정치', kind: 'turning', sub: 3, focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 금관가야 중심의 전기 가야 연맹을 ‘임나’로 바꿔 부르며, 광개토 대왕릉비를 왜의 한반도 지배 증거로 비틀려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 금관가야 중심의 전기 가야 연맹을 ‘임나’로 바꿔 부르며, 광개토 대왕릉비를 왜의 한반도 지배 증거로 비틀려 하고 있다.'
       },
       body: '김해의 금관가야가 연맹을 이끌었다. 질 좋은 철을 생산·수출하며 주변 지역과 활발히 교류하였다.' },
     { id: 'k-byeonhan', track: 'korea', year: 250, yearLabel: '3세기경 CE', label: '변한 통합', en: 'Unification of Byeonhan',
@@ -319,8 +319,8 @@ window.TIMELINE_DATA = {
       state: '백제', theme: '정치', kind: 'turning', sub: 1, focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 「삼국사기」 초기 기록 불신론을 끌어와 덧써, 고이왕의 국가 체제 정비를 ‘믿을 수 없는 전승’으로 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 「삼국사기」 초기 기록 불신론을 끌어와 덧써, 고이왕의 국가 체제 정비를 ‘믿을 수 없는 전승’으로 지우려 하고 있다.'
       },
       body: '관등제를 정비하고 등급별로 관복의 색깔을 정하였으며, 마한을 이끌던 목지국을 병합하여 한강 유역 대부분을 차지하였다.' },
     { id: 'k-jinhan', track: 'korea', year: 300, yearLabel: '3~4세기 CE', label: '진한 복속', en: 'Subjugation of Jinhan',
@@ -330,8 +330,8 @@ window.TIMELINE_DATA = {
       state: '고구려', theme: '군사', kind: 'turning', sub: 0, focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 미천왕의 낙랑군 축출을 ‘중국 영토에 대한 침탈’로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 미천왕의 낙랑군 축출을 ‘중국 영토에 대한 침탈’로 바꿔 쓰려 하고 있다.'
       },
       body: '낙랑군을 공격하여 한반도에서 몰아냈다(313).' },
     { id: 'k-nangnang-expel', track: 'korea', year: 313, label: '낙랑군 축출', en: 'Expulsion of Lelang Commandery',
@@ -341,8 +341,8 @@ window.TIMELINE_DATA = {
       state: '고구려', theme: '군사', kind: 'turning', sub: 0, focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 전연의 침입과 책봉을 근거로 고구려를 중원 왕조에 신속(臣屬)한 지방 정권으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 전연의 침입과 책봉을 근거로 고구려를 중원 왕조에 신속(臣屬)한 지방 정권으로 바꿔 쓰려 하고 있다.'
       },
       body: '전연의 침입으로 국내성이 함락되었고, 백제 근초고왕의 평양성 공격으로 전사하였다(371).' },
     { id: 'k-gogugwon-death', track: 'korea', year: 371, label: '고국원왕 전사', en: 'Death of King Gogugwon',
@@ -352,8 +352,8 @@ window.TIMELINE_DATA = {
       state: '백제', theme: '군사', kind: 'turning', sub: 1, focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 칠지도를 백제가 왜왕에게 ‘바친’ 헌상품으로 바꿔 써, 근초고왕의 백제를 왜의 아래에 두려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 칠지도를 백제가 왜왕에게 ‘바친’ 헌상품으로 바꿔 써, 근초고왕의 백제를 왜의 아래에 두려 하고 있다.'
       },
       body: '마한의 남은 세력을 공격하고 가야에 영향력을 행사하였으며, 고구려의 평양성을 공격하여 고국원왕을 전사시켰다. 동진·왜와 교류하였다.' },
     { id: 'k-mahan-conquest', track: 'korea', year: 369, yearLabel: '4세기 후반 CE', label: '마한 정복', en: 'Conquest of Mahan',
@@ -363,40 +363,40 @@ window.TIMELINE_DATA = {
       state: '신라', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 광개토 대왕릉비 신묘년 기사를 ‘왜가 신라를 신민으로 삼았다’는 뜻으로만 읽어, 내물왕 때의 신라를 왜의 속국으로 바꾸려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 광개토 대왕릉비 신묘년 기사를 ‘왜가 신라를 신민으로 삼았다’는 뜻으로만 읽어, 내물왕 때의 신라를 왜의 속국으로 바꾸려 하고 있다.'
       },
       body: '김씨의 왕위 세습을 확립하고 왕의 칭호로 ‘마립간’을 사용하였다. 왜와 가야의 침입을 물리치려 광개토 대왕의 도움을 받았다.' },
     { id: 'k-sosurim', track: 'korea', year: 371, yearLabel: '371~384 CE', label: '소수림왕', en: 'King Sosurim',
       state: '고구려', theme: '정치', kind: 'turning', sub: 0, focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 소수림왕의 불교 수용과 태학 설립을 ‘중원 문화권으로의 편입’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 소수림왕의 불교 수용과 태학 설립을 ‘중원 문화권으로의 편입’으로 바꿔 쓰려 하고 있다.'
       },
       body: '불교를 받아들이고 태학을 세웠으며, 율령을 반포하여 국가 체제를 정비하였다.' },
     { id: 'k-chimnyu', track: 'korea', year: 384, yearLabel: '384~385 CE', label: '침류왕', en: 'King Chimnyu',
       state: '백제', theme: '종교', kind: 'turning', sub: 1, focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 침류왕의 불교 수용을 ‘중국 문화의 단순한 중계’로 깎아내리는 타율성론을 끌어와 덧쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 침류왕의 불교 수용을 ‘중국 문화의 단순한 중계’로 깎아내리는 타율성론을 끌어와 덧쓰려 하고 있다.'
       },
       body: '동진에서 불교를 받아들였다.' },
     { id: 'k-gwanggaeto', track: 'korea', year: 391, yearLabel: '391~412 CE', label: '광개토 대왕', en: 'King Gwanggaeto the Great',
       state: '고구려', theme: '군사', kind: 'turning', sub: 0, focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 광개토 대왕릉비를 ‘중국 소수 민족 지방 정권의 유물’로 등재하려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 광개토 대왕릉비를 ‘중국 소수 민족 지방 정권의 유물’로 등재하려 하고 있다.'
       },
       body: '백제를 공격하여 한강 이북을 점령하고 만주 대부분을 차지하였으며, 신라에 침입한 왜를 물리쳤다(400).' },
     { id: 'k-jangsu', track: 'korea', year: 412, yearLabel: '412~491 CE', label: '장수왕', en: 'King Jangsu',
       state: '고구려', theme: '군사', kind: 'turning', sub: 0, focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 장수왕의 평양 천도를 ‘중국 강역 안에서 정치 중심이 옮겨 간 일’로 바꿔 써, 고구려 전체를 중국사에 묶으려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 장수왕의 평양 천도를 ‘중국 강역 안에서 정치 중심이 옮겨 간 일’로 바꿔 써, 고구려 전체를 중국사에 묶으려 하고 있다.'
       },
       body: '평양으로 수도를 옮기고(427) 남진 정책을 펼쳐 백제의 한성을 함락하고 한강 유역 전체를 차지하였다.' },
     { id: 'k-hanseong-fall', track: 'korea', year: 475, label: '한성 함락', en: 'Fall of Hanseong',
@@ -412,8 +412,8 @@ window.TIMELINE_DATA = {
       state: '백제', theme: '군사', kind: 'turning', sub: 1, focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 개로왕이 아우 곤지를 왜에 보낸 일을 ‘왜에 볼모를 바친 종속’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 개로왕이 아우 곤지를 왜에 보낸 일을 ‘왜에 볼모를 바친 종속’으로 바꿔 쓰려 하고 있다.'
       },
       body: '북위에 고구려를 칠 군대를 요청하였으나 거절당하였고, 장수왕의 공격으로 한성이 함락될 때 사로잡혀 죽었다(475).' },
     { id: 'k-gaero-death', track: 'korea', year: 475, month: 9, label: '개로왕 전사', en: 'Death of King Gaero',
@@ -423,8 +423,8 @@ window.TIMELINE_DATA = {
       state: '가야', theme: '정치', kind: 'turning', sub: 3, focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 대가야 중심의 후기 가야 연맹을 ‘임나’로 바꾸고, 멸망 뒤 신라가 왜에 ‘임나의 산물’을 바쳤다는 기록을 덧쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 대가야 중심의 후기 가야 연맹을 ‘임나’로 바꾸고, 멸망 뒤 신라가 왜에 ‘임나의 산물’을 바쳤다는 기록을 덧쓰려 하고 있다.'
       },
       body: '금관가야가 약해진 뒤 고령의 대가야가 가야를 주도하는 세력으로 성장하였다. 대가야는 신라 진흥왕에게 정복되었다(562).' },
     { id: 'k-geumgwan-merge', track: 'korea', year: 532, label: '금관가야 병합', en: 'Annexation of Geumgwan Gaya',
@@ -437,8 +437,8 @@ window.TIMELINE_DATA = {
       state: '백제', theme: '정치', kind: 'turning', sub: 1, focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 「일본서기」의 기록을 끌어와 덧써, 문주왕의 웅진 천도를 ‘천황이 구마나리(웅진)를 내려 주어 백제를 다시 세워 준 일’로 바꾸려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 「일본서기」의 기록을 끌어와 덧써, 문주왕의 웅진 천도를 ‘천황이 구마나리(웅진)를 내려 주어 백제를 다시 세워 준 일’로 바꾸려 하고 있다.'
       },
       body: '고구려에 한성을 빼앗긴 뒤 웅진(공주)으로 수도를 옮겼다(475).' },
     { id: 'k-ungjin-move', track: 'korea', year: 475, month: 10, label: '웅진 천도', en: 'Move of the Capital to Ungjin',
@@ -448,8 +448,8 @@ window.TIMELINE_DATA = {
       state: '신라', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 지증왕 때 복속한 우산국의 범위에서 독도를 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 지증왕 때 복속한 우산국의 범위에서 독도를 지우려 하고 있다.'
       },
       body: '나라 이름을 ‘신라’로 정하고 ‘국왕’ 칭호를 사용하였으며, 우산국을 복속시켰다(512).' },
     { id: 'k-usan', track: 'korea', year: 512, label: '우산국 정벌', en: 'Conquest of Usan-guk',
@@ -459,16 +459,16 @@ window.TIMELINE_DATA = {
       state: '백제', theme: '정치', kind: 'turning', sub: 1, focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 「일본서기」의 ‘임나 4현 하사’ 기록을 끌어와 덧써, 무령왕 때 백제의 가야 방면 진출을 왜가 땅을 내려 준 일로 바꾸려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 「일본서기」의 ‘임나 4현 하사’ 기록을 끌어와 덧써, 무령왕 때 백제의 가야 방면 진출을 왜가 땅을 내려 준 일로 바꾸려 하고 있다.'
       },
       body: '웅진으로 수도를 옮긴 뒤 무령왕을 거치면서 백제가 국력을 회복하였다.' },
     { id: 'k-beopheung', track: 'korea', year: 514, yearLabel: '514~540 CE', label: '법흥왕', en: 'King Beopheung',
       state: '신라', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 법흥왕의 금관가야 병합을 ‘신라가 왜의 임나를 빼앗은 침략’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 법흥왕의 금관가야 병합을 ‘신라가 왜의 임나를 빼앗은 침략’으로 바꿔 쓰려 하고 있다.'
       },
       body: '율령을 반포하고 불교를 공인하여 중앙 집권 체제를 확립하였다. 독자적 연호 ‘건원’을 사용하고 금관가야를 병합하였다(532).' },
     { id: 'k-ichadon', track: 'korea', year: 527, label: '이차돈 순교', en: 'Martyrdom of Ichadon',
@@ -478,8 +478,8 @@ window.TIMELINE_DATA = {
       state: '백제', theme: '정치', kind: 'turning', sub: 1, focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 성왕의 불교 전파를 ‘백제가 천황에게 불상과 경론을 바친 조공’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 성왕의 불교 전파를 ‘백제가 천황에게 불상과 경론을 바친 조공’으로 바꿔 쓰려 하고 있다.'
       },
       body: '사비(부여)로 수도를 옮기고 신라와 연합하여 한강 하류 지역을 일시적으로 되찾았으나 신라에 다시 빼앗겼다. 신라와 싸우다 전사하였다(554).' },
     { id: 'k-sabi-move', track: 'korea', year: 538, label: '사비 천도', en: 'Move of the Capital to Sabi',
@@ -492,16 +492,16 @@ window.TIMELINE_DATA = {
       state: '신라', theme: '군사', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 진흥왕 순수비의 의미를 흐려, 신라의 영토 확장을 축소하려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 진흥왕 순수비의 의미를 흐려, 신라의 영토 확장을 축소하려 하고 있다.'
       },
       body: '화랑도를 국가적 조직으로 개편하고, 한강 상류와 하류 지역을 차지하였으며, 대가야를 정복하였다(562).' },
     { id: 'k-goguryeo-sui', track: 'korea', year: 598, yearLabel: '598~614 CE', label: '고구려-수 전쟁', en: 'Goguryeo–Sui Wars',
       state: '고구려', theme: '군사', kind: 'turning', sub: 0, focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 고구려-수 전쟁을 ‘중국 왕조가 반란한 지방 정권을 토벌한 국내 통일 전쟁’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 고구려-수 전쟁을 ‘중국 왕조가 반란한 지방 정권을 토벌한 국내 통일 전쟁’으로 바꿔 쓰려 하고 있다.'
       },
       body: '중국을 통일한 수가 여러 차례 고구려를 공격하였으나 모두 물리쳤다. 612년 을지문덕이 살수에서 수의 대군을 크게 물리쳤다(살수 대첩).' },
     { id: 'k-salsu', track: 'korea', year: 612, label: '살수 대첩', en: 'Battle of Salsu',
@@ -511,8 +511,8 @@ window.TIMELINE_DATA = {
       state: '고구려', theme: '군사', kind: 'turning', sub: 0, focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 고구려-당 전쟁을 ‘당이 옛 중국 땅을 되찾은 통일 전쟁’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 고구려-당 전쟁을 ‘당이 옛 중국 땅을 되찾은 통일 전쟁’으로 바꿔 쓰려 하고 있다.'
       },
       body: '수를 이어 중국을 통일한 당이 여러 차례 고구려를 침입하였으나, 고구려는 안시성 전투(645) 등에서 당의 군대를 물리쳤다.' },
     { id: 'k-cheolli', track: 'korea', year: 631, yearLabel: '631~647 CE', label: '천리장성 축조', en: 'Construction of the Cheolli Jangseong',
@@ -534,8 +534,8 @@ window.TIMELINE_DATA = {
       state: '신라', theme: '외교', kind: 'turning', focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 나당 전쟁을 지우고, 당이 한반도에 둔 도독부를 근거로 신라까지 당의 기미주로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 나당 전쟁을 지우고, 당이 한반도에 둔 도독부를 근거로 신라까지 당의 기미주로 바꿔 쓰려 하고 있다.'
       },
       body: '신라는 김춘추를 당에 보내 나당 동맹을 맺었고(648), 당과 연합하여 백제(660)와 고구려(668)를 차례로 멸망시켰다. 이후 나·당 전쟁에서 당군을 몰아내고 삼국을 통일하였다(676).' },
     { id: 'k-maesoseong', track: 'korea', year: 675, label: '매소성 전투', en: 'Battle of Maesoseong',
@@ -548,24 +548,24 @@ window.TIMELINE_DATA = {
       state: '삼국', theme: '정치', kind: 'event', hidden: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 삼국 시대 전체를 ‘4세기 이전은 믿을 수 없는 시대’로 묶어, 한국 고대 국가의 성립을 늦추려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 삼국 시대 전체를 ‘4세기 이전은 믿을 수 없는 시대’로 묶어, 한국 고대 국가의 성립을 늦추려 하고 있다.'
       },
       body: '고구려·백제·신라가 가야와 함께 성장하여 중앙 집권적 고대 국가로 발전하고, 한강 유역을 두고 경쟁한 시대. 신라가 나당 전쟁에서 이겨 삼국을 통일하면서(676) 끝났다.' },
     { id: 'k-unify', track: 'korea', year: 676, label: '통일신라', en: 'Unified Silla',
       state: '통일신라', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 통일 신라를 왜(일본)에 조공한 ‘번국’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 통일 신라를 왜(일본)에 조공한 ‘번국’으로 바꿔 쓰려 하고 있다.'
       },
       body: '문무왕이 매소성·기벌포 전투에서 당군을 축출하고 대동강 이남을 통일. 통일신라 시대 개막. 주요 사건: 신라 멸망(935).' },
     { id: 'k-era-nambuk', track: 'korea', year: 812, yearLabel: '698~926 CE', label: '남북국 시대', en: 'North–South States Period',
       state: '남북국', theme: '정치', kind: 'event', hidden: true,
       // 위험 노드 — 동북 공정 (2026-12-04 삼국~후삼국 정리)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 남북국의 한 축인 발해를 당의 지방 정권으로 바꿔 써, ‘남북국 시대’라는 틀 자체를 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 남북국의 한 축인 발해를 당의 지방 정권으로 바꿔 써, ‘남북국 시대’라는 틀 자체를 지우려 하고 있다.'
       },
       body: '대조영이 발해를 세우면서(698) 남쪽의 신라와 북쪽의 발해가 공존하는 남북국의 형세를 이룬 시대. 발해가 거란에 멸망하면서(926) 끝났다.' },
     { id: 'k-kimheumdol', track: 'korea', year: 681, label: '김흠돌의 난', en: 'Rebellion of Kim Heum-dol',
@@ -585,10 +585,10 @@ window.TIMELINE_DATA = {
       body: '궁예는 북원(원주)에서 활동하던 양길의 부하로 활약하다가 세력을 키워 송악(개성)에 도읍을 정하고 후고구려를 세웠다(901).' },
     { id: 'k-balhae', track: 'korea', year: 698, label: '발해', en: 'Balhae',
       state: '발해', theme: '정치', kind: 'turning', sub: 4,
-      // 위험 노드 — 대응요원 접속 시 적색으로 노출. 역사를 왜곡하려는 세력 LUMINA의 표적
+      // 위험 노드 — 대응요원 접속 시 적색으로 노출. 역사를 왜곡하려는 세력 CONDITORES의 표적
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 동북 공정의 논리를 앞세워 발해를 한국사에서 떼어내 중국의 지방 정권으로 기록을 바꾸려는 왜곡 시도가 탐지되었다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 동북 공정의 논리를 앞세워 발해를 한국사에서 떼어내 중국의 지방 정권으로 기록을 바꾸려는 왜곡 시도가 탐지되었다.'
       },
       body: '고구려 장수 출신 대조영이 고구려 유민과 말갈인을 이끌고 동모산에서 건국. 고구려 계승을 내세웠고, 선왕 때 「해동성국」이라 불렸다. 926년 거란에 멸망.' },
     // ── 중세 · 고려 (918 ~ 1392) — 동아출판 한국사1 단원 도입 연표 ──
@@ -596,8 +596,8 @@ window.TIMELINE_DATA = {
       state: '고려', theme: '정치', kind: 'turning',
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 고려의 고구려 계승 의식을 지워, 고려를 고구려와 무관한 나라로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 고려의 고구려 계승 의식을 지워, 고려를 고구려와 무관한 나라로 바꿔 쓰려 하고 있다.'
       },
       body: '송악(개성)의 호족 출신 왕건이 신하들의 추대로 왕위에 올랐다. 고구려를 계승한다는 뜻으로 나라 이름을 ‘고려’라 하였다. 주요 사건: 후삼국 통일(936) · 노비안검법(956) · 과거제 실시(958) · 12목 설치(983) · 거란의 1차 침입(993) · 귀주 대첩(1019) · 이자겸의 난(1126) · 묘청의 난(1135) · 무신 정변(1170) · 만적의 난(1198) · 몽골의 침입(1231) · 강화 천도(1232) · 팔만대장경 완성(1251) · 개경 환도·삼별초 항쟁(1270) · 공민왕의 반원 개혁(1356) · 위화도 회군(1388).' },
     { id: 'k-balhae-fall', track: 'korea', year: 926, label: '발해 멸망', en: 'Fall of Balhae',
@@ -610,8 +610,8 @@ window.TIMELINE_DATA = {
       state: '후삼국', theme: '정치', kind: 'event', hidden: true,
       // 위험 노드 — 동북 공정 (2026-12-04 삼국~후삼국 정리)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 후고구려와 고려의 고구려 계승 의식을 지워, 후삼국 시대를 고구려와 끊긴 시대로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 후고구려와 고려의 고구려 계승 의식을 지워, 후삼국 시대를 고구려와 끊긴 시대로 바꿔 쓰려 하고 있다.'
       },
       body: '견훤의 후백제(900)와 궁예의 후고구려(901)가 세워져 신라가 후삼국으로 분열된 시대. 고려가 신라의 항복을 받고(935) 후백제를 무너뜨려 후삼국을 통일하면서(936) 끝났다.' },
     // 고려 — 한국 줄기 포커스에서만 보이는 왕·사건 노드 (focusOnly)
@@ -619,32 +619,32 @@ window.TIMELINE_DATA = {
       state: '고려', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 태조 왕건의 북진 정책과 발해 유민 포용을 지워, 고려를 고구려·발해와 끊어 놓으려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 태조 왕건의 북진 정책과 발해 유민 포용을 지워, 고려를 고구려·발해와 끊어 놓으려 하고 있다.'
       },
       body: '호족 포섭(혼인·왕씨 성 하사)과 기인 제도·사심관으로 호족을 견제하고, 고구려 계승을 내세워 북진 정책을 펼쳤다. 후삼국을 통일하였다(936).' },
     { id: 'k-gr-gwangjong', track: 'korea', year: 949, yearLabel: '949~975 CE', label: '광종', en: 'Gwangjong',
       state: '고려', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 광종의 칭제건원을 지우고, 고려를 중원 왕조의 ‘번속국’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 광종의 칭제건원을 지우고, 고려를 중원 왕조의 ‘번속국’으로 바꿔 쓰려 하고 있다.'
       },
       body: '노비안검법과 과거제를 실시하고 공신과 호족을 숙청하여 왕권을 강화하였다. ‘광덕’·‘준풍’ 독자적 연호를 사용하였다.' },
     { id: 'k-gr-seongjong', track: 'korea', year: 981, yearLabel: '981~997 CE', label: '성종', en: 'Seongjong of Goryeo',
       state: '고려', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 성종의 제도 정비를 ‘중국 제도의 맹목적 모방’으로 바꿔 쓰는 타율성론을 끌어와 덧쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 성종의 제도 정비를 ‘중국 제도의 맹목적 모방’으로 바꿔 쓰는 타율성론을 끌어와 덧쓰려 하고 있다.'
       },
       body: '최승로의 시무 28조를 받아들여 유교를 바탕으로 통치 체제를 정비하였다. 2성 6부, 12목 설치.' },
     { id: 'k-gr-khitan', track: 'korea', year: 993, yearLabel: '993~1019 CE', label: '고려-거란 전쟁', en: 'Goryeo–Khitan Wars',
       state: '고려', theme: '군사', kind: 'turning', focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 서희의 외교 담판에서 ‘고려는 고구려의 후계’라는 대목을 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 서희의 외교 담판에서 ‘고려는 고구려의 후계’라는 대목을 지우려 하고 있다.'
       },
       body: '거란이 세 차례 침입하였다. 서희의 외교 담판으로 강동 6주를 확보하였고(993), 강감찬이 귀주 대첩에서 거란군을 격파하였다(1019).' },
     { id: 'k-gr-seohui', track: 'korea', year: 993, label: '서희의 외교 담판', en: 'Seo Hui\'s Negotiation',
@@ -657,8 +657,8 @@ window.TIMELINE_DATA = {
       state: '고려', theme: '군사', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 윤관의 동북 9성을 함흥평야 안쪽으로 줄이고 여진을 ‘중국 소수 민족’으로 돌려, 고려의 북방 진출을 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 윤관의 동북 9성을 함흥평야 안쪽으로 줄이고 여진을 ‘중국 소수 민족’으로 돌려, 고려의 북방 진출을 지우려 하고 있다.'
       },
       body: '12세기 여진과 자주 충돌하자 윤관의 건의로 별무반을 편성하고 동북 9성을 쌓았으나 돌려주었다. 이후 금이 군신 관계를 요구하자 이자겸 등이 받아들였다.' },
     { id: 'k-gr-9fort', track: 'korea', year: 1107, label: '동북 9성', en: 'Nine Fortresses of the Northeast',
@@ -668,24 +668,24 @@ window.TIMELINE_DATA = {
       state: '고려', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 이자겸의 금 사대 수용을 ‘한국사를 꿰뚫는 사대주의’의 증거로 키워 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 이자겸의 금 사대 수용을 ‘한국사를 꿰뚫는 사대주의’의 증거로 키워 쓰려 하고 있다.'
       },
       body: '예종과 인종에게 딸을 시집보내 권력을 독점한 이자겸이 인종의 제거 시도에 맞서 반란을 일으켰다(1126).' },
     { id: 'k-gr-myocheong', track: 'korea', year: 1135, label: '묘청의 서경 천도 운동', en: 'Myocheong\'s Movement to Move the Capital',
       state: '고려', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 묘청의 서경 천도 운동을 ‘풍수 미신에 빠진 무리의 반란’으로만 기록하여, 고려의 자주 의식을 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 묘청의 서경 천도 운동을 ‘풍수 미신에 빠진 무리의 반란’으로만 기록하여, 고려의 자주 의식을 지우려 하고 있다.'
       },
       body: '묘청 등 서경 세력이 풍수지리설을 내세워 서경 천도를 주장하다 무산되자 서경에서 반란을 일으켰다(1135). 김부식이 이끄는 관군이 진압하였다.' },
     { id: 'k-gr-musin', track: 'korea', year: 1170, label: '무신 정변', en: 'Military Coup of 1170',
       state: '고려', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 ‘한국에는 봉건제가 없었다’는 정체성론을 끌어와 덧써, 무신 집권기를 발전 없는 혼란기로만 남기려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 ‘한국에는 봉건제가 없었다’는 정체성론을 끌어와 덧써, 무신 집권기를 발전 없는 혼란기로만 남기려 하고 있다.'
       },
       body: '문신 중심 정치와 차별에 불만을 품은 이의방, 정중부 등이 정변을 일으켜 정권을 잡았다(1170). 이후 최씨 정권이 4대 60여 년간 이어졌다.' },
     { id: 'k-gr-manjeok', track: 'korea', year: 1198, label: '만적의 난', en: 'Manjeok Rebellion',
@@ -698,8 +698,8 @@ window.TIMELINE_DATA = {
       state: '고려', theme: '군사', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 고려-몽골 전쟁을 ‘저항 없이 굴복한 역사’로 바꿔, 타율성론의 사례로 만들려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 고려-몽골 전쟁을 ‘저항 없이 굴복한 역사’로 바꿔, 타율성론의 사례로 만들려 하고 있다.'
       },
       body: '몽골이 침입하자(1231) 강화도로 수도를 옮겨 항전하였다(1232). 처인성·충주성 등에서 하층민까지 저항하였으나, 강화 후 개경으로 환도하였다(1270).' },
     { id: 'k-gr-ganghwa', track: 'korea', year: 1232, label: '강화도 천도', en: 'Move of the Capital to Ganghwa',
@@ -712,8 +712,8 @@ window.TIMELINE_DATA = {
       state: '고려', theme: '외교', kind: 'turning', focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 원의 정동행성을 근거로 고려를 원(중국)의 지방 행정 구역으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 원의 정동행성을 근거로 고려를 원(중국)의 지방 행정 구역으로 바꿔 쓰려 하고 있다.'
       },
       body: '강화 이후 원의 간섭을 받았다. 정동행성을 통한 내정 간섭, 공물·공녀 요구, 쌍성총관부 설치가 이어졌고, 권문세족이 등장하였다.' },
     { id: 'k-gr-sambyeolcho', track: 'korea', year: 1270, yearLabel: '1270~1273 CE', label: '삼별초 항쟁', en: 'Sambyeolcho Rebellion',
@@ -723,16 +723,16 @@ window.TIMELINE_DATA = {
       state: '고려', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 공민왕의 쌍성총관부 탈환을 ‘중국 영토 침탈’로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 공민왕의 쌍성총관부 탈환을 ‘중국 영토 침탈’로 바꿔 쓰려 하고 있다.'
       },
       body: '원이 쇠퇴하자 반원 개혁을 추진하였다. 기철 등 친원 세력 제거, 쌍성총관부 수복(1356), 신돈 등용과 전민변정도감 설치(1366).' },
     { id: 'k-gr-decline', track: 'korea', year: 1380, yearLabel: '14세기 후반 CE', label: '고려의 쇠퇴', en: 'Decline of Goryeo',
       state: '고려', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 고려 말 왜구를 ‘고려인이 주축이 된 해적’으로 바꿔, 일본의 약탈 책임을 흐리려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 고려 말 왜구를 ‘고려인이 주축이 된 해적’으로 바꿔, 일본의 약탈 책임을 흐리려 하고 있다.'
       },
       body: '공민왕의 개혁은 홍건적과 왜구의 침입, 권문세족의 반발로 중단되었다. 신진 사대부와 이성계 등 신흥 무인 세력이 성장하였다.' },
     { id: 'k-gr-wihwado', track: 'korea', year: 1388, label: '위화도 회군', en: 'Wihwado Retreat',
@@ -743,10 +743,10 @@ window.TIMELINE_DATA = {
       state: '조선', theme: '정치', kind: 'turning',
       // 위험 노드 — 식민 사관 (대동법·숙종 환국 노드에서 옮김, 2026-10-06)
       risk: {
-        by: 'LUMINA',
+        by: 'CONDITORES',
         kind: '식민 사관',
         level: 'MID',
-        note: 'LUMINA가 조선 후기 사회를 정체성론(발전하지 못하고 정체되어 있었다)과 당파성론(늘 분열하여 당파를 만들고 싸웠다)으로 바꾸려 하고 있다.'
+        note: 'CONDITORES가 조선 후기 사회를 정체성론(발전하지 못하고 정체되어 있었다)과 당파성론(늘 분열하여 당파를 만들고 싸웠다)으로 바꾸려 하고 있다.'
       },
       body: '이성계가 신진 사대부와 함께 조선을 건국하였다. 과전법(1391)으로 경제 기반을 마련하고 한양으로 천도하였다(1394). 주요 사건: 호패법 실시(1413) · 훈민정음 창제(1443) · 직전법 실시(1466) · 『경국대전』 반포(1485) · 백운동 서원 건립(1543) · 임진왜란(1592) · 대동법 실시(1608) · 인조반정(1623) · 병자호란(1636) · 숙종 즉위·환국(1674) · 백두산정계비(1712) · 영조 즉위·탕평책(1724) · 균역법 실시(1750) · 정조 즉위(1776) · 공노비 해방(1801) · 홍경래의 난(1811).' },
     { id: 'k-goryeo-fall', track: 'korea', year: 1392, label: '고려 멸망', en: 'Fall of Goryeo',
@@ -757,88 +757,88 @@ window.TIMELINE_DATA = {
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 ‘조선’ 국호를 명 황제가 내려 준 것으로만 기록하여, 조선을 명의 번속국으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 ‘조선’ 국호를 명 황제가 내려 준 것으로만 기록하여, 조선을 명의 번속국으로 바꿔 쓰려 하고 있다.'
       },
       body: '이성계가 신진 사대부의 추대로 조선을 세우고 한양으로 수도를 옮겼다(1394). 정도전이 성리학 이념으로 통치 체제를 정비하였다.' },
     { id: 'k-js-taejong', track: 'korea', year: 1400, yearLabel: '1400~1418 CE', label: '태종', en: 'Taejong',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 왕자의 난을 ‘형제끼리도 싸우는 조선인의 분열 근성’으로 바꿔 쓰는 당파성론을 끌어와 덧쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 왕자의 난을 ‘형제끼리도 싸우는 조선인의 분열 근성’으로 바꿔 쓰는 당파성론을 끌어와 덧쓰려 하고 있다.'
       },
       body: '이방원(태종)은 정도전을 제거하고 왕위에 오른 뒤 6조 직계제를 실시하여 왕을 중심으로 통치 체제를 정비하였다.' },
     { id: 'k-js-sejong', track: 'korea', year: 1418, yearLabel: '1418~1450 CE', label: '세종', en: 'Sejong the Great',
       state: '조선', theme: '문화', kind: 'turning', focusOnly: true,
       // 위험 노드 — 동북 공정 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '동북 공정', level: 'HIGH',
-        note: 'LUMINA가 세종의 4군 6진 개척을 ‘중국 소수 민족(여진)의 땅을 빼앗은 일’로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
+        note: 'CONDITORES가 세종의 4군 6진 개척을 ‘중국 소수 민족(여진)의 땅을 빼앗은 일’로 바꿔 쓰려 하고 있다.'
       },
       body: '의정부 서사제로 왕권과 신권의 조화를 꾀하고, 집현전을 두어 유교 정치를 실현하려 하였다. 훈민정음을 창제하였다(1443).' },
     { id: 'k-js-sejo', track: 'korea', year: 1455, yearLabel: '1455~1468 CE', label: '세조', en: 'Sejo',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 세조의 직전법을 근거로 ‘조선에는 토지 사유권이 없었다’는 일제의 토지 국유론을 끌어와 덧쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 세조의 직전법을 근거로 ‘조선에는 토지 사유권이 없었다’는 일제의 토지 국유론을 끌어와 덧쓰려 하고 있다.'
       },
       body: '단종의 왕위를 빼앗고 즉위하였다. 『경국대전』 편찬을 시작하였고, 현직 관리에게만 수조권을 주는 직전법을 실시하였다(1466).' },
     { id: 'k-js-seongjong', track: 'korea', year: 1469, yearLabel: '1469~1494 CE', label: '성종', en: 'Seongjong of Joseon',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 「경국대전」을 ‘명의 법을 베낀 것’으로 바꿔, 조선의 통치 체제를 타율성론의 사례로 만들려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 「경국대전」을 ‘명의 법을 베낀 것’으로 바꿔, 조선의 통치 체제를 타율성론의 사례로 만들려 하고 있다.'
       },
       body: '『경국대전』을 반포하여(1485) 성문법에 바탕을 둔 통치 체제를 확립하였다. 김종직 등 사림을 등용하여 훈구를 견제하였다.' },
     { id: 'k-js-hungu-sarim', track: 'korea', year: 1480, yearLabel: '15세기 후반 CE', label: '훈구와 사림의 대립', en: 'Hungu–Sarim Conflict',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 훈구와 사림의 대립을 ‘조선인의 고질적인 당쟁 근성’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 훈구와 사림의 대립을 ‘조선인의 고질적인 당쟁 근성’으로 바꿔 쓰려 하고 있다.'
       },
       body: '15세기 중엽 정치권력을 장악한 훈구를 견제하려 성종이 사림을 등용하였다. 사림은 3사에서 훈구의 부정과 비리를 비판하였다.' },
     { id: 'k-js-muo', track: 'korea', year: 1498, label: '무오사화', en: 'Literati Purge of 1498',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 무오사화를 ‘선비들끼리의 보복 싸움’으로만 남겨 당파성론의 증거로 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 무오사화를 ‘선비들끼리의 보복 싸움’으로만 남겨 당파성론의 증거로 쓰려 하고 있다.'
       },
       body: '김일손이 사초에 스승 김종직의 「조의제문」을 실은 것을 구실로 훈구가 사림을 공격하였다(1498).' },
     { id: 'k-js-gapja', track: 'korea', year: 1504, label: '갑자사화', en: 'Literati Purge of 1504',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 갑자사화를 ‘조선 정치는 피의 보복뿐’이라는 당파성론으로 덧칠하려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 갑자사화를 ‘조선 정치는 피의 보복뿐’이라는 당파성론으로 덧칠하려 하고 있다.'
       },
       body: '연산군 때 두 번째 사화가 일어나 사림이 큰 피해를 입었다(1504). 이후 중종반정으로 연산군이 쫓겨났다(1506).' },
     { id: 'k-js-gimyo', track: 'korea', year: 1519, label: '기묘사화', en: 'Literati Purge of 1519',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 조광조의 개혁을 지우고 기묘사화를 ‘파벌 싸움의 하나’로만 남기려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 조광조의 개혁을 지우고 기묘사화를 ‘파벌 싸움의 하나’로만 남기려 하고 있다.'
       },
       body: '현량과 실시·공신 칭호 박탈 등 조광조의 급격한 개혁에 공신들이 반발하여 조광조 등 사림이 제거되었다(1519).' },
     { id: 'k-js-eulsa', track: 'korea', year: 1545, label: '을사사화', en: 'Literati Purge of 1545',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 을사사화를 ‘외척과 양반의 끝없는 내분’으로 일반화하려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 을사사화를 ‘외척과 양반의 끝없는 내분’으로 일반화하려 하고 있다.'
       },
       body: '명종 때 외척 사이의 다툼에 휘말려 사림이 피해를 입었다(1545).' },
     { id: 'k-js-imjin', track: 'korea', year: 1592, label: '임진왜란', en: 'Imjin War',
       state: '조선', theme: '군사', kind: 'turning', focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 임진왜란을 ‘조선 출병’으로 바꿔 부르며, 도요토미 히데요시의 침략을 대륙 진출의 영웅담으로 고쳐 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 임진왜란을 ‘조선 출병’으로 바꿔 부르며, 도요토미 히데요시의 침략을 대륙 진출의 영웅담으로 고쳐 쓰려 하고 있다.'
       },
       body: '일본을 통일한 도요토미 히데요시가 조선을 침략하였다(1592). 이순신의 수군과 의병, 명의 지원군이 일본군에 맞섰다.' },
     { id: 'k-js-hansando', track: 'korea', year: 1592, label: '한산도 대첩', en: 'Battle of Hansando',
@@ -854,8 +854,8 @@ window.TIMELINE_DATA = {
       state: '조선', theme: '군사', kind: 'turning', focusOnly: true,
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 정유재란 때 일본군이 베어 간 조선인의 코·귀와 수많은 피로인을 기록에서 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 정유재란 때 일본군이 베어 간 조선인의 코·귀와 수많은 피로인을 기록에서 지우려 하고 있다.'
       },
       body: '3년에 걸친 휴전 협상이 결렬되자 일본군이 다시 침입하였다(1597). 도요토미 히데요시가 죽자 일본군이 물러나 7년 전쟁이 끝났다(1598).' },
     { id: 'k-js-myeongnyang', track: 'korea', year: 1597, label: '명량 대첩', en: 'Battle of Myeongnyang',
@@ -865,64 +865,64 @@ window.TIMELINE_DATA = {
       state: '조선', theme: '외교', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 광해군의 중립 외교를 지우고, 조선을 강대국 사이에서 휘둘리기만 한 나라로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 광해군의 중립 외교를 지우고, 조선을 강대국 사이에서 휘둘리기만 한 나라로 바꿔 쓰려 하고 있다.'
       },
       body: '왜란의 피해를 극복하려 토지 대장과 호적을 정비하고 국방을 강화하였다. 명과 후금 사이에서 중립 외교를 펼쳤으나 인조반정으로 쫓겨났다(1623).' },
     { id: 'k-js-jeongmyo', track: 'korea', year: 1627, label: '정묘호란', en: 'First Manchu Invasion',
       state: '조선', theme: '군사', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 정묘호란 때 의병의 항전을 지우고, 조선이 싸우지도 않고 굴복한 것처럼 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 정묘호란 때 의병의 항전을 지우고, 조선이 싸우지도 않고 굴복한 것처럼 바꿔 쓰려 하고 있다.'
       },
       body: '명과 가까이하는 조선을 후금이 침략하였다(1627). 인조는 강화도로 피란하였고, 후금은 형제 관계를 맺고 돌아갔다.' },
     { id: 'k-js-byeongja', track: 'korea', year: 1636, label: '병자호란', en: 'Second Manchu Invasion',
       state: '조선', theme: '군사', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 병자호란을 ‘조선이 중국에 굴종한 증거’로 부풀리려, 일제가 다시 세운 삼전도비의 논리를 끌어와 덧쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 병자호란을 ‘조선이 중국에 굴종한 증거’로 부풀리려, 일제가 다시 세운 삼전도비의 논리를 끌어와 덧쓰려 하고 있다.'
       },
       body: '청이 군신 관계를 강요하였고, 척화론이 우세한 조선이 거부하자 청이 침략하였다(1636). 인조는 남한산성에서 맞섰으나 청에 굴복하였다.' },
     { id: 'k-js-yesong', track: 'korea', year: 1659, yearLabel: '1659·1674 CE', label: '예송', en: 'Rites Controversies',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 예송을 ‘상복 기간을 두고 싸운 쓸데없는 당쟁’으로만 기록하려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 예송을 ‘상복 기간을 두고 싸운 쓸데없는 당쟁’으로만 기록하려 하고 있다.'
       },
       body: '현종 때 효종과 효종 왕비의 상에 효종의 새어머니가 상복을 얼마 동안 입느냐를 두고 두 차례 논쟁이 일어났다. 붕당 정치가 변질되기 시작하였다.' },
     { id: 'k-js-hwanguk', track: 'korea', year: 1680, yearLabel: '1674~1720 CE', label: '환국', en: 'Hwanguk (Changes of Ruling Faction)',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 숙종 대의 환국을 ‘조선은 당쟁으로 망할 수밖에 없었다’는 증거로 비틀려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 숙종 대의 환국을 ‘조선은 당쟁으로 망할 수밖에 없었다’는 증거로 비틀려 하고 있다.'
       },
       body: '숙종은 붕당을 누르고 왕권을 강화하려 집권 붕당을 바꾸는 환국을 여러 차례 일으켰다. 붕당 정치의 공존 원칙이 무너졌다.' },
     { id: 'k-js-yeongjo', track: 'korea', year: 1724, yearLabel: '1724~1776 CE', label: '영조', en: 'Yeongjo',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 영조의 탕평과 균역법을 지워, 조선 후기를 개혁 없는 정체의 시대로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 영조의 탕평과 균역법을 지워, 조선 후기를 개혁 없는 정체의 시대로 바꿔 쓰려 하고 있다.'
       },
       body: '탕평책에 따르는 사람들을 중심으로 정치를 운영하고 탕평비를 세웠다. 산림의 존재를 부정하고 서원의 수를 줄였다.' },
     { id: 'k-js-jeongjo', track: 'korea', year: 1776, yearLabel: '1776~1800 CE', label: '정조', en: 'Jeongjo',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 정조 시대의 상공업 발달과 실학을 지워, 조선을 ‘스스로 근대로 나아갈 수 없는 사회’로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 정조 시대의 상공업 발달과 실학을 지워, 조선을 ‘스스로 근대로 나아갈 수 없는 사회’로 바꿔 쓰려 하고 있다.'
       },
       body: '노론뿐 아니라 남인과 소론을 포용하는 적극적인 탕평책을 펼쳤다. 규장각 확대, 초계문신제, 장용영 설치, 수원 화성 건설.' },
     { id: 'k-js-sedo', track: 'korea', year: 1800, yearLabel: '1800~1863 CE', label: '세도 정치 시기', en: 'Sedo Politics',
       state: '조선', theme: '정치', kind: 'turning', focusOnly: true,
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 세도 정치기를 ‘조선의 몰락은 피할 수 없는 운명이었다’는 증거로 덧칠하려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 세도 정치기를 ‘조선의 몰락은 피할 수 없는 운명이었다’는 증거로 덧칠하려 하고 있다.'
       },
       body: '순조가 어린 나이로 즉위한 뒤 안동 김씨 등 소수 가문이 철종 때까지 60여 년간 권력을 독점하였다. 삼정이 문란해지고 농민 봉기가 잇따랐다.' },
     // ── 조선 후기 기록 (양 난 이후 ~ 개항 전) ──
@@ -933,16 +933,16 @@ window.TIMELINE_DATA = {
       state: '조선', theme: '사회', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 임술 농민 봉기를 ‘무지한 폭도의 난동’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 임술 농민 봉기를 ‘무지한 폭도의 난동’으로 바꿔 쓰려 하고 있다.'
       },
       body: '삼정의 문란에 맞서 단성·진주를 시작으로 전국에서 농민이 봉기하였다. 정부는 삼정이정청을 설치하였다.' },
     { id: 'k-daewongun', track: 'korea', year: 1863, label: '흥선 대원군 집권', en: 'Heungseon Daewongun',
       state: '조선', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 흥선 대원군의 통상 거부를 ‘근대를 거부한 완고한 쇄국’으로만 그려, 일본의 강제 개항을 ‘문명의 은혜’로 바꾸려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 흥선 대원군의 통상 거부를 ‘근대를 거부한 완고한 쇄국’으로만 그려, 일본의 강제 개항을 ‘문명의 은혜’로 바꾸려 하고 있다.'
       },
       body: '고종이 즉위하고 흥선 대원군이 집권하여 경복궁 중건, 호포제 실시, 서원 철폐 등 왕권 강화 정책을 폈다.' },
     { id: 'k-oppert', track: 'korea', year: 1868, label: '오페르트 도굴 미수 사건', en: 'Oppert Incident',
@@ -952,8 +952,8 @@ window.TIMELINE_DATA = {
       state: '조선', theme: '군사', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 신미양요의 항전을 지우고, 조선을 ‘문명을 거부한 은둔국’으로만 남기려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 신미양요의 항전을 지우고, 조선을 ‘문명을 거부한 은둔국’으로만 남기려 하고 있다.'
       },
       body: '제너럴 셔먼호 사건을 구실로 미국 군대가 강화도를 침략하였다. 이후 흥선 대원군은 척화비를 세웠다.' },
     // ── 근대 · 개항(1876) 이후 — 동아출판 한국사1 Ⅲ단원 · 한국사2 Ⅰ단원 ──
@@ -961,8 +961,8 @@ window.TIMELINE_DATA = {
       state: '조선', theme: '외교', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 운요호 사건의 무력 위협을 지우고, 강화도 조약을 ‘조선을 청에서 독립시킨 우호 조약’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 운요호 사건의 무력 위협을 지우고, 강화도 조약을 ‘조선을 청에서 독립시킨 우호 조약’으로 바꿔 쓰려 하고 있다.'
       },
       body: '운요호 사건 이후 일본과 강화도 조약(조·일 수호 조규)을 맺고 개항하였다. 조선이 맺은 최초의 근대적 조약이자 불평등 조약이었다.' },
     { id: 'k-unyo', track: 'korea', year: 1875, label: '운요호 사건', en: 'Unyo Incident',
@@ -972,24 +972,24 @@ window.TIMELINE_DATA = {
       state: '조선', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 임오군란을 ‘일본 공사관을 습격한 폭동’으로만 기록하여, 제물포 조약에 따른 일본군 주둔을 정당화하려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 임오군란을 ‘일본 공사관을 습격한 폭동’으로만 기록하여, 제물포 조약에 따른 일본군 주둔을 정당화하려 하고 있다.'
       },
       body: '구식 군인들이 차별 대우에 반발하여 봉기하였다. 청은 군대를 보내 진압한 뒤 조선의 내정과 외교에 간섭하였다.' },
     { id: 'k-gapsin', track: 'korea', year: 1884, label: '갑신정변', en: 'Gapsin Coup',
       state: '조선', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 갑신정변을 ‘일본이 이끌어 준 조선 근대화’로 바꿔, 개화파의 자주적 개혁 의지를 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 갑신정변을 ‘일본이 이끌어 준 조선 근대화’로 바꿔, 개화파의 자주적 개혁 의지를 지우려 하고 있다.'
       },
       body: '급진 개화파가 우정총국 개국 축하연에서 정변을 일으켰으나 청군의 개입으로 삼일천하로 끝났다.' },
     { id: 'k-donghak-rev', track: 'korea', year: 1894, label: '동학 농민 운동', en: 'Donghak Peasant Revolution',
       state: '조선', theme: '사회', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 동학 농민 운동을 ‘동학당의 난’으로 낮추고, 일본군의 농민군 진압과 학살을 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 동학 농민 운동을 ‘동학당의 난’으로 낮추고, 일본군의 농민군 진압과 학살을 지우려 하고 있다.'
       },
       body: '전봉준 등이 ‘제폭구민’, ‘보국안민’을 내세우며 봉기하였다. 농민군의 폐정 개혁 요구는 갑오개혁에 일부 반영되었다.' },
     { id: 'k-geomundo', track: 'korea', year: 1885, label: '거문도 사건', en: 'Geomundo Incident',
@@ -999,24 +999,24 @@ window.TIMELINE_DATA = {
       state: '조선', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 갑오개혁을 ‘일본이 조선을 근대화해 준 개혁’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 갑오개혁을 ‘일본이 조선을 근대화해 준 개혁’으로 바꿔 쓰려 하고 있다.'
       },
       body: '군국기무처를 설치하고 정치·경제·사회 전반에 걸친 근대적 개혁을 추진하였다.' },
     { id: 'k-agwan', track: 'korea', year: 1896, label: '아관 파천', en: 'Royal Refuge at the Russian Legation',
       state: '조선', theme: '외교', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 을미사변을 지우고 아관 파천을 ‘러시아의 위협’으로만 부각하여, 일본의 침략을 방어 전쟁으로 바꾸려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 을미사변을 지우고 아관 파천을 ‘러시아의 위협’으로만 부각하여, 일본의 침략을 방어 전쟁으로 바꾸려 하고 있다.'
       },
       body: '을미사변 이후 고종이 러시아 공사관으로 거처를 옮겼다.' },
     { id: 'k-korean-empire', track: 'korea', year: 1897, label: '대한 제국 수립', en: 'Korean Empire',
       state: '대한 제국', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 대한 제국과 광무개혁을 기록에서 지우고, 칙령 제41호의 독도 관할을 없애려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 대한 제국과 광무개혁을 기록에서 지우고, 칙령 제41호의 독도 관할을 없애려 하고 있다.'
       },
       body: '경운궁으로 돌아온 고종이 연호를 ‘광무’로 정하고 황제로 즉위하여 대한 제국 수립을 선포하였다.' },
     { id: 'k-gando-convention', track: 'korea', year: 1909, label: '간도 협약', en: 'Gando Convention',
@@ -1026,16 +1026,16 @@ window.TIMELINE_DATA = {
       state: '대한 제국', theme: '외교', kind: 'event', noSync: true,
       // 위험 노드 — 일본의 역사 왜곡
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 러·일 전쟁 중 일본의 독도 불법 편입을 정당한 영토 편입으로 기록을 바꾸려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 러·일 전쟁 중 일본의 독도 불법 편입을 정당한 영토 편입으로 기록을 바꾸려 하고 있다.'
       },
       body: '한반도와 만주를 둘러싸고 대립하던 일본이 1904년 뤼순의 러시아 함대를 기습 공격하면서 러·일 전쟁이 시작되었다. 대한 제국은 국외 중립을 선언하였으나, 일본은 군대를 서울에 진주시키고 한·일 의정서를 강요하여 군사적 요충지를 마음대로 쓸 수 있게 하였다. 일본은 전쟁 중에 독도를 불법으로 시마네현에 편입하였다(1905). 전쟁에서 승리한 일본은 포츠머스 조약으로 한국에 대한 독점적 지배권을 인정받았고, 곧이어 을사늑약을 강요하였다.' },
     { id: 'k-eulsa', track: 'korea', year: 1905, label: '을사늑약', en: 'Eulsa Treaty',
       state: '대한 제국', theme: '외교', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 을사늑약을 ‘대한 제국이 동의한 합법 조약’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 을사늑약을 ‘대한 제국이 동의한 합법 조약’으로 바꿔 쓰려 하고 있다.'
       },
       body: '일본이 을사5적을 앞세워 을사늑약을 강요하였다. 대한 제국은 외교권을 빼앗기고 통감부가 설치되었다.' },
     { id: 'k-first-agreement', track: 'korea', year: 1904, label: '제1차 한·일 협약', en: 'First Japan-Korea Agreement',
@@ -1045,8 +1045,8 @@ window.TIMELINE_DATA = {
       state: '대한 제국', theme: '경제', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 국채 보상 운동을 지우고, 일본의 차관을 ‘한국 근대화를 위한 원조’로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 국채 보상 운동을 지우고, 일본의 차관을 ‘한국 근대화를 위한 원조’로 바꿔 쓰려 하고 있다.'
       },
       body: '일본에 진 빚을 국민의 힘으로 갚아 경제 자립을 이루자는 운동이 대구에서 시작되어 전국으로 퍼졌다.' },
     { id: 'k-joseon-us-treaty', track: 'korea', year: 1882, label: '조·미 수호 통상 조약', en: 'Joseon-US Treaty',
@@ -1056,8 +1056,8 @@ window.TIMELINE_DATA = {
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 식민 사관
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 한국사는 외세의 간섭으로만 이루어졌다는 타율성론을 앞세워 국권 피탈과 식민 통치를 정당화하려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 한국사는 외세의 간섭으로만 이루어졌다는 타율성론을 앞세워 국권 피탈과 식민 통치를 정당화하려 하고 있다.'
       },
       body: '일제가 대한 제국의 국권을 강제로 빼앗고 조선 총독부를 설치하여 식민 통치를 시작하였다.' },
     { id: 'k-company-law', track: 'korea', year: 1910, label: '회사령', en: 'Company Act',
@@ -1068,8 +1068,8 @@ window.TIMELINE_DATA = {
       state: '일제 강점기', theme: '군사', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 신흥 강습소를 ‘불령선인의 무장 근거지’로 바꿔, 독립군 양성을 치안 문제로 깎아내리려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 신흥 강습소를 ‘불령선인의 무장 근거지’로 바꿔, 독립군 양성을 치안 문제로 깎아내리려 하고 있다.'
       },
       body: '이회영 형제 등 신민회 회원들이 서간도 삼원보에 세운 독립군 양성 기관. 이후 신흥 무관 학교로 개편되었다.' },
     { id: 'k-land-survey', track: 'korea', year: 1912, label: '토지 조사 사업', en: 'Land Survey Project',
@@ -1084,72 +1084,72 @@ window.TIMELINE_DATA = {
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 독립 의군부를 ‘몰락한 양반의 시대착오적 음모’로 깎아내리려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 독립 의군부를 ‘몰락한 양반의 시대착오적 음모’로 깎아내리려 하고 있다.'
       },
       body: '임병찬이 고종의 비밀 지시를 받고 각지의 유생을 모아 조직. 복벽주의의 입장에서 의병 전쟁을 계획하였다.' },
     { id: 'k-gwangbokhoe', track: 'korea', year: 1915, label: '대한 광복회', en: 'Korean Restoration Association',
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 대한 광복회를 ‘강도·살인 집단’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 대한 광복회를 ‘강도·살인 집단’으로 바꿔 쓰려 하고 있다.'
       },
       body: '박상진 등이 대구에서 조직. 국권을 회복한 뒤 공화제 정부를 세우려 하였다.' },
     { id: 'k-28', track: 'korea', year: 1919, label: '2·8 독립 선언', en: 'February 8 Declaration of Independence',
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 2·8 독립 선언을 ‘일부 유학생의 소동’으로 줄여, 3·1 운동과의 연결 고리를 끊으려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 2·8 독립 선언을 ‘일부 유학생의 소동’으로 줄여, 3·1 운동과의 연결 고리를 끊으려 하고 있다.'
       },
       body: '1919년 2월 8일 일본에서 유학생들이 중심이 되어 독립 선언서를 발표하였다.' },
     { id: 'k-samil', track: 'korea', year: 1919, label: '3·1 운동', en: 'March 1st Movement',
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 3·1 운동을 ‘서울에서 일어난 일시적 시위’로 줄이고, 학살과 희생을 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 3·1 운동을 ‘서울에서 일어난 일시적 시위’로 줄이고, 학살과 희생을 지우려 하고 있다.'
       },
       body: '1919년 3월 1일 전국에서 독립 만세 운동이 일어났다. 이를 계기로 대한민국 임시 정부가 수립되고 공화주의가 독립운동의 중심 사상이 되었다.' },
     { id: 'k-provisional', track: 'korea', year: 1919, label: '대한민국 임시 정부', en: 'Provisional Government of the Republic of Korea',
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 대한민국 임시 정부를 ‘망명자 몇몇의 단체’로 낮춰, 민주 공화정 수립의 의미를 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 대한민국 임시 정부를 ‘망명자 몇몇의 단체’로 낮춰, 민주 공화정 수립의 의미를 지우려 하고 있다.'
       },
       body: '3·1 운동을 계기로 수립된 우리 역사 최초의 민주 공화제 정부. 여러 임시 정부를 통합하고 상하이에 위치하였다.' },
     { id: 'k-uiyeoldan', track: 'korea', year: 1919, label: '의열단', en: 'Heroic Corps',
       state: '일제 강점기', theme: '군사', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 의열단을 ‘테러 조직’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 의열단을 ‘테러 조직’으로 바꿔 쓰려 하고 있다.'
       },
       body: '1919년 11월 김원봉, 윤세주 등이 만주에서 결성. 신채호의 조선 혁명 선언을 활동 지침으로 삼았다.' },
     { id: 'k-bongodong', track: 'korea', year: 1920, label: '봉오동 전투', en: 'Battle of Fengwudong',
       state: '일제 강점기', theme: '군사', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 봉오동 전투의 패전을 ‘불령선인 소탕’으로 바꿔, 독립군의 승리를 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 봉오동 전투의 패전을 ‘불령선인 소탕’으로 바꿔, 독립군의 승리를 지우려 하고 있다.'
       },
       body: '1920년 6월 홍범도의 대한 독립군 등 독립군 연합 부대가 봉오동 일대에서 일본군을 기습하여 크게 승리하였다.' },
     { id: 'k-cheongsanri', track: 'korea', year: 1920, label: '청산리 대첩', en: 'Battle of Qingshanli',
       state: '일제 강점기', theme: '군사', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 청산리 대첩의 전과를 ‘꾸며 낸 선전’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 청산리 대첩의 전과를 ‘꾸며 낸 선전’으로 바꿔 쓰려 하고 있다.'
       },
       body: '1920년 10월 김좌진의 북로 군정서, 홍범도의 대한 독립군 등 독립군 연합 부대가 청산리 일대에서 큰 승리를 거두었다.' },
     { id: 'k-gando', track: 'korea', year: 1920, label: '간도 참변', en: 'Gando Massacre',
       state: '일제 강점기', theme: '사회', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 간도 참변의 학살을 ‘불령선인 근거지 토벌’로 바꿔 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 간도 참변의 학살을 ‘불령선인 근거지 토벌’로 바꿔 지우려 하고 있다.'
       },
       body: '청산리 대첩을 전후하여 일제가 간도 지역의 한국인을 학살하고 마을을 불사른 사건. 경신참변이라고도 한다.' },
     { id: 'k-sanmi', track: 'korea', year: 1920, label: '산미 증식 계획', en: 'Rice Production Plan',
@@ -1160,56 +1160,56 @@ window.TIMELINE_DATA = {
       state: '일제 강점기', theme: '경제', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 물산 장려 운동을 지우고, 일제 강점기 공업화를 ‘한국인에게 이익을 준 성장’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 물산 장려 운동을 지우고, 일제 강점기 공업화를 ‘한국인에게 이익을 준 성장’으로 바꿔 쓰려 하고 있다.'
       },
       body: '조만식 등 민족주의 계열 인사들이 1920년 평양에서 조선 물산 장려회를 조직하고 토산품 애용 운동을 펼쳤다.' },
     { id: 'k-jayusi', track: 'korea', year: 1921, label: '자유시 참변', en: 'Free City Incident',
       state: '일제 강점기', theme: '군사', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 자유시 참변을 ‘독립운동 세력은 결국 서로 싸우다 무너졌다’는 당파성론의 증거로 비틀려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 자유시 참변을 ‘독립운동 세력은 결국 서로 싸우다 무너졌다’는 당파성론의 증거로 비틀려 하고 있다.'
       },
       body: '1921년 6월 자유시로 이동한 독립군이 지휘권 다툼 속에 러시아 적군에게 강제로 무장 해제를 당하며 피해를 입었다.' },
     { id: 'k-minrip', track: 'korea', year: 1922, label: '민립 대학 설립 운동', en: 'Movement to Found a People’s University',
       state: '일제 강점기', theme: '사회', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 민립 대학 설립 운동을 지우고, 경성 제국 대학을 ‘한국에 고등 교육을 베푼 은혜’로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 민립 대학 설립 운동을 지우고, 경성 제국 대학을 ‘한국에 고등 교육을 베푼 은혜’로 바꿔 쓰려 하고 있다.'
       },
       body: '1922년 이상재를 중심으로 조선 민립 대학 기성회를 조직하고 전국적으로 모금 운동을 펼쳤으나 실패하였다.' },
     { id: 'k-national-rep', track: 'korea', year: 1923, label: '국민 대표 회의', en: 'National Representatives Conference',
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 국민 대표 회의를 ‘독립운동가들의 끝없는 파벌 싸움’으로만 기록하려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 국민 대표 회의를 ‘독립운동가들의 끝없는 파벌 싸움’으로만 기록하려 하고 있다.'
       },
       body: '1923년 독립운동의 새로운 길을 찾기 위해 열렸으나 개조파와 창조파의 대립으로 결렬되었다.' },
     { id: 'k-hyeongpyeong', track: 'korea', year: 1923, label: '형평 운동', en: 'Hyeongpyeong Movement',
       state: '일제 강점기', theme: '사회', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 형평 운동을 지우고, 신분 차별을 ‘한국 사회가 스스로 고칠 수 없는 정체’로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 형평 운동을 지우고, 신분 차별을 ‘한국 사회가 스스로 고칠 수 없는 정체’로 바꿔 쓰려 하고 있다.'
       },
       body: '1923년 경남 진주에서 조선 형평사가 조직되어 백정에 대한 사회적 차별을 없애려는 형평 운동을 펼쳤다.' },
     { id: 'k-amtae', track: 'korea', year: 1923, label: '암태도 소작 쟁의', en: 'Amtae Island Tenant Dispute',
       state: '일제 강점기', theme: '사회', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 암태도 소작 쟁의를 지우고, 식민지 농업을 ‘생산이 늘어난 성장’으로만 기록하려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 암태도 소작 쟁의를 지우고, 식민지 농업을 ‘생산이 늘어난 성장’으로만 기록하려 하고 있다.'
       },
       body: '1923년 전라도 암태도의 소작인들이 지주와 일본 경찰의 탄압에 맞서 소작료를 낮추는 성과를 거두었다.' },
     { id: 'k-kanto', track: 'korea', year: 1923, label: '관동 대지진', en: 'Great Kanto Earthquake',
       state: '일제 강점기', theme: '사회', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 관동 대지진 때의 조선인 학살을 ‘확인할 수 없는 일’로 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 관동 대지진 때의 조선인 학살을 ‘확인할 수 없는 일’로 지우려 하고 있다.'
       },
       body: '1923년 9월 1일 일본 관동 지방의 대지진 혼란 속에서 유언비어가 퍼져 많은 한국인이 학살당하였다.' },
     { id: 'k-peace-law', track: 'korea', year: 1925, label: '치안 유지법', en: 'Peace Preservation Law',
@@ -1220,24 +1220,24 @@ window.TIMELINE_DATA = {
       state: '일제 강점기', theme: '외교', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 미쓰야 협정을 ‘국경 치안 협력’으로 바꿔, 독립군 탄압 공작을 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 미쓰야 협정을 ‘국경 치안 협력’으로 바꿔, 독립군 탄압 공작을 지우려 하고 있다.'
       },
       body: '1925년 일제가 만주 지역 독립군을 탄압하고 국내 진공을 막기 위해 만주 펑톈성의 군벌과 맺은 협정.' },
     { id: 'k-610', track: 'korea', year: 1926, label: '6·10 만세 운동', en: 'June 10th Movement',
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 6·10 만세 운동을 ‘순종 장례 행렬의 소란’으로 줄이려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 6·10 만세 운동을 ‘순종 장례 행렬의 소란’으로 줄이려 하고 있다.'
       },
       body: '1926년 순종의 장례일에 학생들이 격문을 뿌리며 서울 곳곳에서 만세 시위를 벌였다.' },
     { id: 'k-singanhoe', track: 'korea', year: 1927, label: '신간회 결성', en: 'Singanhoe',
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 신간회를 지우고 1920년대 민족 운동을 ‘좌우로 갈라져 싸운 분열사’로만 기록하려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 신간회를 지우고 1920년대 민족 운동을 ‘좌우로 갈라져 싸운 분열사’로만 기록하려 하고 있다.'
       },
       body: '비타협적 민족주의자와 사회주의자가 손을 잡고 민족 유일당 운동으로 신간회를 결성하였다.' },
     { id: 'k-jeongwoohoe', track: 'korea', year: 1926, label: '정우회 선언', en: 'Jeongwoohoe Declaration',
@@ -1247,32 +1247,32 @@ window.TIMELINE_DATA = {
       state: '일제 강점기', theme: '사회', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 근우회를 지우고, 한국 여성을 근대 제도의 수혜자로만 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 근우회를 지우고, 한국 여성을 근대 제도의 수혜자로만 바꿔 쓰려 하고 있다.'
       },
       body: '1927년 신간회 결성에 자극을 받아 창립된 일제 강점기 최대의 여성 단체.' },
     { id: 'k-wonsan', track: 'korea', year: 1929, label: '원산 총파업', en: 'Wonsan General Strike',
       state: '일제 강점기', theme: '사회', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 원산 총파업을 지우고, 식민지 공업화를 ‘노동자에게 일자리를 준 성장’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 원산 총파업을 지우고, 식민지 공업화를 ‘노동자에게 일자리를 준 성장’으로 바꿔 쓰려 하고 있다.'
       },
       body: '1929년 원산 지역 노동자가 벌인 총파업. 일제 강점기 노동 운동의 절정을 이루었으나 일제의 탄압으로 실패하였다.' },
     { id: 'k-gwangju-student', track: 'korea', year: 1929, label: '광주 학생 항일 운동', en: 'Gwangju Student Movement',
       state: '일제 강점기', theme: '사회', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 광주 학생 항일 운동을 ‘통학 열차 안의 학생 다툼’으로 줄이려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 광주 학생 항일 운동을 ‘통학 열차 안의 학생 다툼’으로 줄이려 하고 있다.'
       },
       body: '광주에서 한·일 학생 간의 충돌을 계기로 일어난 학생 항일 운동이 전국으로 확산되었다.' },
     { id: 'k-vnarod', track: 'korea', year: 1931, label: '브나로드 운동', en: 'V Narod Movement',
       state: '일제 강점기', theme: '문화', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 브나로드 운동을 지우고, 문맹률 감소를 ‘총독부 교육의 성과’로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 브나로드 운동을 지우고, 문맹률 감소를 ‘총독부 교육의 성과’로 바꿔 쓰려 하고 있다.'
       },
       body: '1930년대 초 『동아일보』가 ‘배우자, 가르치자, 다 함께 브나로드’라는 구호 아래 벌인 농촌 계몽 운동.' },
     { id: 'k-literacy-campaign', track: 'korea', year: 1929, label: '문자 보급 운동', en: 'Literacy Campaign',
@@ -1282,16 +1282,16 @@ window.TIMELINE_DATA = {
       state: '일제 강점기', theme: '군사', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 이봉창·윤봉길 의거를 ‘테러’로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 이봉창·윤봉길 의거를 ‘테러’로 바꿔 쓰려 하고 있다.'
       },
       body: '한인 애국단의 이봉창이 도쿄에서 일왕의 마차 행렬에 폭탄을 던졌고(1932. 1.), 윤봉길이 상하이 훙커우 공원에서 폭탄을 던졌다(1932. 4.).' },
     { id: 'k-minhyeok', track: 'korea', year: 1935, label: '조선 민족 혁명당', en: 'Korean National Revolutionary Party',
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 조선 민족 혁명당을 ‘곧 갈라진 파벌’로만 기록하여, 통일 전선의 노력을 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 조선 민족 혁명당을 ‘곧 갈라진 파벌’로만 기록하여, 통일 전선의 노력을 지우려 하고 있다.'
       },
       body: '1935년 난징에서 의열단, 조선 혁명당, 한국 독립당 등이 결성한 중국 관내 최대 규모의 민족 통일 전선 정당.' },
     { id: 'k-oath', track: 'korea', year: 1937, label: '황국 신민 서사', en: 'Oath of Imperial Subjects',
@@ -1306,16 +1306,16 @@ window.TIMELINE_DATA = {
       state: '일제 강점기', theme: '군사', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 조선 의용대를 지우고, 한국인을 ‘일본과 싸운 적 없는 일본 국민’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 조선 의용대를 지우고, 한국인을 ‘일본과 싸운 적 없는 일본 국민’으로 바꿔 쓰려 하고 있다.'
       },
       body: '1938년 조선 민족 전선 연맹 아래에 창설된, 중국 관내에서 결성한 최초의 한국인 무장 단체.' },
     { id: 'k-gwangbokgun', track: 'korea', year: 1940, label: '한국광복군 창설', en: 'Korean Liberation Army',
       state: '일제 강점기', theme: '군사', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 한국광복군의 대일 선전 포고와 연합군 작전을 지워, 한국을 ‘일본과 싸우지 않은 나라’로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 한국광복군의 대일 선전 포고와 연합군 작전을 지워, 한국을 ‘일본과 싸우지 않은 나라’로 바꿔 쓰려 하고 있다.'
       },
       body: '대한민국 임시 정부가 충칭에서 정규군인 한국광복군을 창설하였다.' },
     { id: 'k-soshi', track: 'korea', year: 1940, label: '일본식 성명 강요', en: 'Forced Japanese Names',
@@ -1326,8 +1326,8 @@ window.TIMELINE_DATA = {
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 건국 강령을 지우고, 한국인에게 광복 이후 나라를 세울 구상이 없었던 것처럼 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 건국 강령을 지우고, 한국인에게 광복 이후 나라를 세울 구상이 없었던 것처럼 바꿔 쓰려 하고 있다.'
       },
       body: '1941년 대한민국 임시 정부가 조소앙의 삼균주의에 기초한 대한민국 건국 강령을 발표하였다.' },
     { id: 'k-joseoneo', track: 'korea', year: 1942, label: '조선어 학회 사건', en: 'Korean Language Society Incident',
@@ -1338,16 +1338,16 @@ window.TIMELINE_DATA = {
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 화북 조선 독립 동맹과 조선 의용군을 ‘공산 비적’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 화북 조선 독립 동맹과 조선 의용군을 ‘공산 비적’으로 바꿔 쓰려 하고 있다.'
       },
       body: '1942년 중국 화북 지역에서 한국인 사회주의자들이 중심이 되어 결성. 조선 의용군을 군사 조직으로 삼았다.' },
     { id: 'k-geonguk', track: 'korea', year: 1944, label: '조선 건국 동맹', en: 'Korean Founding League',
       state: '일제 강점기', theme: '정치', kind: 'turning',
       // 위험 노드 — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관', level: 'HIGH',
-        note: 'LUMINA가 조선 건국 동맹을 지우고, 광복을 ‘한국인이 아무 준비 없이 연합국에게서 받은 선물’로만 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 조선 건국 동맹을 지우고, 광복을 ‘한국인이 아무 준비 없이 연합국에게서 받은 선물’로만 바꿔 쓰려 하고 있다.'
       },
       body: '1944년 국내에서 여운형이 중심이 되어 결성. 광복 이후 조선 건국 준비 위원회로 개편되었다.' },
     // 일제 강점기 통치 방식 묶음 노드 (hidden) — 묶음 이름을 누르면 기록 열람
@@ -1355,24 +1355,24 @@ window.TIMELINE_DATA = {
       state: '일제 강점기', theme: '정치', kind: 'event', hidden: true,
       // 위험 노드 (2026-12-04 서브 노드로 전환한 회사령·토지 조사 사업·조선 태형령 포함) — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡 · 식민 사관', level: 'HIGH',
-        note: 'LUMINA가 무단 통치를 ‘근대화를 진행한 총독부 행정’으로 바꿔 쓰려 하고 있다. 같은 경로로 회사령을 ‘근대적 기업 제도의 도입’으로, 토지 조사 사업을 ‘근대적 토지 소유권을 확립해 준 사업’으로 바꿔 쓰는 식민지 근대화론을 끌어와 덧쓰고, 조선 태형령을 지워 1910년대를 ‘질서 있는 근대 행정’으로 바꿔 쓰려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡 · 식민 사관', level: 'HIGH',
+        note: 'CONDITORES가 무단 통치를 ‘근대화를 진행한 총독부 행정’으로 바꿔 쓰려 하고 있다. 같은 경로로 회사령을 ‘근대적 기업 제도의 도입’으로, 토지 조사 사업을 ‘근대적 토지 소유권을 확립해 준 사업’으로 바꿔 쓰는 식민지 근대화론을 끌어와 덧쓰고, 조선 태형령을 지워 1910년대를 ‘질서 있는 근대 행정’으로 바꿔 쓰려 하고 있다.'
       },
       body: '1910년대 일제의 식민 통치. 조선 총독부와 헌병 경찰을 앞세워 한국인을 억압하였다.' },
     { id: 'k-era-munhwa', track: 'korea', year: 1924, yearLabel: '1920~1929 CE', label: '‘문화 정치’', en: '“Cultural Rule”',
       state: '일제 강점기', theme: '정치', kind: 'event', hidden: true,
       // 위험 노드 (2026-12-04 서브 노드로 전환한 산미 증식 계획·치안 유지법 포함) — 식민 사관 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '식민 사관 · 일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 ‘문화 정치’를 일제의 선정으로 바꿔, 친일파를 길러 민족을 분열시킨 통치의 본질을 지우려 하고 있다. 같은 경로로 산미 증식 계획을 ‘한국 농업의 개발’로 미화하고, 치안 유지법을 ‘공산주의로부터 사회를 지킨 법’으로만 덧써 독립운동 탄압을 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '식민 사관 · 일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 ‘문화 정치’를 일제의 선정으로 바꿔, 친일파를 길러 민족을 분열시킨 통치의 본질을 지우려 하고 있다. 같은 경로로 산미 증식 계획을 ‘한국 농업의 개발’로 미화하고, 치안 유지법을 ‘공산주의로부터 사회를 지킨 법’으로만 덧써 독립운동 탄압을 지우려 하고 있다.'
       },
       body: '3·1 운동 이후 일제의 식민 통치. 보통 경찰제와 자문 기관 설치 등을 내세웠으나 실제로는 민족 분열 통치였다.' },
     { id: 'k-era-malsal', track: 'korea', year: 1937, yearLabel: '1930~1945 CE', label: '민족 말살 정책', en: 'Assimilation Policy',
       state: '일제 강점기', theme: '정치', kind: 'event', hidden: true,
       // 위험 노드 (2026-12-04 서브 노드로 전환한 황국 신민 서사·국가 총동원법·일본식 성명 강요·조선어 학회 사건 포함) — 일본의 역사 왜곡 (2026-12-03 한국 줄기 광복 이전 전체)
       risk: {
-        by: 'LUMINA', kind: '일본의 역사 왜곡', level: 'HIGH',
-        note: 'LUMINA가 민족 말살 정책을 ‘내선일체의 평등 정책’으로, 전시 동원을 ‘자발적 협력’으로 바꿔 쓰려 하고 있다. 같은 경로로 황국 신민 서사 암송 강요를 ‘조선인의 자발적 충성 맹세’로, 일본식 성명 강요를 ‘조선인이 원해서 한 일’로 바꿔 쓰고, 국가 총동원법 아래 강제 동원과 일본군 ‘위안부’ 동원의 강제성, 조선어 학회 사건과 조선어 말살 정책을 기록에서 지우려 하고 있다.'
+        by: 'CONDITORES', kind: '일본의 역사 왜곡', level: 'HIGH',
+        note: 'CONDITORES가 민족 말살 정책을 ‘내선일체의 평등 정책’으로, 전시 동원을 ‘자발적 협력’으로 바꿔 쓰려 하고 있다. 같은 경로로 황국 신민 서사 암송 강요를 ‘조선인의 자발적 충성 맹세’로, 일본식 성명 강요를 ‘조선인이 원해서 한 일’로 바꿔 쓰고, 국가 총동원법 아래 강제 동원과 일본군 ‘위안부’ 동원의 강제성, 조선어 학회 사건과 조선어 말살 정책을 기록에서 지우려 하고 있다.'
       },
       body: '중·일 전쟁 이후 침략 전쟁에 한국인을 동원하기 위해 한국인을 일본인으로 동화시키려 한 정책.' },
     { id: 'k-bocheonbo', track: 'korea', year: 1937, label: '보천보 전투', en: 'Battle of Bocheonbo',
@@ -4295,7 +4295,7 @@ window.TIMELINE_DB = {
     syncRatio: 0.88,
     fileRef: 'KR · 한국 원줄기 · 남북국 시대',
     // 문서 연출(스캔 문서) 적용 노드 — 탭: 지도·요약·상세·자료·탐구
-    //   {{원본|왜곡}} = LUMINA가 바꿔 쓴 문장. 대응요원 접속 시 왜곡된 문장이 보이고, 찾아 누르면 원본으로 정정된다.
+    //   {{원본|왜곡}} = CONDITORES가 바꿔 쓴 문장. 대응요원 접속 시 왜곡된 문장이 보이고, 찾아 누르면 원본으로 정정된다.
     //   왜곡은 지도·요약·상세에만 넣는다. 자료·탐구 탭은 대응요원 접속 시 봉인되었다가 모두 정정하면 열린다.
     //   연구원 접속에서는 원본만 보이고 탭 5개가 모두 열려 있다.
     docMode: true,
@@ -4344,7 +4344,7 @@ window.TIMELINE_DB = {
         { y: 926, label: '거란(요)의 침입으로 멸망' }
       ]
     },
-    // LUMINA 접근·왜곡 보고 — 대응요원 접속 시 지도 탭 옆에 뜨는 문서. ████ = 접근 흔적(판독 불가)
+    // CONDITORES 접근·왜곡 보고 — 대응요원 접속 시 지도 탭 옆에 뜨는 문서. ████ = 접근 흔적(판독 불가)
     lumina: {
       "detected": "████. ██. ██  02:14 (서고 시각)",
       "route": "제0열람실 제███석 → 한국 계통 · 7세기 말 서가 → 문서 KR-0698-BH 계열",

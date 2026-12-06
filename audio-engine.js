@@ -9,7 +9,7 @@
  *   DENDRO_AUDIO.sfx('click');            // 효과음 1회
  *   DENDRO_AUDIO.ambient(true);           // 앰비언트 on/off
  *   DENDRO_AUDIO.music(true);             // 배경음악 on/off
- *   DENDRO_AUDIO.zone(1);                 // 0 기록보관소 · 1 LUMINA
+ *   DENDRO_AUDIO.zone(1);                 // 0 기록보관소 · 1 CONDITORES
  *   DENDRO_AUDIO.volume('music', 0.62);   // master | ambient | music
  *   DENDRO_AUDIO.density(0.5);            // 앰비언트 사건 밀도 0~1
  *   DENDRO_AUDIO.state();                 // 현재 상태 조회
@@ -227,7 +227,7 @@ var PROG=[
    {b:220.0, ch:[220.0,329.6,440.0], ost:[220.0,329.6,440.0,659.3]},
    {b:185.0, ch:[277.2,369.9,440.0], ost:[185.0,277.2,369.9,554.4]},
    {b:246.9, ch:[246.9,369.9,493.9], ost:[246.9,369.9,493.9,622.3]} ],
- /* LUMINA : Cm - Ab - Fm - Bb  (반음 아래) */
+ /* CONDITORES : Cm - Ab - Fm - Bb  (반음 아래) */
  [ {b:130.8, ch:[261.6,311.1,392.0], ost:[261.6,392.0,523.3,622.3]},
    {b:207.7, ch:[207.7,311.1,415.3], ost:[207.7,311.1,415.3,622.3]},
    {b:174.6, ch:[261.6,349.2,415.3], ost:[174.6,261.6,349.2,523.3]},
@@ -444,7 +444,7 @@ var API={
     return musOn;
   },
 
-  /* 구역 전환. 0 기록보관소 · 1 LUMINA. 재생 중이면 즉시 반영 */
+  /* 구역 전환. 0 기록보관소 · 1 CONDITORES. 재생 중이면 즉시 반영 */
   zone:function(z){
     if(z===undefined) return zone;
     zone=(z===1)?1:0;
