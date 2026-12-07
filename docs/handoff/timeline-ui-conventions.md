@@ -101,3 +101,8 @@ Related: [timeline-labels-always-visible](timeline-labels-always-visible.md)
 - **CONDITORES is the enemy, never an operation name.** 「제3층」 means the bureau's own restoration layer (fiction that must be labelled), not distortion. Response-zone broadcasts talk about 왜곡/정정.
 
 **2026-11-18 시대 구분.** 유럽·미주 교과서의 전개에 맞춘 공통 여섯 단계다. 경계는 3500 BCE, 476 CE, 1300 CE경, 1642 CE, 1914 CE다. 노드 간격 계산은 별도의 연도별 배치 계수를 써서 시대 변경으로 간격이 과도하게 벌어지지 않게 한다.
+
+**2026-12-07 사용자 지시.**
+- **배속 승인 번호 입력:** 부서는 RS(연구원), 배속 연도는 26, 출입 관측소는 SIT로 고정한다. 이 세 칸은 점선 테두리의 읽기 전용 칸이다. 등록 일련번호 다섯 자리만 입력하며, 입력 칸이 열리면 그 칸에 바로 커서가 간다. `RS-26-20301-SIT`처럼 통째로 붙여 넣으면 일련번호 자리만 꺼낸다(`PortalView`의 `FIELDS[].fixed`).
+- **총람 제한 열람 해제:** 제10장 다섯 층이 처음부터 모두 열린다. 처음부터 다 열려 있으면 해제 방송(V-ZN-013·014)은 하지 않는다. 예전 조건(1층은 00~12 탭을 모두 열람, n층은 n-1층을 끝까지 읽음)으로 되돌리려면 `window.D2_RESTRICT_RULES`만 바꾼다.
+- **위험 기간 노드 표시:** 기간 노드(`NODE_GROUPS`의 괄호)의 `targetId` 노드에 `risk`가 있으면, 대응요원 접속에서 괄호 선과 이름표를 적색으로 그린다(`.tl-nodegroup.is-risk`). 현재 대상은 삼국·남북국·후삼국·무단 통치·‘문화 정치’·민족 말살 정책 6곳이다. 연구원 접속에서는 예전과 같다.

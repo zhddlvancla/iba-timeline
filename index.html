@@ -3349,6 +3349,12 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
   box-shadow:0 0 14px var(--red-glow) !important;
 }
 .tl-leader.is-risk polyline{stroke:var(--red);stroke-opacity:.9}
+/* 위험 기간 노드 — 괄호와 이름표 */
+.tl-nodegroup.is-risk .tl-nodegroup__line,
+.tl-nodegroup.is-risk .tl-nodegroup__cap{background:var(--red);box-shadow:0 0 4px var(--red-glow)}
+.tl-nodegroup.is-risk .tl-nodegroup__label{color:var(--red);border-color:var(--red);text-shadow:0 0 6px var(--red-glow);box-shadow:0 0 10px var(--red-glow)}
+.tl-nodegroup.is-risk .tl-nodegroup__label:hover,
+.tl-nodegroup.is-risk .tl-nodegroup__label.is-active{background:var(--red);color:var(--bg);border-color:var(--red);text-shadow:none;box-shadow:0 0 14px var(--red-glow)}
 .canvas__risk{
   display:flex;align-items:center;gap:10px;
   margin-left:auto;margin-right:16px;padding:4px 12px;
@@ -3685,6 +3691,8 @@ html.lecture .footer__trace,html.lecture .footer__ro{display:none}
 .portal-view .pt-code__cell input::placeholder{color:var(--amber-dim);opacity:.55}
 .portal-view .pt-code__cell input:focus{border-color:var(--amber);background:rgba(47,174,94,.12);box-shadow:0 0 14px var(--amber-glow)}
 .portal-view .pt-code__cell input:disabled{opacity:1;color:var(--amber-2)}
+.portal-view .pt-code__cell.is-fixed{cursor:default}
+.portal-view .pt-code__cell.is-fixed input{border-style:dashed;background:transparent;color:var(--amber-2);cursor:default;pointer-events:none;box-shadow:none}
 .portal-view .pt-code__cap{font-family:var(--font-ko);font-size:12px;letter-spacing:.08em;color:var(--amber-dim);white-space:nowrap}
 .portal-view .pt-code__cell.is-bad input{border-color:var(--red);color:var(--red);box-shadow:0 0 12px var(--red-glow);background:rgba(255,68,34,.08)}
 .portal-view .pt-code__cell.is-bad .pt-code__cap{color:var(--red)}
@@ -62466,12 +62474,10 @@ const D2_V_SECTIONS = { '지부 벽의 주해': 'V-RD-012', '외관 — 두 측�
 /* ── 제한 열람(제10장) 해제 조건 — 이 한 곳만 고치면 된다. 날짜 조건 등으로 바꿔도 된다.
       s = { seenTabs: Set<탭 번호>, readLayers: Set<층 번호>, now: Date }
       n층은 이 조건을 만족하고, 그 아래 층이 모두 해제되어 있어야 열린다. ── */
+/* 2026-12-07 사용자 결정: 제한 열람을 푼다. 다섯 층 모두 처음부터 열려 있다.
+   예전 조건(1층: 00~12 탭 모두 열람, n층: n-1층 끝까지 읽음)으로 되돌리려면 아래 함수만 바꾼다 */
 window.D2_RESTRICT_RULES = window.D2_RESTRICT_RULES || {
-  1: (s) => ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '11', '12'].every(n => s.seenTabs.has(n)),
-  2: (s) => s.readLayers.has(1),
-  3: (s) => s.readLayers.has(2),
-  4: (s) => s.readLayers.has(3),
-  5: (s) => s.readLayers.has(4)
+  1: () => true, 2: () => true, 3: () => true, 4: () => true, 5: () => true
 };
 const D2_RESTRICT_TAB = '10';
 const D2_REDACT_TIP = '[말소] — 복원 대기 · 부속 자료 미등재';
@@ -62513,6 +62519,7 @@ function D2Doc({ onClose }) {
     const fresh = [...openLayers].filter(n => !told.has(n));
     if (!fresh.length) return;
     fresh.forEach(n => told.add(n)); d2Save(D2K.told, told);
+    if (openLayers.size >= 5 && fresh.length >= 5) return;   // 처음부터 다 열려 있으면 해제 방송을 하지 않는다
     const top = Math.max(...fresh);
     if (openLayers.size >= 5) window.VESTIGIA.say('V-ZN-014');
     else window.VESTIGIA.say('V-ZN-013', { n: top });
@@ -65097,6 +65104,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
             return Object.entries(GROUPS_BY_TRACK).flatMap(([track, groups]) => {
               if (!activeTracks.includes(track) || trackY[track] == null) return [];
               const isGlitching = focusedTrack && focusedTrack !== track;
+              const evById = window.__evById || (window.__evById = new Map(TIMELINE_DATA.events.map(x => [x.id, x])));
               // 기간 노드 묶음 브래킷은 기록줄기 아래(+34). 한국 포커스의 삼국 갈래 구간만 가야 갈래 아래로
               return groups.map(g => {
                 const yOffset = groupYOf(track, g, focusedTrack);
@@ -65104,13 +65112,15 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
                 const rx = projectYear(g.endYear) + PAD_X;
                 const width = rx - lx;
                 // 라벨 위치 계산 — 기본은 50% 중앙, labelAtYear 지정 시 그 위치로
+                // 위험 기간 노드 — 대응요원 접속에서 괄호와 이름표를 적색으로 (일반 위험 노드와 같은 규칙)
+                const gRisk = accessMode === 'response' && !!(g.targetId && evById.get(g.targetId)?.risk);
                 const labelLeftPct = g.labelAtYear != null
                   ? ((projectYear(g.labelAtYear) - lx) / width) * 100 + '%'
                   : '50%';
                 return (
                   <div
                     key={`nodegroup-${g.key}`}
-                    className={`tl-nodegroup ${isGlitching ? 'is-glitching' : ''}`}
+                    className={`tl-nodegroup ${isGlitching ? 'is-glitching' : ''} ${gRisk ? 'is-risk' : ''}`}
                     style={{left: lx, top: trackY[track] + yOffset, width: width}}
                   >
                     <span className="tl-nodegroup__cap tl-nodegroup__cap--l"/>
@@ -66329,7 +66339,8 @@ function Portal({ onBypass, rebooted = false }) {
   const [vals, setVals] = useStateApp(() => {
     const a = window.IBA_AGENT || {};
     let saved = false; try { saved = !!sessionStorage.getItem('iba.agent'); } catch (e) {}
-    return saved && !a.guest ? { dept: a.dept, year: a.year, serial: a.serial, site: a.site } : { dept: '', year: '', serial: '', site: '' };
+    /* 부서(RS)·배속 연도(26)·출입 관측소(SIT)는 고정, 등록 일련번호만 입력한다 */
+    return { dept: 'RS', year: '26', serial: saved && !a.guest ? (a.serial || '') : '', site: 'SIT' };
   });
   const [bad, setBad] = useStateApp([]);
   const [shake, setShake] = useStateApp(0);
@@ -66337,10 +66348,10 @@ function Portal({ onBypass, rebooted = false }) {
   const [alog, setAlog] = useStateApp(null);   // { n, t, st: 'run' | 'ok' | 'bad' }
   const inputs = useRefApp({});
   const FIELDS = [
-    { k: 'dept',   cap: '부서',          ph: 'RS',    len: 2, re: /[^A-Z]/g, mode: 'text' },
-    { k: 'year',   cap: '배속 연도',     ph: '26',    len: 2, re: /[^0-9]/g, mode: 'numeric' },
+    { k: 'dept',   cap: '부서',          ph: 'RS',    len: 2, re: /[^A-Z]/g, mode: 'text', fixed: true },
+    { k: 'year',   cap: '배속 연도',     ph: '26',    len: 2, re: /[^0-9]/g, mode: 'numeric', fixed: true },
     { k: 'serial', cap: '등록 일련번호', ph: '00000', len: 5, re: /[^0-9]/g, mode: 'numeric' },
-    { k: 'site',   cap: 'SIT',          ph: 'SIT',   len: 3, re: /[^A-Z]/g, mode: 'text' }
+    { k: 'site',   cap: 'SIT',          ph: 'SIT',   len: 3, re: /[^A-Z]/g, mode: 'text', fixed: true }
   ];
 
   const ask = useCallbackApp(() => {
@@ -66349,7 +66360,7 @@ function Portal({ onBypass, rebooted = false }) {
     const A = window.DENDRO_AUDIO, V = window.VESTIGIA;
     V.clear(); V.say('V-SYS-004');
     if (A) A.sfx('key');
-    setTimeout(() => { const f = FIELDS.find(f => !vals[f.k]) || FIELDS[0]; inputs.current[f.k]?.focus(); }, 40);
+    setTimeout(() => { inputs.current.serial?.focus(); }, 40);
   }, [vals]);
 
   const submit = useCallbackApp(() => {
@@ -66361,7 +66372,7 @@ function Portal({ onBypass, rebooted = false }) {
       setAlog({ n: 0, t: '비공개 명부 대조 실패 · 등재되지 않은 번호', st: 'bad' });
       V.clear(); V.say('V-SYS-007');
       if (A) A.sfx('denied');
-      setTimeout(() => inputs.current[wrong[0]]?.focus(), 0);
+      setTimeout(() => inputs.current.serial?.focus(), 0);
       return;
     }
     firedRef.current = true;
@@ -66409,32 +66420,20 @@ function Portal({ onBypass, rebooted = false }) {
     }, 1900);
   }, [onBypass]);
 
-  /* 한 칸을 고친다. 첫 칸에 RS-26-20301-SIT 처럼 통째로 붙여 넣으면 네 칸에 나눠 넣는다 */
+  /* 등록 일련번호만 고친다. RS-26-20301-SIT 처럼 통째로 붙여 넣으면 일련번호 자리만 꺼낸다 */
   const change = (i, raw) => {
-    const up = String(raw).toUpperCase();
-    if (i === 0 && /-/.test(up)) {
-      const parts = up.split(/\s*-\s*/);
-      if (parts.length >= 4) {
-        const next = {}; FIELDS.forEach((f, j) => { next[f.k] = (parts[j] || '').replace(f.re, '').slice(0, f.len); });
-        setVals(next); setBad([]);
-        inputs.current.site?.focus();
-        return;
-      }
-    }
     const f = FIELDS[i];
+    if (f.fixed) return;
+    let up = String(raw).toUpperCase();
+    const parts = up.split(/\s*-\s*/);
+    if (parts.length >= 3) up = parts[2];
     const v = up.replace(f.re, '').slice(0, f.len);
     setVals(o => ({ ...o, [f.k]: v }));
-    if (bad.includes(f.k)) setBad(b => b.filter(x => x !== f.k));
+    if (bad.length) setBad([]);
     if (alog && alog.st === 'bad') setAlog(null);
-    if (v.length === f.len && i < FIELDS.length - 1) inputs.current[FIELDS[i + 1].k]?.focus();
   };
   const keyDown = (i, e) => {
-    const el = e.currentTarget;
     if (e.key === 'Enter') { e.preventDefault(); submit(); }
-    else if (e.key === 'Backspace' && !el.value && i > 0) { e.preventDefault(); inputs.current[FIELDS[i - 1].k]?.focus(); }
-    else if (e.key === 'ArrowLeft' && el.selectionStart === 0 && el.selectionEnd === 0 && i > 0) { e.preventDefault(); inputs.current[FIELDS[i - 1].k]?.focus(); }
-    else if (e.key === 'ArrowRight' && el.selectionStart === el.value.length && i < FIELDS.length - 1) { e.preventDefault(); inputs.current[FIELDS[i + 1].k]?.focus(); }
-    else if (e.key === '-' && el.value && i < FIELDS.length - 1) { e.preventDefault(); inputs.current[FIELDS[i + 1].k]?.focus(); }
   };
 
   /* 입력 칸이 열리기 전에는 Enter·Space가 버튼과 같다 */
@@ -66466,13 +66465,14 @@ function Portal({ onBypass, rebooted = false }) {
               {FIELDS.map((f, i) => (
                 <React.Fragment key={f.k}>
                   {i > 0 && <span className="pt-code__dash" aria-hidden="true">-</span>}
-                  <label className={`pt-code__cell pt-code__cell--${f.k} ${bad.includes(f.k) ? 'is-bad' : ''}`}>
+                  <label className={`pt-code__cell pt-code__cell--${f.k} ${f.fixed ? 'is-fixed' : ''} ${bad.includes(f.k) ? 'is-bad' : ''}`}>
                     <input ref={el => { inputs.current[f.k] = el; }} value={vals[f.k]} placeholder={f.ph}
-                           maxLength={i === 0 ? 24 : f.len} inputMode={f.mode} spellCheck={false} autoCapitalize="characters"
-                           disabled={fired} aria-label={f.cap} aria-invalid={bad.includes(f.k) || undefined}
+                           maxLength={f.fixed ? f.len : 24} inputMode={f.mode} spellCheck={false} autoCapitalize="characters"
+                           readOnly={!!f.fixed} tabIndex={f.fixed ? -1 : undefined}
+                           disabled={fired} aria-label={f.cap + (f.fixed ? ' (고정)' : '')} aria-invalid={bad.includes(f.k) || undefined}
                            style={{ width: `calc(${f.len * 1.1}ch + 26px)` }}
                            onChange={e => change(i, e.target.value)} onKeyDown={e => keyDown(i, e)}
-                           onFocus={e => e.target.select()}/>
+                           onFocus={e => { if (f.fixed) { e.target.blur(); inputs.current.serial?.focus(); } else e.target.select(); }}/>
                     <span className="pt-code__cap">{f.cap}</span>
                   </label>
                 </React.Fragment>
