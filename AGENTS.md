@@ -116,7 +116,7 @@ python3 tools/audit_notes.py       # 정리본 원문 보존 감사
   - `artifacts`(자료 `{slot:'auto', src, caption, ref?, span?}`)
   - `sources`(탐구 `{kind:'탐구 자료', title, src, gloss?}`)
   - `map`, `linked`, `annex`, `research`, `lumina`
-- **위험 노드의 왜곡 표기:** 지도·요약·상세에만 `{{원본|왜곡}}`을 쓴다. 대응요원이 클릭해 정정한다(`docs/handoff/timeline-doc-mode.md`).
+- **위험 노드의 왜곡 표기:** 본문에 왜곡 문장을 넣지 않는다. 위험 노드는 `risk`와 `lumina`(왜곡 위험 감지 보고 — 「왜곡 위험 발생 — 증축 진행 중」 문장 목록과 끌어온 논리)만 둔다. 2026-12-07 사용자 결정으로 마지막 남은 발해의 `{{원본|왜곡}}` 클릭 정정도 없앴다. 정정 코드는 남아 있지만 쓰지 않는다(`docs/handoff/timeline-node-terminology.md` 2026-12-07 항목).
 - **연도:** 배치용 `year`와 화면용 `yearLabel`을 함께 쓴다. 같은 해 노드는 `month`로 펼친다.
 - 노드를 추가하거나 크게 바꾸면 이름표 겹침을 다시 확인하고, 의미 검색 색인도 다시 만든다(`docs/handoff/timeline-semantic-search.md`).
 
@@ -179,7 +179,7 @@ python3 tools/audit_notes.py       # 정리본 원문 보존 감사
 | `timeline-history-data-rules.md` | 연도·내용·표기 규칙, 트랙별 노드 구조 결정 |
 | `timeline-node-standard.md` | 노드 표준 구성, 이미지 배치·요약 탭 작업 이력 |
 | `timeline-node-terminology.md` | 메인·서브·기간·위험 노드 |
-| `timeline-doc-mode.md` | 기록 열람(스캔 문서) 구조, 위험 노드 정정 메커니즘 |
+| `timeline-doc-mode.md` | 기록 열람(스캔 문서) 구조, 왜곡 보고 탭(옛 정정 메커니즘 기록 포함) |
 | `timeline-ui-conventions.md` | UI·소리·강의 모드·검증 해상도 |
 | `timeline-labels-always-visible.md` | 이름표 배치와 겹침 규칙 |
 | `timeline-dendro-canon.md` | 세계관 정본 용어와 대사 시스템 |

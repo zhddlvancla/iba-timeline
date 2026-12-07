@@ -2,6 +2,8 @@
 
 > timeline-app 기록 열람 "스캔 문서" 연출(db.docMode) — 탭 지도·요약·상세·자료·탐구, 위험 노드는 {{원본|왜곡}} 찾아 정정 + 대응반 전용 CONDITORES 보고 탭, 검은 막대=CONDITORES 접근 흔적
 
+> 2026-12-07: 본문 `{{원본|왜곡}}` 클릭 정정은 쓰지 않는다. 마지막 사용처였던 발해도 원본으로 되돌렸고, 모든 위험 노드는 왜곡 위험 감지 보고(「왜곡 위험 발생 — 증축 진행 중」, 진행 현황)만 연다. 아래의 정정·봉인 설명은 당시 기록이다.
+
 On 2026-09-22 the user asked to restyle 기록 열람 (SyncDialog) as scanned paper documents, first on 발해 (`k-balhae`, also a 위험 노드).
 
 **2026-10-28: applied to EVERY record.** The user asked: 「모든 메인 노드를 발해 노드와 같이 변경 … 정리→요약, 개요→상세, 각 탭의 미감과 구성도 변경」.
