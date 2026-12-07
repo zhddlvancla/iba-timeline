@@ -56,7 +56,7 @@
   .trackbranch__animwrap{width:80px}
   .trackbranch__caption{left:5px;right:5px;letter-spacing:0;font-size:12px}
   .trackbranch__caption-k{white-space:normal;line-height:1.3}
-  .trackbranch__caption-l{display:none}   /* 80px 칸에서 ‘ORIGIN · 지부’와 겹치지 않게 */
+  .trackbranch__caption-l{display:none}   /* 80px 칸에서 ‘ORIGIN · 기록줄기’와 겹치지 않게 */
   .trackseg{min-width:0}
   .trackseg__cell{grid-template-columns:12px 14px minmax(0,1fr) auto;gap:4px;padding-right:6px}
   .trackseg__body{gap:3px;flex-wrap:wrap}
