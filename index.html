@@ -7730,7 +7730,7 @@ window.TIMELINE_DATA = {
       // 위험 노드 — 대응요원 접속 시 적색으로 노출. 역사를 왜곡하려는 세력 CONDITORES의 표적
       risk: {
         by: 'CONDITORES', kind: '동북 공정', level: 'HIGH',
-        note: 'CONDITORES가 동북 공정의 논리를 앞세워 발해를 한국사에서 떼어내 중국의 지방 정권으로 기록을 바꾸려는 왜곡 시도가 감지되었다.'
+        note: 'CONDITORES가 동북 공정의 논리를 앞세워 발해를 한국사에서 떼어내 중국의 지방 정권으로 기록을 바꾸려는 왜곡 시도가 발생하였다.'
       },
       body: '고구려 장수 출신 대조영이 고구려 유민과 말갈인을 이끌고 동모산에서 건국. 고구려 계승을 내세웠고, 선왕 때 「해동성국」이라 불렸다. 926년 거란에 멸망.' },
     // ── 중세 · 고려 (918 ~ 1392) — 동아출판 한국사1 단원 도입 연표 ──
@@ -11499,7 +11499,7 @@ window.TIMELINE_DB = {
         { y: 926, label: '거란(요)의 침입으로 멸망' }
       ]
     },
-    // CONDITORES 왜곡 위험 감지 보고 — 대응요원 접속 시 지도 탭 옆에 뜨는 문서. ████ = CONDITORES 흔적(판독 불가)
+    // CONDITORES 왜곡 위험 발생 보고 — 대응요원 접속 시 지도 탭 옆에 뜨는 문서. ████ = CONDITORES 흔적(판독 불가)
     lumina: {
       "detected": "████. ██. ██  02:14 (서고 시각)",
       "route": "한국 계통 · 7세기 말 서가 → 문서 KR-0698-BH 계열",
@@ -63203,7 +63203,7 @@ function SubNav({ tracks, setTracks, query, setQuery, focusedTrack, onFocusTrack
         <div className="op-sect op-data">
           <div className="op-sect__cap"><span>{resp ? '대응요원 데이터 · ' : '접속자 데이터 · '}<b>{resp ? 'RESPONSE' : 'ENTITY'}</b></span><span>{window.agentDept(resp)}</span></div>
           <div className="op-row"><span className="k">등록 코드</span><span className="v">{window.agentCode(resp)}</span></div>
-          <div className="op-row"><span className="k">소속</span><span className="v">{resp ? '평가대응과' : '한국 줄기'}</span></div>
+          <div className="op-row"><span className="k">소속</span><span className="v">{resp ? '평가대응과' : '연구과'}</span></div>
           <div className="op-row"><span className="k">직급</span><span className="v ok">{window.agentRank(resp)}</span></div>
           <div className="op-row"><span className="k">열람 등급</span><span className="v">{resp ? '폐가 출입' : '상시'}</span></div>
           <div className="op-row"><span className="k">명부 등재</span><span className="v ok">{window.isGuestAgent() ? (resp ? '미등재 · CONDITORES 감시' : '미등재') : (resp ? '확인 · CONDITORES 감시' : '확인')}</span></div>
@@ -63212,11 +63212,11 @@ function SubNav({ tracks, setTracks, query, setQuery, focusedTrack, onFocusTrack
         {/* (3) 기록줄기 단말기 접속 & 무결성 */}
         <div className="op-sect op-stab">
           <div className="op-sect__cap"><span>{resp ? '기록 왜곡 감시 · ' : '기록줄기 무결성 · '}<b>{resp ? 'DISTORTION' : 'INTEGRITY'}</b></span><span className="v ok" style={{display:'inline-flex',alignItems:'center',gap:5}}><span className="op-dot"/>{resp ? 'ALERT' : 'NOMINAL'}</span></div>
-          <div className="op-row"><span className="k">SIT</span><span className="v ok">{window.IBA_AGENT.site + (resp ? ' · 대응 개방' : ' · 개방')}</span></div>
+          <div className="op-row"><span className="k">끝자리</span><span className="v ok">{window.IBA_AGENT.site}</span></div>
           {resp ? <>
           <div className="op-mrow">
-            <span className="k">감지 DETECT</span>
-            <span className="op-bars" aria-label={`왜곡 감지 ${riskCount}건`}>
+            <span className="k">발생 INCIDENT</span>
+            <span className="op-bars" aria-label={`왜곡 발생 ${riskCount}건`}>
               <i className="on"/><i className="on"/><i className="on"/><i className="on"/><i className="on"/>
             </span>
             <span className="vnum">{`${riskCount}건`}</span>
@@ -63234,7 +63234,7 @@ function SubNav({ tracks, setTracks, query, setQuery, focusedTrack, onFocusTrack
           </> : <>
           {/* 연구원 접속 — 관리국 체계 용어로 (정본: 기송관 · 도착층 · 구조 변형) */}
           <div className="op-row"><span className="k">기송관</span><span className="v ok">정상</span></div>
-          <div className="op-row"><span className="k">도착층</span><span className="v">지하 3층 · 19세기</span></div>
+          <div className="op-row"><span className="k">도착층</span><span className="v">19세기 서가</span></div>
           <div className="op-row"><span className="k">구조 변형</span><span className="v ok">관측 없음</span></div>
           </>}
         </div>
@@ -63371,7 +63371,7 @@ function MemoryDetail({ event, onSync, onJumpTo, onClose, accessMode = 'research
 
       {isRisk && (
         <div className="detail__risk" role="alert">
-          <div className="detail__risk-head">▲ CONDITORES 기록 왜곡 감지{e.risk.kind ? ` · ${e.risk.kind}` : ''} · 위험도 {e.risk.level}</div>
+          <div className="detail__risk-head">▲ CONDITORES 기록 왜곡 발생{e.risk.kind ? ` · ${e.risk.kind}` : ''} · 위험도 {e.risk.level}</div>
           <div className="detail__risk-body">{e.risk.note}</div>
         </div>
       )}
@@ -64997,7 +64997,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
           <div className="canvas__risk" role="status">
             <span className="canvas__risk-dot" aria-hidden="true"/>
             <b>대응요원 접속</b>
-            <span>CONDITORES 기록 왜곡 감지 · 위험 노드 {events.filter(ev => ev.risk).length}</span>
+            <span>CONDITORES 기록 왜곡 발생 · 위험 노드 {events.filter(ev => ev.risk).length}</span>
           </div>
         )}
         <div className="canvas__zoom">
@@ -65518,11 +65518,11 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
     { id: 'artifacts', label: 'ARTIFACTS',  ko: '자료',   icon: <SyncIcon.Image/> },
     { id: 'sources',   label: 'INQUIRY',    ko: '탐구',   icon: <SyncIcon.Doc/> },
     { id: 'linked',    label: 'LINKED',     ko: '연결',   icon: <SyncIcon.Link/> },
-    { id: 'research',  label: 'ANAMNESIS', ko: '상기 작전 보고', icon: <SyncIcon.Doc/> },
+    { id: 'research',  label: 'OPERATION', ko: '작전 보고', icon: <SyncIcon.Doc/> },
   ];
-  // 상기 작전 보고 — 대응요원 접속에서만 (2026-12-03 사용자 지시). 학생(연구원)이 낸 보고를 교사(평가관)가 등재한다
+  // 작전 보고 — 대응요원 접속에서만 (2026-12-03 사용자 지시). 학생(연구원)이 낸 보고를 교사(평가관)가 등재한다
   if (accessMode !== 'response') TABS = TABS.filter(t => t.id !== 'research');
-  // 대응요원 · 위험 노드 — 지도 왼쪽(맨 앞)에 CONDITORES 왜곡 위험 감지 보고서 탭(붉은색).
+  // 대응요원 · 위험 노드 — 지도 왼쪽(맨 앞)에 CONDITORES 왜곡 위험 발생 보고서 탭(붉은색).
   //   본문 {{원본|왜곡}} 클릭 정정과 자료·탐구 봉인은 2026-12-07 사용자 결정으로 코드까지 없앴다
   if (accessMode === 'response' && event.risk && db && db.lumina) {
     TABS.unshift({ id: 'lumina', label: 'CONDITORES', ko: '왜곡 보고', icon: <SyncIcon.Doc/>, risk: true });
@@ -65780,13 +65780,13 @@ function notesEm(item) {
 //   검은 막대 — CONDITORES의 흔적. 문서를 열 때 훑고 지나가며, 사료 이미지에는 먹칠로 남는다.
 // =================================================
 const DOC_META = {
-  lumina:    { no: 'L',  head: 'CONDITORES 왜곡 위험 감지 보고', en: 'INCIDENT REPORT' },
+  lumina:    { no: 'L',  head: 'CONDITORES 왜곡 위험 발생 보고', en: 'INCIDENT REPORT' },
   notes:     { no: '02', head: '기록 요약',     en: 'SUMMARY' },
   overview:  { no: '03', head: '기록 상세 조사', en: 'DETAILED RECORD' },
   artifacts: { no: '04', head: '부속 자료철',   en: 'ANNEXED PLATES' },
   sources:   { no: '05', head: '사료 탐구 보고', en: 'SOURCE INQUIRY' },
   linked:    { no: '06', head: '관련 기록 대조', en: 'CROSS-REFERENCE' },
-  research:  { no: '07', head: '상기 작전 보고', en: 'ANAMNESIS OPERATION REPORT' },
+  research:  { no: '07', head: '작전 보고', en: 'OPERATION REPORT' },
 };
 const DOC_PAGES = 7;
 const DOC_TRACK = { korea: 'KR', eastasia: 'EA', west: 'EU', westasia: 'WA' };
@@ -65813,7 +65813,7 @@ function entryRows(list) {
   return rows;
 }
 const docStrip = (str) => String(str || '').replace(/\{\{([^|}]*)\|[^}]*\}\}/g, '$1');
-// 왜곡 위험 감지 보고 — 진행 현황 표의 본문 문서
+// 왜곡 위험 발생 보고 — 진행 현황 표의 본문 문서
 const DOC_SECTIONS = [
   { tab: 'map',      no: '01', name: '지리 조사 기록' },
   { tab: 'notes',    no: '02', name: '기록 요약' },
@@ -65879,11 +65879,11 @@ function DocView({ tab, db, event, onJumpTo }) {
     const L = db.lumina || {};
     const risk = event.risk || {};
     body = <>
-      <h4 className="docx-h">감지 개요:</h4>
+      <h4 className="docx-h">발생 개요:</h4>
       <table className="docx-kv"><tbody>
         <tr><th>표적 기록</th><td>{event.label} · 문서 {base}-01 ~ {String(DOC_PAGES).padStart(2, '0')}</td></tr>
-        <tr><th>감지 시각</th><td><DocBars text={L.detected}/></td></tr>
-        <tr><th>감지 위치</th><td><DocBars text={L.route}/></td></tr>
+        <tr><th>발생 시각</th><td><DocBars text={L.detected}/></td></tr>
+        <tr><th>발생 위치</th><td><DocBars text={L.route}/></td></tr>
         <tr><th>증축 주체</th><td><DocBars text={L.accessor || '████████'}/> · CONDITORES 계열 추정</td></tr>
         <tr><th>개입 방식</th><td>{L.method}</td></tr>
         <tr><th>왜곡 유형</th><td>{risk.kind} · 위험도 {risk.level}</td></tr>
@@ -65910,8 +65910,8 @@ function DocView({ tab, db, event, onJumpTo }) {
         {secs.map(sec => (
           <tr key={sec.tab} className="is-done">
             <td>{base}-{sec.no} · {sec.name}</td>
-            <td>감지</td>
-            <td>감지 · 원본 유지</td>
+            <td>발생</td>
+            <td>발생 · 원본 유지</td>
           </tr>
         ))}
         {[['04', '부속 자료철'], ['05', '사료 탐구 보고']].map(([no, name]) => (
@@ -65926,7 +65926,7 @@ function DocView({ tab, db, event, onJumpTo }) {
       <ol className="docx-olist">
         <li>이 기록의 본문은 아직 원본 그대로다. 저들은 위의 문장을 덧쓰려 하고 있다. 서고 대조에서 감지되어 아직 본문에 들어가지 않았다.</li>
         <li>위의 문장과 「끌어온 논리」를 지리 조사·요약·상세 기록의 원본과 직접 대조하고, 그 문장이 원본의 어느 대목을 비틀려 했는지 근거를 찾는다.</li>
-        <li>찾아낸 차이는 상기 작전 보고로 남긴다 — 덧쓰인 세계와 원본의 차이가 보고의 핵심이다.</li>
+        <li>찾아낸 근거는 작전 보고로 남겨 평가관에게 먼저 제출한다 — 저들의 문장이 원본의 어느 대목을 비틀려 했는지가 보고의 핵심이다.</li>
       </ol>
     </>;
   } else if (tab === 'notes') {
@@ -66106,12 +66106,12 @@ function DocView({ tab, db, event, onJumpTo }) {
     </>;
     tail = '행을 누르면 해당 기록으로 이동한다.';
   } else if (tab === 'research') {
-    // 상기 작전 보고 — db.research. 조(대응요원 + 연구원)가 상기 작전을 마치고 낸 보고. 평가관(교사) 검토를 거친 것만 등재된다.
+    // 작전 보고 — db.research. 조(대응요원 + 연구원)가 상기 작전을 마치고 낸 보고. 평가관(교사) 검토를 거친 것만 등재된다.
     //   항목 { type:'작전 보고', author_code(학생이 접속할 때 입력한 코드), year(제출일), op(작전 번호), body }
     const list = Array.isArray(db.research) ? db.research : [];
     body = <>
       <h4 className="docx-h">등재 보고{list.length ? ` · ${list.length}건` : ''}:</h4>
-      {list.length === 0 ? <p className="docx-p docx-void">이 기록에는 아직 상기 작전 보고가 등재되지 않았다.</p> : (
+      {list.length === 0 ? <p className="docx-p docx-void">이 기록에는 아직 작전 보고가 등재되지 않았다.</p> : (
         <ol className="docx-log">
           {entryRows(list).map(({ a, k, depth }) => (
             <li key={k} className={depth ? 'is-reply' : ''} style={{ marginLeft: `${Math.min(depth, 6) * 34}px` }}>
@@ -66128,7 +66128,7 @@ function DocView({ tab, db, event, onJumpTo }) {
         </ol>
       )}
     </>;
-    tail = '평가관 검토를 거친 보고만 등재한다 — 덧쓰인 세계와 원본의 차이를 함께 적는다.';
+    tail = '평가관 검토를 거친 보고만 등재한다 — 작전 보고는 평가관에게 먼저 제출한다.';
   }
 
   return (
@@ -66832,7 +66832,7 @@ function Briefing({ onEnter }) {
         <div className="bf-head">
           <span className="bf-head__title">▸ IBA DIRECTIVE · BRIEFING</span>
           <span className="bf-head__sub">관리국의 맹세</span>
-          <span className="bf-head__id">FILE DR-0001-K</span>
+          <span className="bf-head__id">FILE MB-0000-0001</span>
         </div>
         <div className="bf-body">
           {/* IBA 관리국 내부판 인장 — 규정 좌측 */}

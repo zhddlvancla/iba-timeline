@@ -52,7 +52,7 @@ Related: [timeline-node-terminology](timeline-node-terminology.md)
   - 원본: `work/annex/k1~k4.py`(한국 줄기 153건 완료), 공통 화자·형식 `work/annex/common.py`, 변환 `python3 work/annex/dump.py korea k1` → `k1.json`, 등재 `python3 work/annex/apply_annex.py work/annex/k1.json …`. 연구원 코드: 지부 번호 RS-4-xxxx(한국)·RS-2(동아시아)·RS-1(유럽·미주)·RS-3(서아시아·인도), 평가관 EV-n-00x.
   - 현대사(2003년 이후 정부)는 사료 보호기간 때문에 가설을 세우지 않고 “평가 보류”로 기록했다. 사법 판단이 내려진 사실(12·12·5·18 등)은 가설로 다루지 않는다.
   - (2026-12-04에 v2로 교체 — 아래 절 참고. `work/annex/`의 v1 원본과 `refs` 형식은 더 쓰지 않는다.)
-- **상기 작전 보고 탭**(`research`, ANAMNESIS)은 대응요원 접속에서만 보인다. 학생 보고는 교사가 구글 설문·클래스룸으로 받아 승인한 것만 `python3 tools/add_report.py reports.json`으로 등재한다. 입력 `[{node, code, date, op, body}]` → `db.research`에 `{type:'작전 보고', op, author_code, year, body}` 추가(중복 건너뜀). 학생 실명 금지, 등록 코드만.
+- **작전 보고 탭**(`research`, OPERATION · 2026-12-07 「상기 작전 보고」에서 이름 변경)은 대응요원 접속에서만 보인다. 학생 보고는 교사가 구글 설문·클래스룸으로 받아 승인한 것만 `python3 tools/add_report.py reports.json`으로 등재한다. 입력 `[{node, code, date, op, body}]` → `db.research`에 `{type:'작전 보고', op, author_code, year, body}` 추가(중복 건너뜀). 학생 실명 금지, 등록 코드만.
 - **위험 노드 왜곡 보고 탭**은 본문 `{{원본|왜곡}}`이 없어도 `db.lumina`가 있으면 대응요원 접속에서 열린다(개작 시도 차단형 — 봉인 없음, 차단 현황 표). 자세한 내용은 `timeline-node-terminology.md` 2026-12-03 절.
 
 ## 2026-12-04 — 부속 자료 녹취록 v2 (전 줄기 메인 노드)
