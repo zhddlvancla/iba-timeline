@@ -11499,7 +11499,7 @@ window.TIMELINE_DB = {
         { y: 926, label: '거란(요)의 침입으로 멸망' }
       ]
     },
-    // CONDITORES 왜곡 위험 감지 보고 — 대응요원 접속 시 지도 탭 옆에 뜨는 문서. ████ = 접근 흔적(판독 불가)
+    // CONDITORES 왜곡 위험 감지 보고 — 대응요원 접속 시 지도 탭 옆에 뜨는 문서. ████ = CONDITORES 흔적(판독 불가)
     lumina: {
       "detected": "████. ██. ██  02:14 (서고 시각)",
       "route": "한국 계통 · 7세기 말 서가 → 문서 KR-0698-BH 계열",
@@ -65777,7 +65777,7 @@ function notesEm(item) {
 // =================================================
 // DOC MODE — 스캔 문서 연출 (모든 메인 노드). 탭: 지도·요약·상세·자료·탐구·연결·연구원 기록 (+ 대응요원: CONDITORES 보고)
 //   본문 {{원본|왜곡}} 클릭 정정은 2026-12-07 사용자 결정으로 없앴다. 남은 표기가 있으면 docStrip으로 원본만 보인다.
-//   검은 막대 — CONDITORES의 접근 흔적. 문서를 열 때 훑고 지나가며, 사료 이미지에는 먹칠로 남는다.
+//   검은 막대 — CONDITORES의 흔적. 문서를 열 때 훑고 지나가며, 사료 이미지에는 먹칠로 남는다.
 // =================================================
 const DOC_META = {
   lumina:    { no: 'L',  head: 'CONDITORES 왜곡 위험 감지 보고', en: 'INCIDENT REPORT' },
@@ -65822,10 +65822,10 @@ const DOC_SECTIONS = [
 function DocText({ text }) {   // id·ctx는 옛 호출 자리 — 쓰지 않는다
   return <>{notesEm(docStrip(text))}</>;
 }
-// ████ → 접근 흔적 막대 (판독 불가)
+// ████ → CONDITORES 흔적 막대 (판독 불가)
 function DocBars({ text }) {
   return <>{String(text || '').split(/(█+)/g).map((p, i) => /^█+$/.test(p)
-    ? <span key={i} className="docx-bar" title="[CONDITORES 접근 흔적] 판독 불가">{p}</span>
+    ? <span key={i} className="docx-bar" title="[CONDITORES 흔적] 판독 불가">{p}</span>
     : <React.Fragment key={i}>{p}</React.Fragment>)}</>;
 }
 function DocFigure({ src, alt, className = '', style, onShape }) {
@@ -65884,7 +65884,7 @@ function DocView({ tab, db, event, onJumpTo }) {
         <tr><th>표적 기록</th><td>{event.label} · 문서 {base}-01 ~ {String(DOC_PAGES).padStart(2, '0')}</td></tr>
         <tr><th>감지 시각</th><td><DocBars text={L.detected}/></td></tr>
         <tr><th>감지 위치</th><td><DocBars text={L.route}/></td></tr>
-        <tr><th>접근자</th><td><DocBars text={L.accessor || '████████'}/> · CONDITORES 계열 추정</td></tr>
+        <tr><th>증축 주체</th><td><DocBars text={L.accessor || '████████'}/> · CONDITORES 계열 추정</td></tr>
         <tr><th>개입 방식</th><td>{L.method}</td></tr>
         <tr><th>왜곡 유형</th><td>{risk.kind} · 위험도 {risk.level}</td></tr>
       </tbody></table>
