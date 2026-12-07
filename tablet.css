@@ -265,4 +265,17 @@
   .footer{min-height:0;padding:4px 12px;justify-content:center}
   .footer .l,.footer .r{display:none}
   .footer>.vline{flex:1 1 auto;margin:0;order:0}
+  /* 2026-12-07 아이패드 버벅임 — 그리기 부담이 큰 효과 두 가지를 손가락 화면에서만 가볍게 바꾼다(PC는 그대로).
+     1) 기록줄기 줄기선·갈래선의 SVG 빛 번짐(feGaussianBlur): 아이패드 브라우저(WebKit)는 SVG 필터를 CPU로 그리고,
+        기록줄기를 밀어 새 칸이 드러날 때마다 다시 그린다. 선 자체는 그대로 두고 번짐만 뺀다. */
+  .tl-inner [filter]{filter:none}
+  /* 2) 위험 노드 맥박: box-shadow를 매 프레임 바꾸면 움직이는 층 전체를 계속 다시 칠한다.
+        빛은 고정해 두고, 겹친 빛 고리(::after)의 투명도만 바꿔 같은 맥박을 낸다(합성만 하면 된다). */
+  .tl-node.is-risk,
+  .tl-node.tl-node--turn.is-risk,
+  .tl-node.is-sync.is-risk{animation:none !important;box-shadow:0 0 8px var(--red-glow),0 0 18px var(--red-glow) !important}
+  .tl-node.is-risk::after{content:'';position:absolute;inset:-2px;pointer-events:none;
+    box-shadow:0 0 16px var(--red),0 0 36px var(--red-glow);opacity:0;will-change:opacity;
+    animation:tl-risk-glow 1.6s ease-in-out infinite}
 }
+@keyframes tl-risk-glow{0%,100%{opacity:0}50%{opacity:1}}

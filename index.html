@@ -3881,12 +3881,12 @@ html.lecture .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, 
   .mode-glitch{display:none}
 }
 </style>
-<link rel="stylesheet" href="tablet.css?v=20261202c"/>
+<link rel="stylesheet" href="tablet.css?v=20261207a"/>
 <link rel="stylesheet" href="globe.css?v=20261117"/>
 <script src="globe.js?v=20261127"></script>
 <script src="iba-globe-records.js?v=20261127"></script>
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
 <!-- DENDRO 오디오 엔진 — 효과음·앰비언트·배경음악 실시간 합성 (음원 파일 없음) -->
 <script>
@@ -65429,7 +65429,9 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
   );
 }
 
-window.TimelineCanvas = TimelineCanvas;
+/* props가 같으면 다시 그리지 않는다 — 접속 전환 연출·기록 열람 창·도판 확대처럼 App 상태만 바뀔 때
+   노드 천여 개를 통째로 다시 만들던 것을 막는다(2026-12-07 아이패드 버벅임). props로 넘기는 함수는 App에서 useCallback으로 고정한다 */
+window.TimelineCanvas = React.memo(TimelineCanvas);
 </script>
 <script type="text/babel">
 /* global React, TIMELINE_DATA, TIMELINE_DB */
@@ -66824,6 +66826,7 @@ function Terminal({ study, onReboot }) {
   const closeSync = useCallbackApp(() => { if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('close'); setSyncOpenId(null); }, []);
   const jumpTo = useCallbackApp((id) => { setSelectedId(id); setSyncOpenId(id); }, []);
   const onFocusTrack = useCallbackApp((trackId) => setFocusedTrack(trackId), []);
+  const openMapRecord = useCallbackApp((id) => { setSelectedId(id); openSync(id); }, [openSync]);
   // 원줄기 연결 — 멸망/연계 노드에서 본체 노드로 이동 (포커스 + 선택, sync dialog는 열지 않음)
   const jumpToNode = useCallbackApp((id) => {
     const ev = window.TIMELINE_DATA.events.find(e => e.id === id);
@@ -66865,7 +66868,7 @@ function Terminal({ study, onReboot }) {
           tracks={tracks} query={query}
           selectedId={selectedId} onSelect={setSelectedId}
           focusedTrack={focusedTrack} onFocusTrack={onFocusTrack}
-          onOpenMapRecord={(id) => { setSelectedId(id); openSync(id); }}
+          onOpenMapRecord={openMapRecord}
           accessMode={accessMode} study={study}
         />
         <MemoryDetail event={selected} accessMode={accessMode} onSync={openSync} onJumpTo={jumpToNode} onClose={() => { if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('close'); setSelectedId(null); }}/>

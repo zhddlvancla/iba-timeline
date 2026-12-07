@@ -106,3 +106,8 @@ Related: [timeline-labels-always-visible](timeline-labels-always-visible.md)
 - **배속 승인 번호 입력:** 부서는 RS(연구원), 배속 연도는 26, 출입 관측소는 SIT로 고정한다. 이 세 칸은 점선 테두리의 읽기 전용 칸이다. 등록 일련번호 다섯 자리만 입력하며, 입력 칸이 열리면 그 칸에 바로 커서가 간다. `RS-26-20301-SIT`처럼 통째로 붙여 넣으면 일련번호 자리만 꺼낸다(`PortalView`의 `FIELDS[].fixed`).
 - **총람 제한 열람 해제:** 제10장 다섯 층이 처음부터 모두 열린다. 처음부터 다 열려 있으면 해제 방송(V-ZN-013·014)은 하지 않는다. 예전 조건(1층은 00~12 탭을 모두 열람, n층은 n-1층을 끝까지 읽음)으로 되돌리려면 `window.D2_RESTRICT_RULES`만 바꾼다.
 - **위험 기간 노드 표시:** 기간 노드(`NODE_GROUPS`의 괄호)의 `targetId` 노드에 `risk`가 있으면, 대응요원 접속에서 괄호 선과 이름표를 적색으로 그린다(`.tl-nodegroup.is-risk`). 현재 대상은 삼국·남북국·후삼국·무단 통치·‘문화 정치’·민족 말살 정책 6곳이다. 연구원 접속에서는 예전과 같다.
+- **아이패드 버벅임 추가 최적화 (2026-12-07):** 측정은 744×1133 터치 모사(실제 기기 아님)에서 했다.
+  - React·ReactDOM을 개발용(`*.development.js`)에서 배포용(`*.production.min.js`, 18.3.1)으로 바꿨다. 동작은 같고 다시 그리기가 빨라진다. 개발 중 경고를 보려면 잠시 되돌린다.
+  - `window.TimelineCanvas = React.memo(TimelineCanvas)`로 감쌌다. App 상태(접속 전환 연출 띠, 기록 열람 창, 도판 확대)만 바뀔 때 노드 천여 개를 다시 만들지 않는다. 접속 전환 한 번에 만들던 요소가 약 3.4만 개에서 1.4만 개로 줄었다. TimelineCanvas에 넘기는 함수는 App에서 `useCallback`으로 고정해야 효과가 유지된다(`openMapRecord`).
+  - `tablet.css` 손가락 화면 블록: 기록줄기 SVG 선의 빛 번짐 필터(`filter="url(#tva-glow)"`)를 끄고, 위험 노드 맥박을 box-shadow 애니메이션 대신 `::after` 빛 고리의 투명도 애니메이션(`tl-risk-glow`)으로 바꿨다. PC는 예전 그대로다.
+  - 남은 선택지(사용자 결정 필요): JSX를 미리 변환해 두면 첫 로드에서 Babel(약 3MB) 내려받기·변환이 빠진다. 대신 수정할 때마다 변환 단계가 생긴다.
