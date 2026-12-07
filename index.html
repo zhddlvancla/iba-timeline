@@ -2166,27 +2166,6 @@ html.tl-tight.lecture .subnav.subnav--tracks{display:none}
 .sync-tab__icon{color:inherit;display:flex;align-items:center}
 .sync-tab__ko{font-family:var(--font-ko);color:var(--amber-dim);margin-left:4px;letter-spacing:0}
 .sync-tabs__filler{flex:1}
-/* 봉인 해제 — 자료·탐구 탭이 짧은 글리치와 함께 나타난다 */
-.sync-tab--unlock{animation:sync-tab-glitch .9s steps(1,end) both}
-.sync-tab--unlock .sync-tab__label,.sync-tab--unlock .sync-tab__ko{animation:sync-tab-glitch-t .9s steps(1,end) both}
-@keyframes sync-tab-glitch{
-  0%  {opacity:0;clip-path:inset(0 0 100% 0)}
-  8%  {opacity:1;clip-path:inset(0 0 62% 0);transform:translateX(-4px);background:rgba(47,174,94,.28)}
-  16% {clip-path:inset(40% 0 12% 0);transform:translateX(5px);background:rgba(255,68,34,.20)}
-  24% {clip-path:inset(0 0 0 0);transform:translateX(-2px);background:transparent}
-  34% {opacity:.35;transform:translateX(3px)}
-  42% {opacity:1;clip-path:inset(18% 0 50% 0);transform:none;background:rgba(47,174,94,.22)}
-  52% {clip-path:inset(0 0 0 0);background:transparent}
-  62% {opacity:.6;transform:translateX(-1px)}
-  72%,100%{opacity:1;clip-path:none;transform:none}
-}
-@keyframes sync-tab-glitch-t{
-  0%  {text-shadow:none}
-  8%  {text-shadow:-3px 0 #ff4422, 3px 0 #4ad6e0}
-  24% {text-shadow:2px 0 #ff4422, -2px 0 #4ad6e0}
-  42% {text-shadow:-1px 0 #ff4422, 1px 0 #4ad6e0}
-  62%,100%{text-shadow:none}
-}
 /* 위험 노드 — CONDITORES 왜곡 보고 탭 */
 .sync-tab.sync-tab--risk,.sync-tab.sync-tab--risk .sync-tab__ko{color:#ff6a50}
 .sync-tab.sync-tab--risk{border-color:rgba(255,68,34,.55)}
@@ -2280,12 +2259,6 @@ html.tl-tight.lecture .subnav.subnav--tracks{display:none}
 /* ── 기록 열람 · 문서 연출 (db.docMode) — 스캔한 종이 문서 ── */
 .sync-body--doc{padding:0;background:#030504}
 .docx-desk{min-height:100%;padding:20px 22px 40px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.docx-alert{
-  width:100%;font-family:var(--font-ko);font-size:15px;letter-spacing:.02em;
-  color:#ff8a7a;border:1px solid rgba(214,69,54,.55);background:rgba(214,69,54,.08);padding:9px 14px;
-}
-.docx-alert b{color:#ffb4a8;margin-left:8px;font-weight:600}
-.docx-alert.is-done{color:var(--amber-bright,#56cf85);border-color:var(--amber-line);background:rgba(47,174,94,.07)}
 .docx-page{
   position:relative;width:100%;
   padding:44px 80px 40px;
@@ -2432,18 +2405,6 @@ html.tl-tight.lecture .subnav.subnav--tracks{display:none}
 .docx-find th{width:128px;font-size:18.5px;font-weight:700}
 .docx-find th span{display:block;font-size:13.5px;font-weight:400;color:#55574f;margin-top:3px;line-height:1.45}
 .docx-find td{font-size:18px;line-height:1.75;word-break:keep-all}
-/* ── CONDITORES 왜곡 · 정정 ── */
-.docx-dist{color:#c0271b;cursor:pointer}             /* 왜곡 문장 — 빨간 글씨. 누르면 원본으로 정정 */
-.docx-dist:hover{background:rgba(192,39,27,.08);box-shadow:inset 0 -1.5px 0 rgba(192,39,27,.6)}
-.docx-fixed s{color:#8f2a22;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#b3261e;opacity:.8}
-.docx-fixed ins{
-  text-decoration:none;margin-left:6px;padding:0 3px;
-  color:#16482b;font-weight:700;background:rgba(31,107,64,.10);box-shadow:inset 0 -2px 0 rgba(31,107,64,.75);
-  animation:docx-restore .6s ease-out;
-}
-.docx-fixed ins::before{content:'→ ';font-weight:400;color:#1f6b40}
-.docx-alert.is-clean{color:var(--amber);border-color:var(--amber-line);background:rgba(47,174,94,.06)}
-.docx-alert.is-hit{color:#ffd0c8;border-color:#ff6a50;background:rgba(214,69,54,.16)}
 .docx-bar{background:#0b0b0a;color:transparent;cursor:help;padding:0 1px;user-select:none;letter-spacing:0}
 /* 보고서 표 */
 .docx-kv{border-collapse:collapse;width:100%;margin-bottom:6px}
@@ -2457,40 +2418,6 @@ html.tl-tight.lecture .subnav.subnav--tracks{display:none}
 .docx-prog th{font-size:15px;background:rgba(40,38,30,.06);width:auto}
 .docx-prog td{font-size:16.5px}
 .docx-prog tr.is-done td{color:#1f6b40;font-weight:600}
-.docx-prog tr.is-sealed td{color:#77796f}
-.docx-prog tr.is-sealed td:last-child{color:#8f2a22;font-weight:600}
-/* 사료 먹칠 주해 */
-.docx-annot{list-style:none;margin:12px 0 0;padding:10px 12px;border:1px dashed #8f2a22;text-align:left}
-.docx-annot li{position:relative;padding-left:30px;font-size:15.5px;line-height:1.7;color:#1f201d}
-.docx-annot li::before{
-  content:attr(data-n);position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;
-  background:#b3261e;color:#fff;font-family:var(--font-mono);font-size:12px;line-height:20px;text-align:center;font-weight:700;
-}
-.docx-annot em{font-style:normal;color:#55574f;font-size:14px}
-/* 말소 — 문서에 검은 막대. 누르면 복원 */
-.docx-redact{
-  background:#0b0b0a;color:transparent;text-shadow:none;cursor:pointer;
-  padding:0 2px;border-radius:1px;user-select:none;
-  box-decoration-break:clone;-webkit-box-decoration-break:clone;
-  transition:background .2s;
-}
-.docx-redact:hover,.docx-redact:focus-visible{background:#2a0c0a;outline:1px solid #b3261e;outline-offset:1px}
-.docx-restored{
-  background:rgba(179,38,30,.10);box-shadow:inset 0 -2px 0 rgba(179,38,30,.75);
-  padding:0 2px;animation:docx-restore .6s ease-out;
-}
-@keyframes docx-restore{from{background:#0b0b0a;color:transparent}to{background:rgba(179,38,30,.10)}}
-.docx-imgbar{
-  position:absolute;background:#0b0b0a;cursor:pointer;
-  transition:opacity .45s, background .2s;
-}
-.docx-imgbar:hover{background:#2a0c0a;outline:1px solid #b3261e}
-.docx-imgbar.is-noted{outline:2px solid #b3261e;outline-offset:1px;cursor:default}
-.docx-imgbar.is-noted::after{
-  content:attr(data-n);position:absolute;right:-26px;top:50%;transform:translateY(-50%);
-  width:20px;height:20px;border-radius:50%;background:#b3261e;color:#fff;
-  font-family:var(--font-mono);font-size:12px;line-height:20px;text-align:center;font-weight:700;
-}
 /* ── 2026-10-28 모든 메인 노드 문서 연출 — 요약 계층·빈칸, 결락 도판, 사료, 연결, 연구원 기록 ── */
 .docx-desk{container-type:inline-size}
 .docx-head{grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr)}
@@ -4385,7 +4312,6 @@ html.lecture .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, 
     var A = window.DENDRO_AUDIO;
     if (e.target.closest('.rec-redact--1')) { say('V-RD-014'); if (A) A.sfx('redacted'); }
     else if (e.target.closest('.rec-redact--2')) { say('V-RD-015'); if (A) A.sfx('redacted'); }
-    else if (e.target.closest('.docx-imgbar:not(.is-noted)')) say('V-RD-015');   // CONDITORES 먹칠 — 소리는 정정 타건음
   }, true);
 })();
 </script>
@@ -11525,9 +11451,7 @@ window.TIMELINE_DB = {
     syncRatio: 0.88,
     fileRef: 'KR · 한국 원줄기 · 남북국 시대',
     // 문서 연출(스캔 문서) 적용 노드 — 탭: 지도·요약·상세·자료·탐구
-    //   (2026-12-07 사용자 결정으로 본문 왜곡 문장과 클릭 정정을 없앴다. 다른 위험 노드와 같은 증축 진행 중 보고만 둔다.)
-    //   왜곡은 지도·요약·상세에만 넣는다. 자료·탐구 탭은 대응요원 접속 시 봉인되었다가 모두 정정하면 열린다.
-    //   연구원 접속에서는 원본만 보이고 탭 5개가 모두 열려 있다.
+    //   (2026-12-07 사용자 결정으로 본문 왜곡 문장·클릭 정정·자료·탐구 봉인을 코드까지 없앴다. 다른 위험 노드와 같은 증축 진행 중 보고만 둔다.)
     docMode: true,
     docNo: 'KR-0698-BH',
     notes: {
@@ -65543,7 +65467,6 @@ const SyncIcon = {
 function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
   const [tab, setTab] = useStateSync('notes');
   const [mapFor, setMapFor] = useStateSync(null);
-  const [restored, setRestored] = useStateSync(() => new Set());   // 복원된 말소 구간 id
   const [phase, setPhase] = useStateSync('boot'); // boot → ready
   const scanRef = useRefSync(null);
   const mapTabRef = useRefSync(null);
@@ -65552,9 +65475,7 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
   useEffectSync(() => {
     if (!event) return;
     const dbx = window.TIMELINE_DB && window.TIMELINE_DB[event.id];
-    // 대응요원 접속으로 위험 노드를 열면 CONDITORES 보고서부터 보여 준다
-    setTab(dbx && dbx.lumina && event.risk && accessMode === 'response' && docCountRedactions(dbx) > 0 ? 'lumina' : (window.hasNotes(dbx) ? 'notes' : 'overview'));   // 요약이 비었으면 상세부터
-    setRestored(new Set());
+    setTab(window.hasNotes(dbx) ? 'notes' : 'overview');   // 요약이 비었으면 상세부터
     setMapFor(null);
     setPhase('boot');
     const t = setTimeout(() => setPhase('ready'), 900);
@@ -65575,17 +65496,6 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
 
   // ESC + backdrop close
   window.useEscLayer(!!event, onClose);   /* 소리는 onClose(closeSync)가 담당 */
-
-  // 봉인 해제(원본 복원) 순간 효과음 — 훅이므로 early return 앞에 둔다
-  const unlockedRef = useRefSync(false);
-  useEffectSync(() => {
-    if (!event) return;
-    const d = window.TIMELINE_DB && window.TIMELINE_DB[event.id];
-    if (!d || accessMode !== 'response' || !event.risk) return;
-    const open = restored.size > 0 && restored.size >= docCountRedactions(d);
-    if (open && !unlockedRef.current && window.DENDRO_AUDIO) { window.DENDRO_AUDIO.sfx('transition'); }
-    unlockedRef.current = open;
-  }, [restored.size, event && event.id]);
 
   if (!event) return null;
   const db = (window.TIMELINE_DB && window.TIMELINE_DB[event.id]) || null;
@@ -65612,25 +65522,11 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
   ];
   // 상기 작전 보고 — 대응요원 접속에서만 (2026-12-03 사용자 지시). 학생(연구원)이 낸 보고를 교사(평가관)가 등재한다
   if (accessMode !== 'response') TABS = TABS.filter(t => t.id !== 'research');
-  // 위험 노드 왜곡 — 대응요원 접속이고 기록에 {{원본|왜곡}}이 있을 때만
-  const distN = db ? docCountRedactions(db) : 0;
-  const redactOn = accessMode === 'response' && !!event.risk && distN > 0;
-  // 대응요원 · 위험 노드 — 모두 정정해야(원본 복원) 봉인된 자료·탐구 탭이 열린다
-  const unsealed = !redactOn || restored.size >= distN;
-  if (redactOn) {
-    TABS = TABS.filter(t => unsealed || DOC_SEALED.indexOf(t.id) < 0);
-    if (unsealed) TABS.forEach(t => { if (DOC_SEALED.indexOf(t.id) >= 0) t.unlock = true; });   // 막 열린 탭 — 글리치와 함께 나타난다
-    // 지도 왼쪽(맨 앞)에 CONDITORES 왜곡 위험 감지 보고서 탭 — 붉은색
-    if (db.lumina) TABS.unshift({ id: 'lumina', label: 'CONDITORES', ko: '왜곡 보고', icon: <SyncIcon.Doc/>, risk: true });
-  } else if (accessMode === 'response' && event.risk && db && db.lumina) {
-    // 2026-12-03 — 본문 왜곡이 없는 위험 노드: 증축 진행 중(서고 대조에서 감지)인 기록. 봉인 없이 왜곡 보고 탭만 연다
+  // 대응요원 · 위험 노드 — 지도 왼쪽(맨 앞)에 CONDITORES 왜곡 위험 감지 보고서 탭(붉은색).
+  //   본문 {{원본|왜곡}} 클릭 정정과 자료·탐구 봉인은 2026-12-07 사용자 결정으로 코드까지 없앴다
+  if (accessMode === 'response' && event.risk && db && db.lumina) {
     TABS.unshift({ id: 'lumina', label: 'CONDITORES', ko: '왜곡 보고', icon: <SyncIcon.Doc/>, risk: true });
   }
-  const restore = (id) => setRestored(prev => {
-    if (prev.has(id)) return prev;
-    if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('key');   /* 타자기 타건 — 원본 기록으로 정정 */
-    const n = new Set(prev); n.add(id); return n;
-  });
 
   const yearStr = window.eventYearText(event);
   const memId = window.eventCallNo(event);
@@ -65699,7 +65595,7 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
               key={t.id}
               role="tab"
               aria-selected={tab === t.id}
-              className={`sync-tab ${tab === t.id ? 'sync-tab--on' : ''} ${t.risk ? 'sync-tab--risk' : ''} ${t.unlock ? 'sync-tab--unlock' : ''}`}
+              className={`sync-tab ${tab === t.id ? 'sync-tab--on' : ''} ${t.risk ? 'sync-tab--risk' : ''}`}
               aria-haspopup={db && t.id === 'map' ? 'dialog' : undefined}
               ref={t.id === 'map' ? mapTabRef : undefined}
               onClick={() => { if (db && t.id === 'map') openMap(); else setTab(t.id); }}
@@ -65719,7 +65615,7 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
         {/* BODY */}
         <div className={`sync-body ${db ? 'sync-body--doc' : ''}`}>
           {!db && <NoDataView event={event}/>}
-          {db && <DocView tab={tab} db={db} event={event} redactOn={redactOn} restored={restored} onRestore={restore} onJumpTo={onJumpTo}/>}
+          {db && <DocView tab={tab} db={db} event={event} onJumpTo={onJumpTo}/>}
         </div>
 
         {/* FOOTER */}
@@ -65880,9 +65776,7 @@ function notesEm(item) {
 }
 // =================================================
 // DOC MODE — 스캔 문서 연출 (모든 메인 노드). 탭: 지도·요약·상세·자료·탐구·연결·연구원 기록 (+ 대응요원: CONDITORES 보고)
-//   문자열 속 {{원본|왜곡}} = CONDITORES가 바꿔 쓴 문장.
-//     연구원 접속 — 원본만 보인다.
-//     대응요원 접속 — 왜곡된 문장이 평범하게 섞여 보인다. 찾아 누르면 왜곡에 줄을 긋고 원본을 옆에 적는다(정정).
+//   본문 {{원본|왜곡}} 클릭 정정은 2026-12-07 사용자 결정으로 없앴다. 남은 표기가 있으면 docStrip으로 원본만 보인다.
 //   검은 막대 — CONDITORES의 접근 흔적. 문서를 열 때 훑고 지나가며, 사료 이미지에는 먹칠로 남는다.
 // =================================================
 const DOC_META = {
@@ -65918,35 +65812,15 @@ function entryRows(list) {
   list.forEach((a, i) => { const k = keyOf(a, i); if (!rows.some(r => r.k === k)) rows.push({ a, k, depth: 1 }); });
   return rows;
 }
-const DIST_RE = /(\{\{[^}]*\}\})/g;
 const docStrip = (str) => String(str || '').replace(/\{\{([^|}]*)\|[^}]*\}\}/g, '$1');
-const docDistCount = (x) => (JSON.stringify(x || '').match(/\{\{/g) || []).length;
-// 탭별 왜곡 수 — 정정 id 접두어와 짝을 이룬다
-// 지리 조사·요약·상세의 왜곡을 정정하면 봉인된 자료·탐구가 열린다
-const DOC_SEALED = ['artifacts', 'sources'];
-function docSections(db) {
-  return [
-    { tab: 'map',       no: '01', name: '지리 조사 기록', pre: ['map.'], n: docDistCount(db.map && db.map.notes) },
-    { tab: 'notes',     no: '02', name: '기록 요약',     pre: ['n.'],   n: docDistCount(db.notes) },
-    { tab: 'overview',  no: '03', name: '기록 상세 조사', pre: ['o.'],   n: docDistCount(db.overview) },
-  ];
-}
-function docCountRedactions(db) { return docSections(db).reduce((t, s) => t + s.n, 0); }
-function DocText({ text, id, ctx }) {
-  const str = String(text || '');
-  if (!ctx.redactOn) return <>{notesEm(docStrip(str))}</>;
-  const parts = str.split(DIST_RE);
-  let k = 0;
-  return <>{parts.map((part, i) => {
-    const m = part.match(/^\{\{([^|}]*)\|([^}]*)\}\}$/);
-    if (!m) return <React.Fragment key={i}>{notesEm(part)}</React.Fragment>;
-    const rid = `${id}.${k++}`;
-    if (ctx.restored.has(rid)) {
-      return <span key={i} className="docx-fixed" title="CONDITORES 왜곡 — 원본 기록으로 정정"><s>{m[2]}</s><ins>{m[1]}</ins></span>;
-    }
-    // 왜곡 문장 — 빨간 글씨. 누르면 원본으로 정정
-    return <span key={i} className="docx-dist" title="CONDITORES 왜곡 — 눌러서 원본으로 정정" onClick={(e) => { e.stopPropagation(); ctx.onRestore(rid); }}>{m[2]}</span>;
-  })}</>;
+// 왜곡 위험 감지 보고 — 진행 현황 표의 본문 문서
+const DOC_SECTIONS = [
+  { tab: 'map',      no: '01', name: '지리 조사 기록' },
+  { tab: 'notes',    no: '02', name: '기록 요약' },
+  { tab: 'overview', no: '03', name: '기록 상세 조사' },
+];
+function DocText({ text }) {   // id·ctx는 옛 호출 자리 — 쓰지 않는다
+  return <>{notesEm(docStrip(text))}</>;
 }
 // ████ → 접근 흔적 막대 (판독 불가)
 function DocBars({ text }) {
@@ -65954,7 +65828,7 @@ function DocBars({ text }) {
     ? <span key={i} className="docx-bar" title="[CONDITORES 접근 흔적] 판독 불가">{p}</span>
     : <React.Fragment key={i}>{p}</React.Fragment>)}</>;
 }
-function DocFigure({ src, alt, className = '', redact, ctx, idPrefix, style, onShape }) {
+function DocFigure({ src, alt, className = '', style, onShape }) {
   // onShape('land' | 'port') — 이미지 원본 비율을 알려 배치(아래/옆)를 정하게 한다
   const imgRef = useRefSync(null);
   const report = () => {
@@ -65967,38 +65841,16 @@ function DocFigure({ src, alt, className = '', redact, ctx, idPrefix, style, onS
       <img ref={imgRef} src={src} alt={alt} loading="eager" title="클릭하여 크게 보기" onLoad={report}
         onError={() => onShape && onShape('land')}
         onClick={() => window.__tmbLightbox && window.__tmbLightbox(src, alt)}/>
-      {/* 먹칠 — CONDITORES 접근 흔적. 제2종 말소라 걷히지 않는다. 누르면 원문을 주해로 단다 */}
-      {ctx.redactOn && Array.isArray(redact) && redact.map((r, i) => {
-        const rid = `${idPrefix}.${i}`;
-        const done = ctx.restored.has(rid);
-        return (
-          <span key={i} role="button" tabIndex={0} data-n={i + 1}
-            className={`docx-imgbar ${done ? 'is-noted' : ''}`}
-            style={{ left: r.x + '%', top: r.y + '%', width: r.w + '%', height: r.h + '%' }}
-            title={done ? `주해 ${i + 1} — 원문은 아래 주해 참조` : '[CONDITORES 먹칠] 걷히지 않는다 — 눌러서 원문을 주해로 단다'}
-            onClick={(e) => { e.stopPropagation(); ctx.onRestore(rid); }}
-            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ctx.onRestore(rid); } }}/>
-        );
-      })}
     </span>
   );
 }
 function DocPlate({ src, alt, redact, idPrefix, ctx, cap, children, className = '' }) {
   const [shape, setShape] = useStateSync(null);
-  const notes = ctx.redactOn && Array.isArray(redact)
-    ? redact.map((r, i) => ({ ...r, i })).filter(r => ctx.restored.has(`${idPrefix}.${r.i}`)) : [];
   return (
     <div className={`docx-plate docx-plate--${shape || 'land'} ${shape ? '' : 'is-measuring'} ${className}`}>
       <div className="docx-plate__fig">
         <DocFigure src={src} alt={alt} ctx={ctx} redact={redact} idPrefix={idPrefix} onShape={setShape}/>
         {cap && <div className="docx-cap">{cap}</div>}
-        {notes.length > 0 && (
-          <ol className="docx-annot">
-            {notes.map(r => (
-              <li key={r.i} data-n={r.i + 1}><b>{r.who}</b> 「{r.orig}」 <em>— {window.cleanCite(r.cite) ? window.cleanCite(r.cite) + ' · ' : ''}원본 사본 대조</em></li>
-            ))}
-          </ol>
-        )}
       </div>
       <div className="docx-plate__body">{children}</div>
     </div>
@@ -66013,43 +65865,14 @@ function DocVoid({ label = '도판', children }) {
     </div>
   );
 }
-function DocView({ tab, db, event, redactOn, restored, onRestore, onJumpTo }) {
-  // 정정 — 맞게 찾으면 알림 줄에 잠깐 결과를 띄운다
-  const [probe, setProbe] = useStateSync(null);
-  const probeT = useRefSync(0);
-  const flash = (kind) => { clearTimeout(probeT.current); setProbe(kind); probeT.current = setTimeout(() => setProbe(null), 1800); };
-  useEffectSync(() => () => clearTimeout(probeT.current), []);
-  const fix = (rid) => { if (!restored.has(rid)) flash(rid.startsWith('img.') ? 'noted' : 'fixed'); onRestore(rid); };
-  const ctx = { redactOn, restored, onRestore: fix };
-  // 틀린 곳을 누르면 — 원본과 일치
-  const onProbe = (e) => {
-    if (!redactOn || tab === 'lumina') return;
-    const t = e.target;
-    if (t.closest('.docx-dist, .docx-fixed, .docx-imgbar, img, button, iframe, a')) return;
-    if (t.closest('.docx-p, .docx-list li, .docx-olist li, .docx-terms dd, .docx-find td, .docx-vtl li, .docx-quote')) {
-      if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('click');
-      flash('clean');
-    }
-  };
+function DocView({ tab, db, event, onJumpTo }) {
+  const ctx = {};   // 옛 정정 상태 자리 — 하위 문서 부품에 그대로 넘긴다
   const pageRef = useRefSync(null);
   const meta = DOC_META[tab] || DOC_META.notes;
   const base = docBase(db, event);
   const docNo = `${base}-${meta.no}`;
-  const total = redactOn ? docCountRedactions(db) : 0;
-  const done = redactOn ? restored.size : 0;
-  const secs = docSections(db).map(sec => ({ ...sec, done: [...restored].filter(id => sec.pre.some(p => id.startsWith(p))).length }));
-  const allDone = redactOn && total > 0 && done >= total;
+  const secs = DOC_SECTIONS;
   const yearStr = window.eventYearText(event);
-  const mapNotes = Array.isArray(db.map?.notes) ? db.map.notes : [];
-  const mapCorrections = redactOn && secs[0].n > 0 && (
-    <section>
-      <h4 className="docx-h">지리 조사 정정</h4>
-      <ol className="docx-olist">
-        {mapNotes.map((text, i) => typeof text === 'string' && text.includes('{{') &&
-          <li key={i}><DocText text={text} id={`map.${i}`} ctx={ctx}/></li>)}
-      </ol>
-    </section>
-  );
 
   let body = null, tail = null;
   if (tab === 'lumina') {
@@ -66079,37 +65902,8 @@ function DocView({ tab, db, event, redactOn, restored, onRestore, onJumpTo }) {
                   </span>
                 </li>)}
           </ol>
-          <p className="docx-p docx-p--sm">위 문장은 원본에 없다. 저들은 기존의 왜곡 논리를 끌어와 원본 옆이 아니라 원본 위에 덧쓴다. {redactOn ? '지리 조사·요약·상세 기록에서 덧쓰인 문장은 빨간 글씨로 표시한다.' : '이 증축은 서고 대조에서 감지되었으며 아직 본문에 들어가지 않았다.'}</p>
+          <p className="docx-p docx-p--sm">위 문장은 원본에 없다. 저들은 기존의 왜곡 논리를 끌어와 원본 옆이 아니라 원본 위에 덧쓴다. 이 증축은 서고 대조에서 감지되었으며 아직 본문에 들어가지 않았다.</p>
         </section>}
-      {mapCorrections}
-      {redactOn ? <>
-      <h4 className="docx-h">영향 범위 · 정정 현황:</h4>
-      <table className="docx-find docx-prog"><tbody>
-        <tr><th>문서</th><th>왜곡</th><th>정정</th><th>상태</th></tr>
-        {secs.map(sec => (
-          <tr key={sec.tab} className={sec.n > 0 && sec.done >= sec.n ? 'is-done' : ''}>
-            <td>{base}-{sec.no} · {sec.name}</td>
-            <td>{sec.n}건</td>
-            <td>{sec.done}건</td>
-            <td>{sec.n === 0 ? '이상 없음' : sec.done >= sec.n ? '정정 완료' : '대조 필요'}</td>
-          </tr>
-        ))}
-        {[['04', '부속 자료철'], ['05', '사료 탐구 보고']].map(([no, name]) => (
-          <tr key={no} className={allDone ? 'is-done' : 'is-sealed'}>
-            <td>{base}-{no} · {name}</td>
-            <td>—</td>
-            <td>—</td>
-            <td>{allDone ? '제한 해제' : '열람 제한'}</td>
-          </tr>
-        ))}
-      </tbody></table>
-      <h4 className="docx-h">대응 지침:</h4>
-      <ol className="docx-olist">
-        <li>각 문서의 빨간 글씨는 덧쓰인 문장이다. 이 보고서의 「끌어온 논리」를 읽고, 그 문장이 원본의 무엇을 지우거나 바꾸려 했는지 다른 기록과 사료로 직접 대조한다.</li>
-        <li>빨간 글씨를 누르면 줄을 긋고 원본 기록을 옆에 적는다. 왜곡은 지우지 않는다 — 정정한 흔적을 남긴다.</li>
-        <li>지리 조사·요약·상세 기록의 덧쓰인 문장을 모두 정정하면 열람이 제한된 부속 자료철과 사료 탐구 보고가 열린다.</li>
-      </ol>
-      </> : <>
       <h4 className="docx-h">진행 현황:</h4>
       <table className="docx-find docx-prog"><tbody>
         <tr><th>문서</th><th>증축</th><th>상태</th></tr>
@@ -66134,7 +65928,6 @@ function DocView({ tab, db, event, redactOn, restored, onRestore, onJumpTo }) {
         <li>위의 문장과 「끌어온 논리」를 지리 조사·요약·상세 기록의 원본과 직접 대조하고, 그 문장이 원본의 어느 대목을 비틀려 했는지 근거를 찾는다.</li>
         <li>찾아낸 차이는 상기 작전 보고로 남긴다 — 덧쓰인 세계와 원본의 차이가 보고의 핵심이다.</li>
       </ol>
-      </>}
     </>;
   } else if (tab === 'notes') {
     // 요약 = 옛 정리. 항목은 문자열 또는 { t, sub:[...] } — 머리 항목 아래 세부 항목을 들여 단다. **강조**는 강의 모드 빈칸
@@ -66201,7 +65994,6 @@ function DocView({ tab, db, event, redactOn, restored, onRestore, onJumpTo }) {
           </ol>
         </section>}
       </div>
-      {!db.lumina && mapCorrections}
     </>;
     tail = `요약본은 문서 ${base}-02 참고.`;
   } else if (tab === 'artifacts') {
@@ -66341,16 +66133,7 @@ function DocView({ tab, db, event, redactOn, restored, onRestore, onJumpTo }) {
 
   return (
     <div className="docx-desk">
-      {redactOn && total > 0 && (
-        <div className={`docx-alert ${allDone ? 'is-done' : ''} ${probe === 'clean' ? 'is-clean' : ''} ${probe === 'fixed' || probe === 'noted' ? 'is-hit' : ''}`}>
-          {probe === 'clean' ? <>▸ 대조 결과 — 원본과 일치합니다. 이 문장에는 왜곡이 없습니다. <b>정정 {done} / {total}</b></>
-            : probe === 'fixed' ? <>▸ 왜곡 발견 — 줄을 긋고 원본 기록으로 정정했습니다. <b>정정 {done} / {total}</b></>
-            : probe === 'noted' ? <>▸ 먹칠 확인 — 걷을 수 없어 원문을 주해로 달았습니다. <b>정정 {done} / {total}</b></>
-            : allDone ? <>▸ 원본 복원 완료 — 왜곡 {total}건을 모두 바로잡았습니다. 봉인되어 있던 자료·탐구 문서가 열렸습니다.</>
-            : <>▲ CONDITORES 왜곡 감지 — 빨간 글씨가 왜곡된 기록입니다. 눌러서 원본으로 정정하십시오. <b>정정 {done} / {total}</b></>}
-        </div>
-      )}
-      <article className="docx-page" key={tab} ref={pageRef} onClick={onProbe}>
+      <article className="docx-page" key={tab} ref={pageRef}>
         <span className="docx-scan" aria-hidden="true"/>
         <header className="docx-meta">
           <span>국제기록보존기구 관리국 · 기록 보관소</span>
@@ -66368,9 +66151,6 @@ function DocView({ tab, db, event, redactOn, restored, onRestore, onJumpTo }) {
           </div>
           <div className="docx-head__mark">
             <IbaSeal kind="internal" color="#2b5e40" bg="#e8e5dc" className="docx-seal"/>
-            {redactOn && total > 0 && (
-              <div className={`docx-stamp ${allDone ? 'is-done' : ''}`}>{allDone ? '원본 복원' : '왜곡 감지'}<small>{allDone ? 'RESTORED' : 'CONDITORES'}</small></div>
-            )}
           </div>
         </div>
         {body}
