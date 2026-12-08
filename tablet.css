@@ -1,5 +1,4 @@
-/* 태블릿(가로·세로)·PC 공통 화면. 700px 미만 휴대전화용 별도 배치는 사용하지 않는다.
-   2026-11-30: 아이패드 세로(744~959px)까지 지원 범위를 넓혔다. */
+/* PC 공통 화면 보정. 2026-12-08 사용자 결정으로 아이패드 전용 배치·최적화는 모두 지웠다. */
 @media (min-width:700px) {
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .app.timeline-root{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;
@@ -88,21 +87,6 @@
   .app .main{flex:none;height:65vh;height:65dvh;min-height:320px}
 }
 
-/* 큰 터치 화면도 너비로 제외하지 않는다. 마우스를 연결해도 손가락 조작을 유지한다. */
-@media (min-width:700px) and (any-pointer:coarse) {
-  .trackbranch{height:176px}
-  .trackseg__cell{min-height:44px}
-  .topbar__actions{grid-template-columns:repeat(3,minmax(44px,1fr))}
-  .topbar__emblem,.topbar__volume__btn,.canvas__zoom button,.canvas__era,
-  .topbar__action,
-  .sync-close,.iba-about__close,.detail__close,.tl-mapmodal__close,.tmb-lightbox__close,
-  .subnav__search__clear,.sempop__x{min-width:44px;min-height:44px}
-  .sync-tab,.d2doc__tab,.iba-aud__tg,.btn-sync,.sync-annexbtn{min-height:44px}
-  .subnav__search input{font-size:16px;min-height:44px}
-  .subnav__search input::placeholder{font-size:12px;letter-spacing:0}   /* 입력은 16px(확대 방지), 안내 문구만 칸에 맞게 */
-  .portal-view .pt-code input{font-size:16px}
-  .detail{top:calc(var(--tl-head-bottom, 78px) + 14px)}   /* 44px 터치 단추로 머리줄이 높아진 기본값 */
-}
 
 /* 기록 열람 머리줄: 칸이 좁으면 덩어리째 다음 줄로 (글자 단위로 쪼개지지 않게) */
 .sync-head__crumb{flex-wrap:wrap;row-gap:2px}
@@ -117,85 +101,6 @@
 
 /* 관내 방송 문구: 한글 글자 높이가 줄 높이 1을 넘어 위아래가 잘리던 것 */
 .bcbox__t{line-height:1.5}
-
-/* ===== 아이패드 세로 (700~959px) — 2026-11-30 =====
-   상단바는 두 줄(기구명·접속 구분 / 정보·조작), 상단 패널은 지부 갈래도 한 줄 아래
-   접속자 상황판과 기록보관소 칸을 나란히 둔다. 페이지가 세로로 길어지면 문서 전체를 내린다. */
-@media (min-width:700px) and (max-width:959px) {
-  .app.timeline-root{height:auto;max-height:none;min-height:100vh;min-height:100dvh;overflow:visible}
-  .app .main{flex:1 0 auto;min-height:max(560px,64vh);min-height:max(560px,64dvh)}
-  .topbar{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}
-  .topbar__brand{grid-column:1;grid-row:1;padding:10px 14px;gap:10px;border-right:1.5px solid var(--amber)}
-  .topbar__brand-text{min-width:0}
-  .topbar__title{white-space:normal;overflow:visible;letter-spacing:.08em;line-height:1.4}
-  .topbar__sub{letter-spacing:0}
-  .topbar__sub>span{white-space:normal;overflow:visible}
-  .topbar__systabs{grid-column:2;grid-row:1;border-right:0}
-  .topbar__systabs .systab{width:104px;padding:8px 6px}
-  .topbar__meta{grid-column:1/-1;grid-row:2;display:flex;border-top:1px solid var(--line-2);letter-spacing:.06em}
-  .topbar__meta>span{flex:1 1 0;min-width:0;padding:8px 10px}
-  .topbar__meta>span:first-child{border-left:0}
-  .topbar__meta>span b,.topbar__meta>span>:last-child{letter-spacing:.04em}
-  .topbar__meta>.topbar__sync{flex:0 0 auto;min-width:124px}
-  .topbar__ctl{flex:0 0 auto;margin:6px 10px}
-  .subnav.subnav--tracks{grid-template-columns:minmax(0,1fr) 190px;gap:10px;padding:10px 12px}
-  .subnav__leftcol{grid-column:1/-1;grid-row:1}
-  .subnav__operator{grid-column:1;grid-row:2;min-width:0}
-  .subnav__rightcol{grid-column:2;grid-row:2}
-  .trackseg{min-width:0}
-  .op-face{display:none}
-  .op-sect{padding:6px}
-  .op-data{flex:1 1 0;min-width:0}
-  .op-stab{flex:1 1 0;min-width:0}
-  .op-row{gap:4px;letter-spacing:0}
-  .op-row .k{min-width:0}
-  .op-row .v{white-space:normal;overflow-wrap:anywhere}
-  .op-mrow{gap:4px}
-  .op-mrow .k{min-width:64px;letter-spacing:0}
-  .subnav__sidemeta{padding:6px}
-  .subnav__sidemeta-row{gap:4px;letter-spacing:0}
-  .canvas__header{flex-wrap:wrap;gap:8px;padding:8px 12px}
-  .canvas__pos{letter-spacing:0;white-space:normal}
-  /* 강의 모드(1.4배): 접속자 상황판이 숨으면 기록보관소 칸이 한 줄을 쓰고, 영문 지부명은 감춘다 */
-  html.lecture .subnav__rightcol{grid-column:1/-1;flex-direction:row}
-  html.lecture .subnav__rightcol>*{flex:1 1 0;min-width:0}
-  html.lecture .trackseg__en{display:none}
-  .canvas__pos{flex:1 1 200px;min-width:180px}
-  .canvas__risk{order:9;flex:1 1 100%;margin:0;justify-content:flex-start;flex-wrap:wrap;white-space:normal}   /* 대응요원 경고는 머리줄 둘째 줄 */
-  .canvas__risk>*{white-space:nowrap}
-  .footer{flex-wrap:wrap;row-gap:4px;letter-spacing:.06em;padding:6px 12px}
-  .sync-head{gap:12px;padding:14px 16px}
-  /* 기록 열람 창 아래 띠: 방송 문장은 한 줄 고정이므로 양옆 표시 아래 둘째 줄을 통째로 쓴다 */
-  .sync-foot{flex-wrap:wrap;row-gap:4px;column-gap:12px;padding:8px 16px;letter-spacing:.08em}
-  .sync-foot>.vline,.sync-foot>.sync-foot__mid{order:3;flex:1 1 100%;min-width:0}
-  .footer>.vline{order:3;flex:1 1 100%;min-width:0}
-  .docx-page{padding:24px}
-  .d2doc__pane{padding:12px;container-type:inline-size}   /* 문서 머리(번호·제목·인장)를 문서 폭 기준으로 두 줄 배치 */
-  .d2doc__body{grid-template-columns:150px minmax(0,1fr)}
-  .d2-paper{padding:22px 18px}
-  .d2doc__head,.d2doc__foot{letter-spacing:.04em;gap:8px}
-  /* 접속 확인(랜딩) 화면 — 글자 단위로 쪼개지지 않게 덩어리째 줄바꿈하고 자간을 줄인다 */
-  .landing-view .lv-center{padding:32px 24px;gap:18px}
-  .landing-view .lv-kicker{flex-wrap:wrap;justify-content:center;row-gap:4px;gap:10px;letter-spacing:.14em;max-width:100%}
-  .landing-view .lv-kicker>*{white-space:nowrap;letter-spacing:.14em}
-  .landing-view .lv-alertrow{gap:20px}
-  .landing-view .lv-tri{width:56px;height:56px}
-  .landing-view .lv-title{font-size:44px;letter-spacing:.06em;white-space:nowrap}
-  .landing-view .lv-sub{font-size:15px;letter-spacing:.2em;word-break:keep-all}
-  .landing-view .lv-checks{letter-spacing:.16em}
-  .landing-view .lv-routes{letter-spacing:.14em}
-  .landing-view .lv-observed{flex-wrap:wrap;justify-content:center;row-gap:4px;gap:10px;letter-spacing:.1em;max-width:calc(100% - 48px)}
-  .landing-view .lv-observed>*{white-space:nowrap}
-  /* 맹세 화면 말풍선 머리줄 */
-  .briefing-view .bf-bubble-head{flex-wrap:wrap;row-gap:2px;letter-spacing:.08em}
-  .briefing-view .bf-bubble-head>span{white-space:nowrap}
-}
-
-/* 좁은 문서(아이패드 세로): ‘취급 주의’ 도장이 왼쪽 ‘관리국 총람’ 글자 위로 넘어가지 않게 */
-@container (max-width:700px) {
-  .docx-head__mark{width:210px}
-  .docx-page .docx-stamp{right:56px}
-}
 
 /* 강의 모드 표시(‘화면 확대 · 1.4배’)가 아래 띠 가운데 방송 문장 위에 겹치지 않게
    — 1800px 미만은 띠 왼쪽 표시가 숨으므로 표시를 왼쪽 끝으로 옮기고 방송 문장은 그 오른쪽에서 시작 */
@@ -230,52 +135,3 @@
   .landing-view .lv-trunk-deco{display:none}
 }
 
-/* ===== 아이패드(터치가 주 입력인 화면) — 2026-12-02 =====
-   상단 패널(지부 갈래도·관내 방송·접속자 상황판·기록보관소·검색)을 빼고, 상단바·머리줄·아래 띠도 한 줄로 줄여
-   그 높이를 모두 기록줄기에 준다. 페이지는 화면 높이에 고정 — 가로·세로 모두 문서 전체를 내리지 않는다.
-   (pointer:coarse = 주 입력이 손가락. 마우스를 쓰는 PC·터치 노트북은 해당하지 않는다) */
-@media (min-width:700px) and (pointer:coarse) {
-  .subnav.subnav--tracks{display:none}
-  .tl-viewport{touch-action:pinch-zoom}   /* 한 손가락 이동은 모두 기록줄기 끌기로 — 브라우저가 세로 이동으로 가로채 끌기가 끊기지 않게 */
-  .tl-inner{text-shadow:none}   /* 본문 전체에 물려받는 1px 옅은 빛 번짐 — 새로 드러나는 노드 이름표 천여 개를 그릴 때마다 부담. 각자 정한 강조 빛은 그대로 */
-  body{background-attachment:scroll}   /* 페이지가 고정이라 겉모습 같음 */
-  .app.timeline-root{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;min-height:0;overflow:hidden}
-  .app .main{flex:1 1 auto;min-height:0;padding:6px 8px;gap:6px}
-  /* 상단바 한 줄: 휘장·IBA·기구명 / 접속 구분 / DISTORTION·조작·음량 */
-  .topbar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto;min-height:0}
-  .topbar__brand{grid-column:1;grid-row:1;padding:4px 12px;gap:10px;border-right:1.5px solid var(--amber)}
-  .topbar__emblem svg{width:44px;height:44px}
-  .topbar__mark{font-size:20px;padding:5px 8px 4px}
-  .topbar__brand-text{min-width:0}
-  .topbar__title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.08em}
-  .topbar__sub{display:none}
-  .topbar__systabs{grid-column:2;grid-row:1;border-right:1.5px solid var(--amber)}
-  .topbar__systabs .systab{width:auto;min-width:92px;padding:4px 10px;gap:1px}
-  .systab__k{display:none}
-  .topbar__meta{grid-column:3;grid-row:1;display:flex;align-items:stretch;border-top:0;letter-spacing:.06em}
-  .topbar__meta>span:not(.topbar__sync){display:none}          /* BUREAU · CASE NO. · STAMP */
-  .topbar__meta>.topbar__sync{flex:0 0 auto;min-width:0;padding:4px 10px;border-left:0;justify-content:center}
-  .topbar__ctl,.topbar__sync+.topbar__ctl{flex-direction:row;align-items:center;gap:6px;margin:0 8px}
-  .topbar__actions{grid-template-columns:repeat(3,44px)}
-  .topbar__volume{align-self:center;min-height:44px}
-  /* 기록줄기 머리줄 */
-  .canvas__header{padding:2px 10px;min-height:0;gap:8px}
-  .canvas__title-x{display:none}
-  /* 아래 띠: 좌우 상태 표시를 빼고 방송 문장만 */
-  .footer{min-height:0;padding:4px 12px;justify-content:center}
-  .footer .l,.footer .r{display:none}
-  .footer>.vline{flex:1 1 auto;margin:0;order:0}
-  /* 2026-12-07 아이패드 버벅임 — 그리기 부담이 큰 효과 두 가지를 손가락 화면에서만 가볍게 바꾼다(PC는 그대로).
-     1) 기록줄기 줄기선·갈래선의 SVG 빛 번짐(feGaussianBlur): 아이패드 브라우저(WebKit)는 SVG 필터를 CPU로 그리고,
-        기록줄기를 밀어 새 칸이 드러날 때마다 다시 그린다. 선 자체는 그대로 두고 번짐만 뺀다. */
-  .tl-inner [filter]{filter:none}
-  /* 2) 위험 노드 맥박: box-shadow를 매 프레임 바꾸면 움직이는 층 전체를 계속 다시 칠한다.
-        빛은 고정해 두고, 겹친 빛 고리(::after)의 투명도만 바꿔 같은 맥박을 낸다(합성만 하면 된다). */
-  .tl-node.is-risk,
-  .tl-node.tl-node--turn.is-risk,
-  .tl-node.is-sync.is-risk{animation:none !important;box-shadow:0 0 8px var(--red-glow),0 0 18px var(--red-glow) !important}
-  .tl-node.is-risk::after{content:'';position:absolute;inset:-2px;pointer-events:none;
-    box-shadow:0 0 16px var(--red),0 0 36px var(--red-glow);opacity:0;will-change:opacity;
-    animation:tl-risk-glow 1.6s ease-in-out infinite}
-}
-@keyframes tl-risk-glow{0%,100%{opacity:0}50%{opacity:1}}

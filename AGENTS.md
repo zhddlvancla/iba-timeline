@@ -20,7 +20,7 @@ Claude Code는 저장소 루트의 `CLAUDE.md`를 통해 이 안내서를 읽는
 | 파일 | 내용 |
 |---|---|
 | `index.html` | 앱 전체(약 3.5만 줄). CSS, 대사·세계관 문서, `<script type="text/babel">` React 18 UMD + Babel standalone(CDN), **TIMELINE_DATA·TIMELINE_DB 사본**까지 모두 들어 있다. 빌드 단계 없음 |
-| `tablet.css` | 태블릿 가로 화면과 PC의 공통 배치, 터치·내부 스크롤·안전 여백 |
+| `tablet.css` | PC 공통 화면 보정(2026-12-08 아이패드 전용 배치·최적화 삭제) |
 | `globe.js`, `globe.css`, `iba-globe-records.js` | 시대별 지구본 표시와 기록 연결. 지도 창은 `index.html`의 `IbaGlobeDialog`, 경계 데이터·한글 이름·고지는 `assets/geography/`에 있다 |
 | `timeline-content.js` | 데이터 전용 파일. `window.TIMELINE_DATA`(노드 목록)와 `window.TIMELINE_DB`(노드별 기록). 맨 위 주석에 스키마가 있다 |
 | `audio-engine.js` | `window.DENDRO_AUDIO`. Web Audio로 효과음·앰비언트·배경음악을 합성한다(음원 파일 없음) |

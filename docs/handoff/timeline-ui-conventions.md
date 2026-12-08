@@ -52,6 +52,7 @@ Related: [timeline-labels-always-visible](timeline-labels-always-visible.md)
 - **Record tabs:** `.sync-tabs` is a container (`container-type`).
   - Labels never wrap.
   - Below 1160px the `FILE_REF` word is hidden; below 1090px (lecture mode at 1280) the English labels are hidden.
+- **2026-12-08 사용자 결정: 아이패드 전용 배치(세로 700~959px, 손가락 입력 `pointer:coarse` 블록, 터치 44px 단추, 화면 밖 컬링)를 모두 지웠다. 아이패드 검토·최적화는 하지 않는다. 아래 아이패드 관련 항목은 과거 기록이다.**
 - **태블릿 가로·PC 공통 화면 (2026-11-05 사용자 재지시, 2026-11-30 세로까지 확대):** 휴대전화 전용 배치를 제거했다. `mobile.css`, 접속 정보 접기 버튼, 휴대전화용 맹세 건너뛰기 버튼과 안내 줄을 사용하지 않는다.
   - `tablet.css`는 960px 이상 화면에서 PC의 상단바·지부 갈래도·접속자 상황판·검색·기록 7개 탭·총람 왼쪽 목차를 유지한다. 960–1279px 구간은 같은 세 칸 구성을 두고 간격만 줄인다. 태블릿은 가로 모드로 사용한다.
   - 일반 열람에서는 `tl-tight`로 상단 조작부를 숨기지 않는다. 기록줄기에 내부 세로 스크롤을 두어 네 줄기와 모든 이름표에 접근한다. 강의 모드의 패널 접기는 유지한다.
