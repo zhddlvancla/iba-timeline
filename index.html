@@ -835,6 +835,15 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
   font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;padding:0 12px}
 .mnemo__send:hover,.mnemo__send:focus-visible{background:var(--amber);color:var(--bg);outline:none}
 .mnemo__foot{flex:none;padding:0 12px 8px;font-size:12px;color:var(--amber-dim)}
+.mnemo{transition:opacity .2s ease}
+.mnemo.is-dim{opacity:.22;cursor:pointer}
+.mnemo.is-dim:hover{opacity:.5}
+.mnemo.is-dim *{pointer-events:none}
+.mnemo__hbtns{display:inline-flex;align-items:center;gap:10px}
+.mnemo__clr{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em}
+.mnemo__msg .mnemo__txt + .mnemo__txt{margin-top:4px}
+.mnemo__caret{display:inline-block;width:.55em;height:1em;margin-left:2px;vertical-align:-2px;background:var(--amber);animation:pt-alog-dot 1s steps(1) infinite}
+
 
 /* ============================================================
    CANVAS  —  timeline panel (left)
@@ -4044,10 +4053,15 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
   }
   window.IBA_ZOOM = flag('zoom', 'iba:zoom', function (on) { if (on) fitZoom(); else root.style.removeProperty('--lz'); });
   window.addEventListener('resize', function () { if (root.classList.contains('zoom')) fitZoom(); });
-  window.IBA_LECTURE = flag('lecture', 'iba:lecture', function () {
+  /* 강의 모드는 글씨도 키운다(예전 강의 모드와 같이 화면 확대를 함께 켠다). 강의 모드가 켠 확대만 끌 때 함께 끈다 */
+  var zoomByLecture = false;
+  window.IBA_LECTURE = flag('lecture', 'iba:lecture', function (on) {
     // 강의 모드를 바꿀 때마다 요약 빈칸을 다시 가린다
     document.querySelectorAll('b.cloze.is-open').forEach(function (b) { b.classList.remove('is-open'); });
+    if (on) { if (!window.IBA_ZOOM.on()) { zoomByLecture = true; window.IBA_ZOOM.set(true); } }
+    else if (zoomByLecture) { zoomByLecture = false; window.IBA_ZOOM.set(false); }
   });
+  window.addEventListener('iba:zoom', function (e) { if (!e.detail.on) zoomByLecture = false; });
 })();
 /* VESTIGIA 문형 (DENDRO P4-1) — mnemosyne_lines.csv 126행의 화면 문구. 문안은 고치지 않는다.
    목록에 없는 상황에는 문장을 새로 만들지 않는다(없는 id는 V-ER-001). [n] 슬롯은 화면에 숫자를 넣는다.
@@ -64168,19 +64182,146 @@ function SemanticPop({ sem, st, onPick, onClose }) {
 
 /* 므네모시네 대조 창 — 검색창을 누르면 뜬다. 문장을 짓지 않고 기록줄기 기록·총람의 문장을 그대로 돌려준다(mnemosyne-chat.js) */
 const MNEMO_EXAMPLES = ['갑신정변의 결과', '므네모시네는 무엇인가', '제0열람실'];
+/* 대화 기록 — 웹사이트(탭)를 닫기 전까지 남긴다(2026-12-09 사용자 결정). 창을 닫거나 새로고침해도 이어진다 */
+const MNEMO_KEY = 'iba.mnemo.log';
+const mnemoLoad = () => { try { const v = JSON.parse(sessionStorage.getItem(MNEMO_KEY) || '[]'); return Array.isArray(v) ? v.map(m => ({ ...m, done: true })) : []; } catch (e) { return []; } };
+const mnemoSave = (log) => { try { sessionStorage.setItem(MNEMO_KEY, JSON.stringify(log.map(m => (m.sem && m.sem.status === 'run' ? { ...m, sem: null } : m)))); } catch (e) {} };
+
+/* 므네모시네 말투 — 찾은 기록을 소개하는 이음말만 붙인다. 기록 문장 자체는 원문 그대로다 */
+const mnemoPick = (q, arr) => { let h = 0; for (let i = 0; i < q.length; i++) h = (h * 31 + q.charCodeAt(i)) >>> 0; return arr[h % arr.length]; };
+function mnemoScript(m) {
+  const q = m.q || '', G = (m.res && m.res.groups) || [];
+  const canonParts = (g) => { const p = g.title.split(' › '); return { ch: p[0], sec: p.length > 1 ? p[p.length - 1] : '' }; };
+  if (!G.length) return [
+    { say: window.VESTIGIA.text('V-ER-001') },
+    { say: mnemoPick(q, ['기록에 남아 있는 이름이나 사건으로 다시 청구하십시오.', '기록에 없는 것은 말하지 않습니다. 청구어를 바꾸어 주십시오.']) }
+  ];
+  const out = [];
+  G.forEach((g, k) => {
+    let lead;
+    if (g.kind === 'node') {
+      lead = k === 0
+        ? mnemoPick(q, [`「${g.title}」 기록을 조회했습니다. 해당 항목을 원문대로 전합니다.`, `「${g.title}」 항목이 있습니다. 적힌 그대로 읽겠습니다.`, `청구하신 내용은 「${g.title}」 기록에 있습니다.`])
+        : `관련 기록이 하나 더 있습니다. 「${g.title}」입니다.`;
+    } else {
+      const c = canonParts(g);
+      lead = k === 0
+        ? `관리국 총람 ${c.ch}${c.sec ? ` 「${c.sec}」 항` : ''}에 다음과 같이 적혀 있습니다.`
+        : `총람의 다른 곳에도 적혀 있습니다. ${c.ch}${c.sec ? ` 「${c.sec}」 항` : ''}입니다.`;
+    }
+    out.push({ say: lead });
+    out.push({ group: g, k });
+  });
+  out.push({ say: mnemoPick(q + '!', ['기록에 있는 것은 여기까지입니다.', '이상이 남아 있는 기록입니다. 그 밖의 것은 말하지 않습니다.', '조회를 마칩니다. 더 필요한 것이 있으면 다시 청구하십시오.']) });
+  return out;
+}
+const mnemoLen = (sc) => sc.reduce((n, it) => n + (it.say ? it.say.length : it.group.lines.reduce((a, t) => a + t.replace(/\*\*/g, '').length, 0)), 0);
+
+/* 한 답변 — typing이면 글자를 차례로 친다. 누르면 끝까지 한 번에 */
+function MnemoAnswer({ m, typing, onDone, onTick, onPick, openCanon, runSem, semSt, evs }) {
+  const sc = useMemo(() => mnemoScript(m), [m.q, m.res]);
+  const total = useMemo(() => mnemoLen(sc), [sc]);
+  const [n, setN] = useState(typing ? 0 : Infinity);
+  useEffect(() => {
+    if (!typing) return;
+    let cur = 0, last = 0;
+    const id = setInterval(() => {
+      cur = Math.min(total, cur + 3);
+      setN(cur);
+      if (cur - last >= 12) { last = cur; if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('key'); }
+      onTick && onTick();
+      if (cur >= total) { clearInterval(id); setN(Infinity); onDone && onDone(); }
+    }, 16);
+    return () => clearInterval(id);
+  }, [typing]);
+  const finish = () => { if (n < total) { setN(Infinity); onDone && onDone(); } };
+  let left = n;
+  const cut = (t) => { const v = t.slice(0, Math.max(0, left)); left -= t.length; return v; };
+  const all = n >= total;
+  return (
+    <div className="mnemo__msg" onClick={finish}>
+      <div className="mnemo__who">▸ MNEMOSYNE</div>
+      {sc.map((it, i) => {
+        if (left <= 0) return null;
+        if (it.say) { const full = left >= it.say.length; const v = cut(it.say); return <div key={i} className="mnemo__txt">{v}{!full && <i className="mnemo__caret"/>}</div>; }
+        const g = it.group;
+        const lines = [];
+        let lineDone = true;
+        for (let j = 0; j < g.lines.length && left > 0; j++) {
+          const p = g.lines[j].replace(/\*\*/g, '');
+          const full = left >= p.length;
+          const v = cut(p);
+          lineDone = full;
+          lines.push(<li key={j}>{full ? notesEm(g.lines[j]) : <>{v}<i className="mnemo__caret"/></>}</li>);
+        }
+        const groupDone = lines.length === g.lines.length && lineDone;
+        return (
+          <div key={i} className={`mnemo__grp ${g.kind === 'canon' ? 'mnemo__grp--canon' : ''}`}>
+            <div className="mnemo__gh"><span className="mnemo__gt">{g.title}</span><span className="mnemo__gm">{g.meta}</span></div>
+            <ul className="mnemo__lines">{lines}</ul>
+            {groupDone && (g.kind === 'node'
+              ? <button className="mnemo__go" onClick={(e) => { e.stopPropagation(); onPick(g.id); }}>▸ 노드로 이동</button>
+              : <button className="mnemo__go" onClick={(e) => { e.stopPropagation(); openCanon(g.tab); }}>▸ 총람 제{g.tab}장 열기</button>)}
+          </div>
+        );
+      })}
+      {all && !m.sem && window.IBA_SEMANTIC && (
+        <button className="mnemo__go" style={{ marginTop: 8 }} onClick={(e) => { e.stopPropagation(); runSem(); }}>▸ 뜻이 가까운 기록 대조</button>
+      )}
+      {m.sem && m.sem.status === 'run' && (() => { const dl = semSt.state !== 'ready' && semSt.progress < 0.999; return (
+        <div className="sempop__wait">
+          <div className="sempop__wait-t">
+            {dl ? <>색인 모듈 반입 중 · {Math.round(semSt.progress * 100)}%</> : '연관 기록 대조 중'}
+            <span className="sempop__dots" aria-hidden="true"><i/><i/><i/></span>
+          </div>
+          {dl && <div className="sempop__bar"><i style={{ width: `${Math.round(semSt.progress * 100)}%` }}/></div>}
+          {dl && <div className="sempop__note">최초 1회 · 약 118MB · 이후 단말에 보관</div>}
+        </div>); })()}
+      {m.sem && m.sem.status === 'error' && <div className="sempop__empty is-bad">외부 통신망에 연결할 수 없습니다. 색인 모듈을 받지 못했습니다.</div>}
+      {m.sem && m.sem.status === 'done' && !m.sem.rows.length && <div className="sempop__empty">연관 기록 없음</div>}
+      {m.sem && m.sem.status === 'done' && m.sem.rows.length > 0 && (
+        <ul className="mnemo__rel">
+          {m.sem.rows.map(r => {
+            const e = evs.find(x => x.id === r.id); if (!e) return null;
+            return (
+              <li key={r.id}>
+                <button className="sempop__row" onClick={(ev) => { ev.stopPropagation(); onPick(r.id); }}>
+                  <span className="sempop__meta">{TRACK_RO[e.track] || ''} · {window.eventYearText(e)}</span>
+                  <span className="sempop__label">{e.label}</span>
+                  <span className="sempop__lv" aria-label={`연관도 ${r.level}/5`}>
+                    {[1, 2, 3, 4, 5].map(k => <i key={k} className={k <= r.level ? 'on' : ''}/>)}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function MnemoChat({ onClose, onPick }) {
-  const [log, setLog] = useState([]);   // { who:'me'|'mn', q?, res?, sem? }
+  const [log, setLog] = useState(mnemoLoad);   // { who:'me'|'mn', q, res?, sem?, done? }
   const [text, setText] = useState('');
+  const [dim, setDim] = useState(false);       // 다른 창을 띄우면 뒤로 흐려지고, 다시 누르면 돌아온다
   const [semSt, setSemSt] = useState(() => ({ state: window.IBA_SEMANTIC ? window.IBA_SEMANTIC.state : 'error', progress: 0 }));
-  const inRef = useRef(null), logRef = useRef(null);
+  const inRef = useRef(null), logRef = useRef(null), boxRef = useRef(null);
   window.useEscLayer(true, onClose);
+  useEffect(() => { mnemoSave(log); }, [log]);
   useEffect(() => { const t = setTimeout(() => inRef.current && inRef.current.focus(), 30); return () => clearTimeout(t); }, []);
   useEffect(() => {
     const h = (e) => setSemSt(e.detail);
     window.addEventListener('iba:semantic', h);
     return () => window.removeEventListener('iba:semantic', h);
   }, []);
-  useEffect(() => { if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight; }, [log]);
+  useEffect(() => {
+    const h = (e) => setDim(!(boxRef.current && boxRef.current.contains(e.target)));
+    document.addEventListener('pointerdown', h, true);
+    return () => document.removeEventListener('pointerdown', h, true);
+  }, []);
+  const toBottom = () => { if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight; };
+  useEffect(toBottom, [log.length]);
 
   const ask = (q) => {
     q = (q || '').trim();
@@ -64188,10 +64329,10 @@ function MnemoChat({ onClose, onPick }) {
     if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('key');
     let res = { groups: [] };
     try { res = window.IBA_MNEMO ? window.IBA_MNEMO.ask(q) : res; } catch (e) { console.error(e); }
-    setLog(l => [...l, { who: 'me', q }, { who: 'mn', q, res, sem: null }]);
+    setLog(l => [...l.map(m => ({ ...m, done: true })), { who: 'me', q }, { who: 'mn', q, res, sem: null, done: false }]);
     setText('');
-    if (window.DENDRO_AUDIO && window.DENDRO_AUDIO.typing) window.DENDRO_AUDIO.typing();
   };
+  const markDone = (i) => setLog(l => l.map((m, j) => (j === i ? { ...m, done: true } : m)));
   /* 뜻이 가까운 기록 — 문장 모델(semantic-search.js). 처음 한 번 약 118MB를 받으므로 누를 때만 */
   const runSem = (i) => {
     const q = log[i].q;
@@ -64203,18 +64344,24 @@ function MnemoChat({ onClose, onPick }) {
       () => { put({ status: 'error', rows: [] }); window.VESTIGIA.say('V-ER-009'); }
     );
   };
+  const pick = (id) => { setDim(true); onPick(id); };
   const openCanon = (tab) => {
     if (document.documentElement.classList.contains('lecture')) { window.VESTIGIA.say('V-ER-002'); return; }
+    setDim(true);
     window.dispatchEvent(new CustomEvent('iba:canon', { detail: { tab } }));
   };
+  const clearLog = () => { setLog([]); };
   const evs = TIMELINE_DATA.events;
-  const dl = semSt.state !== 'ready' && semSt.progress < 0.999;
 
   return (
-    <div className="mnemo" role="dialog" aria-label="므네모시네 대조" onPointerDown={(e) => e.stopPropagation()}>
+    <div ref={boxRef} className={`mnemo ${dim ? 'is-dim' : ''}`} role="dialog" aria-label="므네모시네 대조"
+         title={dim ? '누르면 대조 창이 돌아옵니다' : undefined}>
       <div className="mnemo__head">
         <span><b>▸ MNEMOSYNE</b> · 기록 대조</span>
-        <button className="mnemo__x" onClick={onClose} aria-label="닫기" title="닫기 (Esc)">✕</button>
+        <span className="mnemo__hbtns">
+          {log.length > 0 && <button className="mnemo__x mnemo__clr" onClick={clearLog} title="대화 기록 지우기">기록 지움</button>}
+          <button className="mnemo__x" onClick={onClose} aria-label="닫기" title="닫기 (Esc) · 대화는 남는다">✕</button>
+        </span>
       </div>
       <div className="mnemo__log" ref={logRef} aria-live="polite">
         <div className="mnemo__msg">
@@ -64226,58 +64373,8 @@ function MnemoChat({ onClose, onPick }) {
         {log.map((m, i) => m.who === 'me' ? (
           <div key={i} className="mnemo__msg mnemo__msg--me"><div className="mnemo__txt">{m.q}</div></div>
         ) : (
-          <div key={i} className="mnemo__msg">
-            <div className="mnemo__who">▸ MNEMOSYNE</div>
-            {m.res.groups.length ? (
-              <>
-                <div className="mnemo__dim">{window.VESTIGIA.text('V-RD-006', m.res.groups.length)}</div>
-                {m.res.groups.map((g, k) => (
-                  <div key={k} className={`mnemo__grp ${g.kind === 'canon' ? 'mnemo__grp--canon' : ''}`}>
-                    <div className="mnemo__gh"><span className="mnemo__gt">{g.title}</span><span className="mnemo__gm">{g.meta}</span></div>
-                    <ul className="mnemo__lines">{g.lines.map((t, j) => <li key={j}>{notesEm(t)}</li>)}</ul>
-                    {g.kind === 'node'
-                      ? <button className="mnemo__go" onClick={() => onPick(g.id)}>▸ 노드로 이동</button>
-                      : <button className="mnemo__go" onClick={() => openCanon(g.tab)}>▸ 총람 제{g.tab}장 열기</button>}
-                  </div>
-                ))}
-              </>
-            ) : (
-              <div className="mnemo__txt">{window.VESTIGIA.text('V-ER-001')}</div>
-            )}
-            {!m.sem && window.IBA_SEMANTIC && (
-              <button className="mnemo__go" style={{ marginTop: 8 }} onClick={() => runSem(i)}>▸ 뜻이 가까운 기록 대조</button>
-            )}
-            {m.sem && m.sem.status === 'run' && (
-              <div className="sempop__wait">
-                <div className="sempop__wait-t">
-                  {dl ? <>색인 모듈 반입 중 · {Math.round(semSt.progress * 100)}%</> : '연관 기록 대조 중'}
-                  <span className="sempop__dots" aria-hidden="true"><i/><i/><i/></span>
-                </div>
-                {dl && <div className="sempop__bar"><i style={{ width: `${Math.round(semSt.progress * 100)}%` }}/></div>}
-                {dl && <div className="sempop__note">최초 1회 · 약 118MB · 이후 단말에 보관</div>}
-              </div>
-            )}
-            {m.sem && m.sem.status === 'error' && <div className="sempop__empty is-bad">외부 통신망에 연결할 수 없습니다. 색인 모듈을 받지 못했습니다.</div>}
-            {m.sem && m.sem.status === 'done' && !m.sem.rows.length && <div className="sempop__empty">연관 기록 없음</div>}
-            {m.sem && m.sem.status === 'done' && m.sem.rows.length > 0 && (
-              <ul className="mnemo__rel">
-                {m.sem.rows.map(r => {
-                  const e = evs.find(x => x.id === r.id); if (!e) return null;
-                  return (
-                    <li key={r.id}>
-                      <button className="sempop__row" onClick={() => onPick(r.id)}>
-                        <span className="sempop__meta">{TRACK_RO[e.track] || ''} · {window.eventYearText(e)}</span>
-                        <span className="sempop__label">{e.label}</span>
-                        <span className="sempop__lv" aria-label={`연관도 ${r.level}/5`}>
-                          {[1, 2, 3, 4, 5].map(n => <i key={n} className={n <= r.level ? 'on' : ''}/>)}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </div>
+          <MnemoAnswer key={i} m={m} typing={!m.done} onDone={() => markDone(i)} onTick={toBottom}
+                       onPick={pick} openCanon={openCanon} runSem={() => runSem(i)} semSt={semSt} evs={evs}/>
         ))}
       </div>
       <form className="mnemo__form" onSubmit={(e) => { e.preventDefault(); ask(text); }}>
