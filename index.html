@@ -244,6 +244,11 @@ a{color:inherit;text-decoration:none}
   background:rgba(47,174,94,.06);
 }
 .topbar__mark span{color:var(--amber-2)}
+button.topbar__mark{cursor:pointer;font-family:var(--font-display);font-size:28px;line-height:1}
+button.topbar__mark:hover{background:rgba(47,174,94,.16)}
+button.topbar__mark:focus-visible{outline:2px solid var(--amber-2);outline-offset:2px}
+.topbar__mark.is-on{background:var(--amber);color:var(--bg, #071a10)}
+.topbar__mark.is-on span{color:var(--bg, #071a10)}
 .topbar__hourglass{color:var(--amber);flex:none;filter:drop-shadow(0 0 4px var(--amber-glow))}
 /* 국제기록보존기구 휘장 — IBA 마크 좌측, VESTIGIA 마스코트 대체 */
 .topbar__emblem{
@@ -559,7 +564,7 @@ a{color:inherit;text-decoration:none}
 html.tl-tight .subnav.subnav--tracks{grid-template-columns:minmax(0,1fr);padding:6px 18px}
 html.tl-tight .subnav .trackbranch,html.tl-tight .subnav__operator,html.tl-tight .subnav__rightcol{display:none}
 html.tl-tight .subnav__leftcol{grid-column:1}
-html.tl-tight.lecture .subnav.subnav--tracks{display:none}
+html.tl-tight.zoom .subnav.subnav--tracks{display:none}
 /* --- LEFT: 지부 갈래도(위) + 관내 방송 칸(아래) --- */
 .subnav__leftcol{grid-column:1;display:flex;flex-direction:column;gap:6px;min-width:0}
 .bcbox{
@@ -3497,8 +3502,8 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
 .footer .l,.footer .r{flex:none}
 .vline__t{white-space:nowrap}
 @media (max-width:1699px){ .footer__trace,.footer__ro{display:none} }
-html.lecture .footer__trace,html.lecture .footer__ro{display:none}
-@media (max-width:1799px){ html.lecture .footer .l,html.lecture .footer .r,html.lecture .sync-foot__l,html.lecture .sync-foot__r{display:none} }
+html.zoom .footer__trace,html.zoom .footer__ro{display:none}
+@media (max-width:1799px){ html.zoom .footer .l,html.zoom .footer .r,html.zoom .sync-foot__l,html.zoom .sync-foot__r{display:none} }
 .sync-foot__l,.sync-foot__r{flex:none}
 .d2doc__v{justify-content:flex-start}
 /* 문서 본문 */
@@ -3705,15 +3710,19 @@ html.lecture .footer__trace,html.lecture .footer__ro{display:none}
 /* 머리줄 폭이 모자라면 제목 꼬리를 빼서 현재 위치 표시에 자리를 준다 */
 .canvas__title{white-space:nowrap;flex:none}
 @media (max-width:1700px){ .canvas__title-x{display:none} }
-html.lecture .canvas__title{display:none}
+html.zoom .canvas__title{display:none}
 /* ============================================================
-   화면 확대 — 프로젝터 투사용 강의 표시(DENDRO P1-1).
-   · 스캔라인·비네트·글로우·텍스트 섀도 해제
-   · 전체 1.4배 (zoom) — vw/vh 크기는 배율로 나눠 화면 밖으로 넘치지 않게
-   · 초록 문자 밝기↑ (색조는 초록 유지)
+   화면 확대(html.zoom, 상단 +/− 버튼) — 전체 배율만 키운다(--lz). vw/vh 크기는 배율로 나눠 화면 밖으로 넘치지 않게
+   강의 모드(html.lecture, 인장 옆 IBA 글씨) — 프로젝터 투사용 표시(DENDRO P1-1)
+   · 스캔라인·비네트·글로우·텍스트 섀도 해제, 초록 문자 밝기↑, 요약 빈칸, 지속 음향 정지
    ============================================================ */
+html.zoom{zoom:var(--lz); --lz:1.4}   /* --lz는 IBA_ZOOM이 화면 크기에 맞춰 1.15~1.4로 정한다 */
+/* 확대 중 떠 있는 창 — 높이를 배율로 나눠 화면 밖으로 잘리지 않게 */
+html.zoom .tl-mapmodal__win{width:min(960px, calc(90vw / var(--lz)));height:min(640px, calc(80vh / var(--lz)))}
+/* 확대 중 기록 항목 창은 세로가 짧다 — 「기록 열람」 단추를 창 아래에 붙여 늘 보이게 */
+html.zoom .detail--slide .detail__actions{position:sticky;bottom:-24px;z-index:3;background:var(--panel);
+  margin:0 -22px;padding:10px 22px 14px;border-top:1px solid var(--amber-line)}
 html.lecture{
-  zoom:1.4; --lz:1.4;
   --amber:#45d479; --amber-2:#86f0ae; --amber-3:#2fae5e; --amber-dim:#4fb57a;
   --amber-line:rgba(69,212,121,.55); --line:#2d6142; --line-2:#3a7a53;
   --amber-glow:transparent; --red-glow:transparent; --darkred-glow:transparent;
@@ -3725,7 +3734,7 @@ html.lecture *, html.lecture *::before, html.lecture *::after{text-shadow:none !
 html.lecture svg [filter]{filter:none !important}
 /* 스캔라인 자리에 강의 모드 표시 */
 html.lecture body::before{
-  content:'화면 확대 · 1.4배';
+  content:'강의 모드';
   inset:auto;left:50%;bottom:3px;transform:translateX(-50%);
   background:var(--panel);border:1px solid var(--amber);color:var(--amber-2);
   font:600 12px/1.4 var(--font-ko);letter-spacing:.08em;padding:2px 10px;
@@ -3733,31 +3742,31 @@ html.lecture body::before{
 }
 html.lecture .topbar__emblem{cursor:default;opacity:.55}
 /* 1.4배에서는 가로 폭이 모자라 접속자 HUD(장식 패널)를 빼고 그 자리를 지부 갈래도에 준다 */
-html.lecture .subnav__operator{display:none}
-html.lecture .subnav.subnav--tracks{grid-template-columns:minmax(0,1fr) 170px}
-html.lecture .subnav__rightcol{grid-column:2}
+html.zoom .subnav__operator{display:none}
+html.zoom .subnav.subnav--tracks{grid-template-columns:minmax(0,1fr) 170px}
+html.zoom .subnav__rightcol{grid-column:2}
 /* 세로가 낮은 화면(1280×800 프로젝터 등)은 1.4배에서 연표 자리가 너무 좁다 — 지부 목록·정보 패널을 접고 연표에 준다
    (트랙 포커스는 연표 안 트랙 이름 상자로 가능) */
-@media (max-height:999px){ html.lecture .subnav.subnav--tracks{display:none} }   /* 조작 안내는 강의 중 불필요 — 강의 모드 표시 자리 */
+@media (max-height:999px){ html.zoom .subnav.subnav--tracks{display:none} }   /* 조작 안내는 강의 중 불필요 — 강의 모드 표시 자리 */
 /* 1.4배에서 실제 폭이 1285px 미만(화면 1800px 미만)이면 머리띠가 모자라다 —
    기관명 글줄과 장식용 칸(BUREAU·CASE NO.)을 빼서 인장·IBA 마크·접속 구분·시각·경보가 겹치지 않게 한다 */
-html.lecture .topbar__sub{display:none}                  /* 긴 부제는 강의 중 생략 — 기관명만 남긴다 */
-html.lecture .topbar__title{letter-spacing:.06em}
+html.zoom .topbar__sub{display:none}                  /* 긴 부제는 강의 중 생략 — 기관명만 남긴다 */
+html.zoom .topbar__title{letter-spacing:.06em}
 @media (max-width:1799px){
-  html.lecture .topbar__brand-text{display:none}
-  html.lecture .topbar__meta > span:nth-child(1),
-  html.lecture .topbar__meta > span:nth-child(2){display:none}
+  html.zoom .topbar__brand-text{display:none}
+  html.zoom .topbar__meta > span:nth-child(1),
+  html.zoom .topbar__meta > span:nth-child(2){display:none}
 }
-html.lecture .app.timeline-root{height:calc(100vh / var(--lz));max-height:calc(100vh / var(--lz))}
-html.lecture .tmb-lightbox__img{width:calc(98vw / var(--lz));height:calc(94vh / var(--lz))}
-html.lecture .sync-dialog{width:min(1640px, calc(98vw / var(--lz)));height:min(1080px, calc(97vh / var(--lz)))}
-html.lecture .portal-view .pt-stage{gap:clamp(28px, calc(6vh / var(--lz)), 60px)}
-html.lecture .portal-view .pt-seal{height:min(calc(64vh / var(--lz)), 600px);max-width:calc(78vw / var(--lz))}
-html.lecture .landing-view .lv-bgseal{width:min(calc(100vh / var(--lz)), 1040px, calc(120vw / var(--lz)))}
-html.lecture .landing-view .lv-trunk-deco{width:min(820px, calc(80vw / var(--lz)))}
-html.lecture .briefing-view .bf-win{width:min(1080px, calc(96vw / var(--lz)));min-height:min(560px, calc(84vh / var(--lz)))}
-html.lecture .iba-about__win{width:min(1020px, calc(94vw / var(--lz)));max-height:calc(88vh / var(--lz))}
-html.lecture .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, calc(90vh / var(--lz)))}
+html.zoom .app.timeline-root{height:calc(100vh / var(--lz));max-height:calc(100vh / var(--lz))}
+html.zoom .tmb-lightbox__img{width:calc(98vw / var(--lz));height:calc(94vh / var(--lz))}
+html.zoom .sync-dialog{width:min(1640px, calc(98vw / var(--lz)));height:min(1080px, calc(97vh / var(--lz)))}
+html.zoom .portal-view .pt-stage{gap:clamp(28px, calc(6vh / var(--lz)), 60px)}
+html.zoom .portal-view .pt-seal{height:min(calc(64vh / var(--lz)), 600px);max-width:calc(78vw / var(--lz))}
+html.zoom .landing-view .lv-bgseal{width:min(calc(100vh / var(--lz)), 1040px, calc(120vw / var(--lz)))}
+html.zoom .landing-view .lv-trunk-deco{width:min(820px, calc(80vw / var(--lz)))}
+html.zoom .briefing-view .bf-win{width:min(1080px, calc(96vw / var(--lz)));min-height:min(560px, calc(84vh / var(--lz)))}
+html.zoom .iba-about__win{width:min(1020px, calc(94vw / var(--lz)));max-height:calc(88vh / var(--lz))}
+html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, calc(90vh / var(--lz)))}
 
 /* ============================================================
    2026-10-29 사용자 요청
@@ -3807,7 +3816,7 @@ html.lecture .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, 
   .mode-glitch{display:none}
 }
 </style>
-<link rel="stylesheet" href="tablet.css?v=20261208a"/>
+<link rel="stylesheet" href="tablet.css?v=20261209a"/>
 <link rel="stylesheet" href="globe.css?v=20261117"/>
 <script src="globe.js?v=20261127"></script>
 <script src="iba-globe-records.js?v=20261127"></script>
@@ -3959,20 +3968,36 @@ html.lecture .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, 
     }, [!!active]);
   };
 })();
-/* 화면 확대·축소 — 상단 버튼으로 전환. 프로젝터 투사용으로 CRT 효과를 끄고 전체를 1.4배로 키운다.
-   <html class="lecture"> 로 표시하고 'iba:lecture' 이벤트로 알린다(오디오·인장은 TopBar가 처리). */
+/* 화면 확대·축소 — 상단 +/− 버튼. 전체 배율만 바꾼다(<html class="zoom">, 'iba:zoom' 이벤트).
+   강의 모드 — 인장 옆 IBA 글씨를 눌러 켜고 끈다(2026-12-09 사용자 결정으로 확대와 분리해 부활).
+   CRT 효과·글로우를 끄고 초록을 밝게 하며 요약 빈칸을 가리고 지속 음향·관내 방송 순환을 멈춘다.
+   <html class="lecture"> 로 표시하고 'iba:lecture' 이벤트로 알린다(오디오·인장은 TopBar가 처리). 둘은 함께 켤 수 있다. */
 (function () {
   var root = document.documentElement;
-  window.IBA_LECTURE = {
-    on: function () { return root.classList.contains('lecture'); },
-    set: function (on) {
-      if (this.on() === on) return;
-      root.classList.toggle('lecture', on);
-      // 표시 배율을 바꿀 때마다 요약 빈칸을 다시 가린다
-      document.querySelectorAll('b.cloze.is-open').forEach(function (b) { b.classList.remove('is-open'); });
-      window.dispatchEvent(new CustomEvent('iba:lecture', { detail: { on: on } }));
-    }
-  };
+  function flag(cls, ev, extra) {
+    return {
+      on: function () { return root.classList.contains(cls); },
+      set: function (on) {
+        on = !!on;
+        if (this.on() === on) return;
+        root.classList.toggle(cls, on);
+        if (extra) extra(on);
+        window.dispatchEvent(new CustomEvent(ev, { detail: { on: on } }));
+      },
+      toggle: function () { this.set(!this.on()); }
+    };
+  }
+  /* 확대 배율 — 기본 1.4배. 낮은 화면(1280×800 프로젝터 등)에서는 배율 뒤 화면이 약 960×600보다 작아지지 않게 줄인다(최소 1.15) */
+  function fitZoom() {
+    var z = Math.max(1.15, Math.min(1.4, window.innerWidth / 960, window.innerHeight / 600));
+    root.style.setProperty('--lz', String(Math.round(z * 100) / 100));
+  }
+  window.IBA_ZOOM = flag('zoom', 'iba:zoom', function (on) { if (on) fitZoom(); else root.style.removeProperty('--lz'); });
+  window.addEventListener('resize', function () { if (root.classList.contains('zoom')) fitZoom(); });
+  window.IBA_LECTURE = flag('lecture', 'iba:lecture', function () {
+    // 강의 모드를 바꿀 때마다 요약 빈칸을 다시 가린다
+    document.querySelectorAll('b.cloze.is-open').forEach(function (b) { b.classList.remove('is-open'); });
+  });
 })();
 /* VESTIGIA 문형 (DENDRO P4-1) — mnemosyne_lines.csv 126행의 화면 문구. 문안은 고치지 않는다.
    목록에 없는 상황에는 문장을 새로 만들지 않는다(없는 id는 V-ER-001). [n] 슬롯은 화면에 숫자를 넣는다.
@@ -63761,6 +63786,12 @@ function TopBar({ accessMode = 'researcher', onAccessMode, study = false, onRebo
   const audioPrefs = useRef(null);
   if (!audioPrefs.current) audioPrefs.current = { ambient: !study && load('ambOn', true), music: !study && load('musOn', true) };
   const [lecture, setLecture] = useState(() => window.IBA_LECTURE.on());
+  const [zoomed, setZoomed] = useState(() => window.IBA_ZOOM.on());
+  useEffect(() => {
+    const h = (e) => setZoomed(!!(e.detail && e.detail.on));
+    window.addEventListener('iba:zoom', h);
+    return () => window.removeEventListener('iba:zoom', h);
+  }, []);
   const voiceOn = !lecture && voiceEnabled;
   const [vMaster, setVMaster] = useState(() => load('master', 0.70));
   const [vAmb, setVAmb]       = useState(() => load('ambient', 0.55));
@@ -63787,7 +63818,7 @@ function TopBar({ accessMode = 'researcher', onAccessMode, study = false, onRebo
   useEffect(() => { window.VESTIGIA.setVoiceEnabled(voiceOn); }, [voiceOn]);
   useEffect(() => { if (study) window.VESTIGIA.broadcast(voiceEnabled); }, [study, voiceEnabled]);
 
-  /* 화면 확대 중 지속 음향을 멈추고, 축소하면 접속 중 선택한 채널만 복원한다. */
+  /* 강의 모드 중 지속 음향을 멈추고, 해제하면 접속 중 선택한 채널만 복원한다. */
   useEffect(() => {
     const A = window.DENDRO_AUDIO;
     const resumeChannels = () => {
@@ -63865,7 +63896,11 @@ function TopBar({ accessMode = 'researcher', onAccessMode, study = false, onRebo
                 title={lecture ? '강의 모드 — 기관 안내 잠김' : 'IBA 국제기록보존기구 관리국 — 기관 안내 열기'} aria-label="기관 안내 열기">
           <IbaSeal kind="internal" bg="var(--panel)" style={{ width: 54, height: 54, display: 'block' }}/>
         </button>
-        <div className="topbar__mark" aria-hidden="true">IB<span>A</span></div>
+        {/* IBA 글씨 — 강의 모드 켜기/끄기 */}
+        <button type="button" className={`topbar__mark ${lecture ? 'is-on' : ''}`} aria-pressed={lecture}
+                onClick={(e) => { e.stopPropagation(); window.IBA_LECTURE.toggle(); }}
+                title={lecture ? '강의 모드 끄기' : '강의 모드 켜기 — CRT 효과·지속 음향 정지, 요약 빈칸'}
+                aria-label={lecture ? '강의 모드 끄기' : '강의 모드 켜기'}>IB<span>A</span></button>
         <div className="topbar__brand-text">
           <div className="topbar__title">INTERNATIONAL BUREAU OF ARCHIVES</div>
           <div className="topbar__sub" onPointerEnter={() => window.VESTIGIA.say('V-SYS-016')}><span>// 국제기록보존기구 · VESTIGIUM v2.4</span><span>· 최종 갱신 1987 · 반입승인 대기 중</span></div>
@@ -63903,12 +63938,12 @@ function TopBar({ accessMode = 'researcher', onAccessMode, study = false, onRebo
         <span className={`topbar__sync ${accessMode === 'response' ? 'is-alert' : ''}`}><b><span className="dot"></span>DISTORTION</b><span>{accessMode === 'response' ? 'DETECTED' : 'NONE'}</span></span>
         <div className="topbar__ctl">
           <div className="topbar__actions" role="group" aria-label="화면 조작">
-            <button type="button" className="topbar__action" onClick={() => window.IBA_LECTURE.set(true)}
-                    disabled={lecture} title="화면 확대 (1.4배)" aria-label="화면 확대">
+            <button type="button" className="topbar__action" onClick={() => window.IBA_ZOOM.set(true)}
+                    disabled={zoomed} title="화면 확대 (1.4배)" aria-label="화면 확대">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg>
             </button>
-            <button type="button" className="topbar__action" onClick={() => window.IBA_LECTURE.set(false)}
-                    disabled={!lecture} title="화면 축소 (기본 크기)" aria-label="화면 축소">
+            <button type="button" className="topbar__action" onClick={() => window.IBA_ZOOM.set(false)}
+                    disabled={!zoomed} title="화면 축소 (기본 크기)" aria-label="화면 축소">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 8h10"/></svg>
             </button>
             <button type="button" className="topbar__action" onClick={onReboot}
@@ -65923,7 +65958,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
     if (!vpH) return;
     const root = document.documentElement;
     // 일반 열람에서는 PC와 태블릿 모두 지부·검색·상황판을 유지하고 기록줄기 안에서 스크롤한다.
-    if (!root.classList.contains('lecture')) { root.classList.remove('tl-tight'); return; }
+    if (!root.classList.contains('zoom')) { root.classList.remove('tl-tight'); return; }
     const sub = document.querySelector('.subnav');
     const on = root.classList.contains('tl-tight');
     const subH = sub ? sub.offsetHeight : 0;
@@ -67922,6 +67957,7 @@ function App() {
   };
   const reboot = () => {
     window.IBA_LECTURE.set(false);
+    window.IBA_ZOOM.set(false);
     if (study) {
       const A = window.DENDRO_AUDIO;
       if (A) { A.stopAll(); if (A.typing) A.typing(true); }

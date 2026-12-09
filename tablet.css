@@ -102,18 +102,18 @@
 /* 관내 방송 문구: 한글 글자 높이가 줄 높이 1을 넘어 위아래가 잘리던 것 */
 .bcbox__t{line-height:1.5}
 
-/* 강의 모드 표시(‘화면 확대 · 1.4배’)가 아래 띠 가운데 방송 문장 위에 겹치지 않게
+/* 강의 모드 표시(‘강의 모드’)가 아래 띠 가운데 방송 문장 위에 겹치지 않게
    — 1800px 미만은 띠 왼쪽 표시가 숨으므로 표시를 왼쪽 끝으로 옮기고 방송 문장은 그 오른쪽에서 시작 */
 @media (max-width:1799px) {
   html.lecture body::before{left:12px;transform:none}
   html.lecture .footer{padding-left:150px}
 }
 
-/* 강의 모드 + 태블릿 가로(960~1279px): 대응요원 경고는 머리줄 둘째 줄 */
+/* 화면 확대 + 태블릿 가로(960~1279px): 대응요원 경고는 머리줄 둘째 줄 */
 @media (min-width:960px) and (max-width:1279px) {
-  html.lecture .canvas__pos{flex:1 1 200px;min-width:180px}
-  html.lecture .canvas__risk{order:9;flex:1 1 100%;margin:0;justify-content:flex-start;flex-wrap:wrap;white-space:normal}
-  html.lecture .canvas__risk>*{white-space:nowrap}
+  html.zoom .canvas__pos{flex:1 1 200px;min-width:180px}
+  html.zoom .canvas__risk{order:9;flex:1 1 100%;margin:0;justify-content:flex-start;flex-wrap:wrap;white-space:normal}
+  html.zoom .canvas__risk>*{white-space:nowrap}
 }
 
 /* 태블릿 폭(1279px 이하)에서는 긴 방송 문장이 한 줄에 다 들어가지 않는다.
@@ -135,3 +135,9 @@
   .landing-view .lv-trunk-deco{display:none}
 }
 
+
+/* 화면 확대(html.zoom) 중에는 위의 100dvh 높이가 배율만큼 커져 창 아래가 잘린다 — 배율로 나눈다 */
+@media (min-width:700px) {
+  html.zoom .sync-overlay,html.zoom .iba-about,html.zoom .tl-mapmodal,html.zoom .annexmodal,html.zoom .tmb-lightbox{
+    height:calc(100vh / var(--lz));height:calc(100dvh / var(--lz))}
+}

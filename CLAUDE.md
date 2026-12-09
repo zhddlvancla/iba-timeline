@@ -18,7 +18,7 @@ git config --local user.email "iba-timeline@local"
 1. `git status --short --branch`와 `git log -1 --oneline`으로 브랜치와 로컬 작업을 확인한다. 과거 인수인계 기준 커밋은 `5dc7fee`이며, 이후 작업은 항상 현재 브랜치의 최신 코드를 사용한다.
 2. 저장소 루트에서 `sh tools/check.sh`와 `python3 tools/audit_notes.py`를 실행한다. Python 3과 Node.js 또는 macOS의 JavaScriptCore(`jsc`)를 사용한다. 첫 검사는 시대·노드·기록의 두 사본이 각각 일치해야 한다. 두 번째 검사의 기존 결과는 원문과 글자가 다른 문장 46건이다. 정리본을 수정할 때는 건수와 해당 문장을 함께 비교한다.
 3. `python3 -m http.server 5555 --bind 127.0.0.1`을 실행하고 [로컬 사이트](http://127.0.0.1:5555/)를 연다. 별도 빌드 없이 실행되며, 최초 로드에는 React·ReactDOM·Babel을 받기 위한 인터넷 연결이 필요하다. 지구본용 라이브러리와 경계 데이터는 저장소에 들어 있다.
-4. 첫 화면의 **학습용 접속**으로 기록줄기를 바로 확인할 수 있다. **열람용 접속**은 포털과 맹세를 거친다. 화면 변경은 PC에서 확인한다(아이패드 검토·최적화는 하지 않는다). 두 접속 경로, 음향, 화면 확대·축소 및 재시작의 기준은 [화면 동작 규칙](docs/handoff/timeline-ui-conventions.md)에 있다.
+4. 첫 화면의 **학습용 접속**으로 기록줄기를 바로 확인할 수 있다. **열람용 접속**은 포털과 맹세를 거친다. 화면 변경은 PC에서 확인한다(아이패드 검토·최적화는 하지 않는다). 두 접속 경로, 음향, 화면 확대·축소, 강의 모드(IBA 글씨) 및 재시작의 기준은 [화면 동작 규칙](docs/handoff/timeline-ui-conventions.md)에 있다.
 
 ## 작업별로 이어 볼 곳
 

@@ -18,14 +18,12 @@ Rules the user set on 2026-09-23 for `ui_kits/timeline-app/index.html`:
 - **Font floor (DENDRO P1-2, 2026-09-29):**
   - All text is at least 12px. Record body text is at least 16px. Node labels are 16px; sub-node labels are 14px.
   - When raising sizes, also update the label-layout estimates in the canvas code: `estWidth`/`estHeight` fs, `tickRects` char widths, `TICK_LABEL_BOTTOM`, and the group label `textW(…, 12)`.
-- **Lecture mode (DENDRO P1-1):**
-  - The topbar enlarge and shrink buttons set `<html class="lecture">` through `IBA_LECTURE.set()`. Restart returns to the standard scale.
-  - It uses `zoom:1.4`. Every vw/vh size needs a `calc(… / var(--lz))` override.
-  - Scanlines, vignette, glow and shadows are off. Greens are brighter.
-  - Music, ambient and the VESTIGIA V-BC broadcast cycle pause while enlarged. Shrink restores only the channels enabled for the current connection. Sound effects stay.
-  - The seal is locked and a `화면 확대 · 1.4배` badge is shown.
-  - Screens under 1800px also hide the operator HUD, brand text, BUREAU/CASE cells and footer hint.
-  - Verify with getBoundingClientRect, not screenshots: the pane's device emulation paints root `zoom` wrongly.
+- **화면 확대와 강의 모드 (2026-12-09 사용자 결정으로 분리):**
+  - 상단 +/− 버튼은 화면 확대만 한다: `IBA_ZOOM.set()` → `<html class="zoom">`, `iba:zoom` 이벤트. 배율 `--lz`는 기본 1.4이고, 배율 뒤 화면이 약 960×600보다 작아지지 않게 1.15까지 줄인다(1280×800에서 1.33). 모든 vw/vh·100dvh 크기는 `calc(… / var(--lz))`로 나눈다(tablet.css 끝에 떠 있는 창 높이 보정).
+  - 확대 중 기록 항목 창의 「기록 열람」 단추는 창 아래에 붙여 늘 보인다(`.detail__actions` sticky).
+  - 강의 모드는 인장 옆 IBA 글씨(`button.topbar__mark`, aria-pressed)로 켜고 끈다: `IBA_LECTURE.toggle()` → `<html class="lecture">`. 스캔라인·비네트·글로우·그림자 해제, 초록 밝게, 요약 빈칸, 음악·앰비언트·V-BC 순환 정지(해제하면 접속 중 켠 채널만 복원), 기관 안내 인장 잠금, 아래 띠에 「강의 모드」 표시, V-SYS-011/012.
+  - 둘은 함께 켤 수 있다. 재시작은 둘 다 끈다. 확대 중 자리를 위해 숨기는 규칙(HUD·부제·BUREAU/CASE·지부 패널 접기, tl-tight)은 `html.zoom`에 붙인다.
+  - Verify with getBoundingClientRect, not screenshots.
 
 **Why:** the app is projected in class, and projectors or laptops are often 1280 wide.
 
