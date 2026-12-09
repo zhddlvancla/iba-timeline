@@ -60,3 +60,9 @@ On 2026-10-09 the user wanted real AI in the search box, free. Of the two option
 - Results only point to existing records; nothing is generated, which fits the no-guessing rule.
 
 Related: [timeline-history-data-rules](timeline-history-data-rules.md) [timeline-dendro-canon](timeline-dendro-canon.md) [timeline-ui-conventions](timeline-ui-conventions.md)
+
+### 2026-12-09 일반 대화 응답
+- 사용자 결정: 므네모시네가 「안녕하세요」「당신은 누구입니까」 같은 일반 대화에도 답한다.
+- `index.html`의 `MNEMO_SMALL`·`mnemoSmall()`이 발화 전체가 인사·정체·이름·기계 여부·도움말·감사·작별·안부일 때만 답한다. 인사 뒤에 질문이 붙으면 인사 한 줄 뒤에 나머지를 그대로 조회한다.
+- 답은 총람 MNEMOSYNE 항의 범위(찾고·대조하고·알린다, 쓰지 않는다, 정체는 알 수 없다) 안에서만 쓰고 새 설정을 만들지 않는다. 「누구」 질문에는 자기소개 뒤에 총람 MNEMOSYNE 항을 그대로 붙인다.
+- VESTIGIA 문형·관내 방송 음성에는 넣지 않는다. 일반 대화 답에는 「뜻이 가까운 기록 대조」 버튼을 띄우지 않는다. 그 밖의 말은 지금처럼 V-ER-001.
