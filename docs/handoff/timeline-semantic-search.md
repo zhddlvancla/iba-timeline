@@ -4,8 +4,23 @@
 
 On 2026-10-09 the user wanted real AI in the search box, free. Of the two options offered they chose **A, semantic search in the browser**, over B, a Gemini free tier behind a proxy.
 
-**How it works:**
-- The search box (`.subnav__search`) still filters by keyword as you type. **Enter** opens `<SemanticPop/>` (`.sempop`) with up to 6 related records, each showing RO code, year, label and a 1–5 relevance bar.
+## 2026-12-09 — 검색창 → 므네모시네 대조 창
+
+사용자 요청: 「검색 창을 누를 시 므네모시네와의 채팅창이 플로팅 … 기록줄기의 모든 내용, 그리고 총람에 근거하여 관리국과 세계관 설정에 대해 질문하면 답변」.
+
+- 검색창은 이제 입력칸이 아니라 단추(`.subnav__search--ask`)다. 누르거나 `/` 키를 누르면 `<MnemoChat/>`(`.mnemo`)이 왼쪽에 뜬다. 창은 `ReactDOM.createPortal`로 body에 띄워, 확대 중 머리 패널이 접혀도 남는다. Esc로 닫는다(`useEscLayer`). 예전 글자 걸러내기(입력 중 노드 강조)와 Enter 연관 기록 팝업은 없앴다.
+- **답은 지어내지 않는다.** `mnemosyne-chat.js`(`window.IBA_MNEMO.ask(q)`)가 기록줄기 기록과 총람 원문에서 질문과 겹치는 문장을 골라 그대로 돌려준다(총람 제09장 MNEMOSYNE: 「찾고, 대조하고, 알린다. 쓰지 않는다」와 같다). 노드별·총람 절별로 묶어 최대 4묶음, 첫 묶음 5문장·나머지 3문장. 노드 묶음에는 「노드로 이동」, 총람 묶음에는 「총람 제n장 열기」(`iba:canon` 이벤트 → TopBar가 `D2Doc initialTab`으로 연다. 강의 모드에서는 인장 잠금과 같이 V-ER-002).
+- 색인 대상: 노드 body·요약(notes)·상세(overview summary·terms·timeline), 총람 `#d2-doc` 제00~12장(제10장은 `D2_RESTRICT_RULES`로 열린 층만). **색인하지 않는 것:** lumina(왜곡 위험 보고)·risk.note·annex·research·출처 필드. `redacted` 말소 구간은 화면과 같은 규칙으로 █ 처리하고 검색 낱말에서도 뺀다. `**`·`{{a|b}}`는 걷어 낸다.
+- 검색: 한글 두 글자 묶음 BM25. 질문 낱말의 조사를 떼고, 물음 말투(무엇·어떻게·일어났나…)는 빼며, 「왜→배경·원인」「결과→영향·이후」 같은 물음 낱말을 절 제목으로 넓힌다. 노드 이름·총람 장/절 제목이 질문에 있으면 가산.
+- **답하지 않는 조건:** 질문 낱말의 절반 이상이 기록에 없거나, 이름이 맞지 않은 기록에서 묶음 2/3 미만·낱말 통째 일치 50% 미만이면 「본 문형 목록에 없는 요청입니다.」(총람의 므네모시네 공식 문형). 「오늘 점심 메뉴 추천」「아무거나」는 이제 답하지 않는다.
+- 문장 모델(e5)은 답마다 붙는 「뜻이 가까운 기록 대조」 단추를 눌렀을 때만 돌린다(처음 1회 약 118MB). 결과는 예전 sempop 행 모양으로 붙는다.
+- 시험 질문: 갑신정변의 결과 / 왜 갑신정변이 일어났나 / 발해 왜곡(위험 문장 없음) / 관리국 지부(「지부가 없다」) / 므네모시네는 무엇인가 / 제0열람실 / 몫이란 / 오늘 점심 메뉴 추천(무응답).
+- 생성형 LLM(문장을 새로 짓는 방식)은 쓰지 않았다. 바꾸려면 사용자 결정이 필요하다(비용·외부 서버·기록 밖 문장 위험).
+
+## 이전 방식 (2026-10-09 ~ 2026-12-08)
+
+**How it worked:**
+- The search box (`.subnav__search`) filtered by keyword as you typed. **Enter** opened `<SemanticPop/>` (`.sempop`) with up to 6 related records, each showing RO code, year, label and a 1–5 relevance bar.
 - Clicking a result clears the query, turns its track on and calls `window.__tmbJumpToNode(id)`, which focuses the track and selects the node.
 - The placeholder is 「검색 · ⏎ 연관 대조」. Longer text clips at 1280.
 

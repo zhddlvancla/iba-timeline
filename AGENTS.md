@@ -25,7 +25,8 @@ Claude Code는 저장소 루트의 `CLAUDE.md`를 통해 이 안내서를 읽는
 | `timeline-content.js` | 데이터 전용 파일. `window.TIMELINE_DATA`(노드 목록)와 `window.TIMELINE_DB`(노드별 기록). 맨 위 주석에 스키마가 있다 |
 | `audio-engine.js` | `window.DENDRO_AUDIO`. Web Audio로 효과음·앰비언트·배경음악을 합성한다(음원 파일 없음) |
 | `iba-emblem.js` | 기관 인장 SVG 생성기 |
-| `semantic-search.js`, `semantic-worker.js`, `search-index.js` | 검색창 Enter 의미 검색(e5-small) |
+| `mnemosyne-chat.js` | 검색창 → 므네모시네 대조 창의 답변 엔진. 기록·총람 문장을 그대로 돌려준다(생성 없음) |
+| `semantic-search.js`, `semantic-worker.js`, `search-index.js` | 대조 창의 「뜻이 가까운 기록 대조」 의미 검색(e5-small) |
 | `assets/w1/<시대>/…` | 역사 노드 이미지(webp). 시대 폴더는 고대·중세·근세·근현대 |
 | `웹사이트 반영 소스/이미지/` | 총람 도판 전용. `management/` 관리국, `conditores/` 콘디토레스, `archive/` 서고 사진. 목록은 `웹사이트 반영 소스/이미지/README.md`. 폴더 바로 아래의 인장·대표 이미지는 공개하지 않는다 |
 | `웹사이트 반영 소스/관내 음성/` | 므네모시네 관내 방송 음성 `V-BC-001~050.mp3`, `manifest.json`, README |

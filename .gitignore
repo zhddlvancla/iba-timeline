@@ -11,6 +11,7 @@
 !/audio-engine.js
 !/iba-emblem.js
 !/semantic-search.js
+!/mnemosyne-chat.js
 !/semantic-worker.js
 !/search-index.js
 !/AGENTS.md
