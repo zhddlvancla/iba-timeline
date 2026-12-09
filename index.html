@@ -2604,7 +2604,11 @@ html.lecture .docx-notes > .docx-h::after{content:'빈칸을 누르면 낱말이
 .sync-pane--notes{container-type:inline-size}
 @container (max-width:780px){ .sync-notes-col + .sync-notes-col{border-left:none;padding-left:0;margin-left:0} }
 /* 강의 모드 빈칸 — 강조어는 글자를 감추고 밑줄 칸만 남긴다. 누르면(is-open) 드러난다. 글자 폭은 그대로라 배치가 바뀌지 않는다 */
-html.lecture .sync-pane--notes b.cloze{cursor:pointer}
+html.lecture .sync-pane--notes b.cloze,html.lecture .mnemo b.cloze{cursor:pointer}
+html.lecture .mnemo b.cloze:not(.is-open){color:transparent !important;background:var(--panel) !important;
+  border-bottom:2px solid var(--amber-2);box-shadow:inset 0 0 0 1px var(--line-2) !important;user-select:none}
+html.lecture .mnemo b.cloze.is-open{animation:cloze-open .25s steps(4) both}
+.mnemo b.cloze{font-weight:600}
 html.lecture .sync-pane--notes .sync-pane__hint::after{content:'  ·  빈칸을 누르면 낱말이 보입니다';color:var(--amber-2)}
 html.lecture .sync-pane--notes b.cloze:not(.is-open){
   color:transparent !important;background:var(--panel) !important;
@@ -4392,7 +4396,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
 <!-- 연관 기록 대조 — 브라우저 안 의미 검색 (semantic-worker.js · search-index.js) -->
 <script src="semantic-search.js?v=20261026g"></script>
 <!-- 므네모시네 대조 — 검색창 채팅. 기록과 총람의 문장을 그대로 돌려준다 -->
-<script src="mnemosyne-chat.js?v=20261209i"></script>
+<script src="mnemosyne-chat.js?v=20261209j"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -64214,8 +64218,7 @@ function MnemoChat({ onClose, onPick }) {
       </div>
       <div className="mnemo__log" ref={logRef} aria-live="polite">
         <div className="mnemo__msg">
-          <div className="mnemo__who">▸ MNEMOSYNE</div>
-          <div className="mnemo__txt">기록줄기의 기록과 관리국 총람에서 찾아 그대로 돌려준다. 요약하거나 풀어 쓰지 않는다.</div>
+          <div className="mnemo__dim">기록줄기의 기록과 관리국 총람을 대조한다. 기록에 있는 문장을 그대로 돌려주며, 요약하거나 풀어 쓰지 않는다. 열기: 검색창 또는 「/」</div>
           <div className="mnemo__chips">
             {MNEMO_EXAMPLES.map(x => <button key={x} className="mnemo__go" onClick={() => ask(x)}>{x}</button>)}
           </div>
@@ -64227,11 +64230,11 @@ function MnemoChat({ onClose, onPick }) {
             <div className="mnemo__who">▸ MNEMOSYNE</div>
             {m.res.groups.length ? (
               <>
-                <div className="mnemo__dim">대조 결과 · 기록 {m.res.groups.length}건</div>
+                <div className="mnemo__dim">{window.VESTIGIA.text('V-RD-006', m.res.groups.length)}</div>
                 {m.res.groups.map((g, k) => (
                   <div key={k} className={`mnemo__grp ${g.kind === 'canon' ? 'mnemo__grp--canon' : ''}`}>
                     <div className="mnemo__gh"><span className="mnemo__gt">{g.title}</span><span className="mnemo__gm">{g.meta}</span></div>
-                    <ul className="mnemo__lines">{g.lines.map((t, j) => <li key={j}>{t}</li>)}</ul>
+                    <ul className="mnemo__lines">{g.lines.map((t, j) => <li key={j}>{notesEm(t)}</li>)}</ul>
                     {g.kind === 'node'
                       ? <button className="mnemo__go" onClick={() => onPick(g.id)}>▸ 노드로 이동</button>
                       : <button className="mnemo__go" onClick={() => openCanon(g.tab)}>▸ 총람 제{g.tab}장 열기</button>}
@@ -64239,7 +64242,7 @@ function MnemoChat({ onClose, onPick }) {
                 ))}
               </>
             ) : (
-              <div className="mnemo__txt">본 문형 목록에 없는 요청입니다.</div>
+              <div className="mnemo__txt">{window.VESTIGIA.text('V-ER-001')}</div>
             )}
             {!m.sem && window.IBA_SEMANTIC && (
               <button className="mnemo__go" style={{ marginTop: 8 }} onClick={() => runSem(i)}>▸ 뜻이 가까운 기록 대조</button>

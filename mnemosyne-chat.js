@@ -20,11 +20,12 @@
     return String(s == null ? '' : s)
       .replace(/\{\{([^|}]*)\|[^}]*\}\}/g, '$1')
       .replace(/\{\{([^}]*)\}\}/g, '$1')
-      .replace(/\*\*/g, '')
       .replace(/<[^>]+>/g, '')
       .replace(/\s+/g, ' ')
       .trim();
   }
+  /* 강조 표시(**)는 답에 남겨 강의 모드에서 빈칸이 되게 한다. 찾기·제목에는 걷어 낸 글을 쓴다 */
+  function plain(s) { return clean(s).replace(/\*\*/g, ''); }
   function yearText(y) {
     if (typeof y !== 'number') return String(y || '');
     return y < 0 ? (-y) + ' BCE' : y + ' CE';
@@ -82,12 +83,13 @@
 
   function addPassage(list, doc, text, ctx) {
     text = clean(text);
-    if (!text || text.length < 2) return;
-    var tk = tokens(text + ' ' + (ctx || ''), false);
+    var pt = text.replace(/\*\*/g, '');
+    if (!pt || pt.length < 2) return;
+    var tk = tokens(pt + ' ' + plain(ctx || ''), false);
     if (!tk.length) return;
     var tf = {};
     tk.forEach(function (t) { tf[t] = (tf[t] || 0) + 1; });
-    list.push({ doc: doc, text: text, tf: tf, len: tk.length, ord: list.length });
+    list.push({ doc: doc, text: text, plain: pt, tf: tf, len: tk.length, ord: list.length });
   }
 
   function buildNodes(P, docs) {
@@ -98,21 +100,21 @@
       var key = 'n:' + e.id;
       /* 말소 구간(redacted)은 화면처럼 가린다 — 제1종은 부속 자료가 등재되면 걷힌다 */
       var annexN = (r.annex || []).filter(function (a) { return a && a.type !== '제한'; }).length;
-      var hide = (r.redacted || []).filter(function (x) { return x && x.text && (x.kind === 2 || !annexN); }).map(function (x) { return clean(x.text); });
+      var hide = (r.redacted || []).filter(function (x) { return x && x.text && (x.kind === 2 || !annexN); }).map(function (x) { return plain(x.text); });
       var add = function (list, k, text, ctx) {
         text = clean(text);
         hide.forEach(function (h) { text = text.split(h).join(h.replace(/\S/g, '█')); });
         addPassage(list, k, text, ctx);
       };
       var yl = e.yearLabel || yearText(e.year);
-      docs[key] = { kind: 'node', id: e.id, title: clean(e.label), meta: [e.state, yl].filter(Boolean).join(' · '),
-                    names: [clean(e.label).replace(/\s*[(（].*$/, '').replace(/\s/g, '')] };
+      docs[key] = { kind: 'node', id: e.id, title: plain(e.label), meta: [e.state, yl].filter(Boolean).join(' · '),
+                    names: [plain(e.label).replace(/\s*[(（].*$/, '').replace(/\s/g, '')] };
       if (e.body) clean(e.body).split(/(?<=[.。])\s+/).forEach(function (s) { add(P, key, s); });
       var n = r.notes;
       if (n) {
         if (n.summary) add(P, key, n.summary);
         (n.sections || []).forEach(function (sec) {
-          var head = clean(sec.head || '');
+          var head = plain(sec.head || '');
           if (sec.body) add(P, key, (head ? head + ' — ' : '') + sec.body, '');
           (sec.list || []).forEach(function (it) {
             if (typeof it === 'string') { add(P, key, it, head); return; }
@@ -181,7 +183,7 @@
       }
       t = t.replace(/^>\s?/, '').replace(/^[-*]\s+/, '').replace(/^\d+\.\s+/, '');
       if (inFence) t = t.replace(/[│┃┌┐└┘├┤┬┴┼]/g, ' ').replace(/─{2,}/g, ' ').replace(/^[\s—-]+|[\s—-]+$/g, '').replace(/\s{2,}/g, ' — ');
-      addPassage(P, key, t, h3 || h2);
+      addPassage(P, key, t.replace(/\*\*/g, ""), h3 || h2);   // 총람의 굵은 글씨는 빈칸이 아니다
     });
   }
 
@@ -261,7 +263,7 @@
         d.rows.sort(function (a, b) { return b.s - a.s; });
       }
       /* 낱말이 기록에 통째로 들어 있는 비율 — 글자 묶음만 우연히 겹친 질문(「아무거나」 등)을 거른다 */
-      var body = (meta.title + ' ' + d.rows.map(function (r) { return r.p.text; }).join(' ')).toLowerCase().replace(/\s/g, '');
+      var body = (meta.title + ' ' + d.rows.map(function (r) { return r.p.plain; }).join(' ')).toLowerCase().replace(/\s/g, '');
       var wl = 0;
       words.forEach(function (w) { if (body.indexOf(w) >= 0) wl += w.length; });
       d.wordCover = wordLen ? wl / wordLen : 0;
@@ -281,7 +283,7 @@
       var rows = d.rows.filter(function (r) { return r.s >= d.rows[0].s * 0.35; }).slice(0, lim);
       rows.sort(function (a, b) { return a.p.ord - b.p.ord; });   // 원래 순서대로 읽히게
       var seen = {}, lines = [];
-      rows.forEach(function (r) { if (!seen[r.p.text]) { seen[r.p.text] = 1; lines.push(r.p.text); } });
+      rows.forEach(function (r) { if (!seen[r.p.plain]) { seen[r.p.plain] = 1; lines.push(r.p.text); } });   // 줄에는 ** 강조 표시가 남아 있다
       groups.push({ kind: d.meta.kind, id: d.meta.id, tab: d.meta.tab, title: d.meta.title, meta: d.meta.meta, lines: lines });
     }
     return { groups: groups, tokens: qt };
