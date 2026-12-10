@@ -1894,6 +1894,17 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
   font-weight:500;
   background:rgba(47,174,94,.06);
 }
+.detail__namerow{display:flex;align-items:flex-start;gap:12px}
+.detail__namerow .detail__year{flex:1;min-width:0}
+.detail__annexbtn{flex:none;margin-left:auto;margin-top:4px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:6px 10px;cursor:pointer;
+  border:1.5px dashed var(--amber-line);background:transparent;color:var(--amber);text-align:left;transition:all .15s ease}
+.detail__annexbtn:hover,.detail__annexbtn:focus-visible{border-style:solid;border-color:var(--amber);background:rgba(47,174,94,.10);box-shadow:0 0 14px var(--amber-glow);outline:none}
+.detail__annexbtn-k{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;color:var(--amber-dim)}
+.detail__annexbtn-v{font-family:var(--font-ko);font-size:16px;line-height:1.2;color:var(--amber-2);white-space:nowrap;text-shadow:0 0 8px var(--amber-glow)}
+.detail__annexbtn-n{font-family:var(--font-ko);font-size:12px;color:var(--amber-dim);white-space:nowrap}
+.detail-annexlayer .annexmodal{z-index:60}
+.detail__native{font-family:var(--font-ko);font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--amber-2)}
+.detail__native-sep{letter-spacing:0}
 .detail__year-en{
   font-family:var(--font-mono);font-size:12px;
   letter-spacing:.22em;color:var(--amber-dim);
@@ -64981,12 +64992,29 @@ function MemoryDetail({ event, onSync, onJumpTo, onClose, accessMode = 'research
   }, [event]);
 
   const e = shown;
+  /* 서브 노드 부속 자료 (2026-12-10 사용자 지시) — 이름 옆 오른쪽 끝 「부속 자료 열람」 버튼으로 연다.
+     메인 노드는 기록 열람 머리의 버튼을 쓴다. 창은 body에 띄워 패널 변형(transform)에 잘리지 않게 하고,
+     ESC 층에 올려 ESC·바깥 누르기가 이 창부터 닫게 한다. 데이터는 TIMELINE_DB[id].annex(서브 노드는 annex만 둔다). */
+  const [subAnnex, setSubAnnex] = useState(false);
+  useEffect(() => { setSubAnnex(false); }, [event && event.id]);
+  const closeSubAnnex = () => { if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('close'); setSubAnnex(false); };
+  window.useEscLayer(isOpen && subAnnex, closeSubAnnex);
   // 선택된 기록이 없으면 아무것도 그리지 않는다 — 연표가 오른쪽 끝까지 보이도록.
   // (패널은 연표 위에 겹쳐 뜨므로, 빈 상태를 띄워 두면 연표를 계속 가린다)
   if (!e) return null;
 
   const yearStr = window.eventYearText(e);
-  const hasDb = !!(window.TIMELINE_DB && window.TIMELINE_DB[e.id]);
+  const dbe = window.TIMELINE_DB && window.TIMELINE_DB[e.id];
+  const hasDb = !!(dbe && Object.keys(dbe).some(k => k !== 'annex'));   // 부속 자료만 등재된 서브 노드는 DB 배지를 켜지 않는다
+  const showSubAnnex = !!e.noSync && !e.linkTo;
+  const subAnnexN = dbe && Array.isArray(dbe.annex) ? dbe.annex.filter(a => a && a.type !== '제한' && a.type !== '봉인').length : 0;
+  const subSealed = !!(dbe && Array.isArray(dbe.annex) && dbe.annex.some(a => a && a.type === '봉인'));
+  const openSubAnnex = () => {
+    if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('open');
+    if (window.VESTIGIA) window.VESTIGIA.say(subAnnexN ? 'V-RD-010' : 'V-RD-011');
+    setSubAnnex(true);
+  };
+  const nativeName = e.native && e.native !== e.en ? e.native : null;
   const isRisk = accessMode === 'response' && !!e.risk;   // 위험 노드 — 대응요원 접속 시에만 경고 노출
   return (
     <aside ref={asideRef} className={`detail detail--slide ${isOpen ? 'is-open' : ''} ${isRisk ? 'detail--risk' : ''}`}>
@@ -64997,8 +65025,18 @@ function MemoryDetail({ event, onSync, onJumpTo, onClose, accessMode = 'research
       <div className="detail__scroll">
       <div className="detail__id"><span className="detail__id-t">RECORD · {e.id.toUpperCase()} · {e.track.toUpperCase()}</span></div>
       {/* 큰 자리에 노드 이름, 아래 자리에 연도 (2026-10-09 사용자 요청 — 자리만 바꾸고 각 자리의 모양은 그대로) */}
-      <div className={`detail__year detail__year--label detail__year--name ${String(e.label).length > 9 ? 'is-long' : ''}`}><span>{e.label}</span></div>
-      <div className="detail__year-en">{e.en}</div>
+      <div className={`detail__namerow ${showSubAnnex ? 'has-annex' : ''}`}>
+        <div className={`detail__year detail__year--label detail__year--name ${String(e.label).length > 9 ? 'is-long' : ''}`}><span>{e.label}</span></div>
+        {showSubAnnex && (
+          <button className="detail__annexbtn" onClick={openSubAnnex} title="부속 자료 열람 — 연구원 녹취">
+            <span className="detail__annexbtn-k">ANNEX</span>
+            <span className="detail__annexbtn-v">부속 자료 열람</span>
+            <span className="detail__annexbtn-n">{subSealed ? '봉인 · 열람 불가' : subAnnexN ? `녹취 ${subAnnexN}건` : '등재 없음'}</span>
+          </button>
+        )}
+      </div>
+      {/* 노드 이름 아래 — 그 지역·나라·문화권의 역사 언어 표기 · 영어 (2026-12-10 사용자 지시). native가 없거나 영어와 같으면 영어만 */}
+      <div className="detail__year-en">{nativeName && <><bdi className="detail__native" dir="auto">{nativeName}</bdi><span className="detail__native-sep"> · </span></>}{e.en}</div>
 
       <div className="detail__label">{yearStr}</div>
       <div className="detail__en">{e.year < 0 ? 'BEFORE COMMON ERA' : 'COMMON ERA'}{window.eraOfYear ? ` · ${window.eraOfYear(e.year).en} · ${window.eraOfYear(e.year).ko}` : ''}</div>
@@ -65061,6 +65099,8 @@ function MemoryDetail({ event, onSync, onJumpTo, onClose, accessMode = 'research
         </div>
       </div>
       </div>
+      {subAnnex && showSubAnnex && ReactDOM.createPortal(
+        <div className="detail-annexlayer"><AnnexModal event={e} db={dbe || { annex: [] }} onClose={closeSubAnnex}/></div>, document.body)}
     </aside>
   );
 }
