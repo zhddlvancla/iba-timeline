@@ -1740,6 +1740,10 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
   font-family:var(--font-mono);font-size:17px;line-height:1;
 }
 .tl-mapmodal__close:hover{color:var(--amber-2);text-shadow:0 0 8px var(--amber-glow)}
+/* 도판 열람 — 기록 열람 창 머리의 EXHIBIT 버튼으로 여는 VESTIGIUM 3D 서고 전시 (2026-12-15) */
+.iba-exhibit{padding:2vh 2vw}
+.iba-exhibit .iba-exhibit__win{width:min(1680px,96vw);height:96vh}
+.iba-exhibit__frame{flex:1;display:block;width:100%;min-height:0;border:0;background:#040806}
 
 /* ============================================================
    IMAGE LIGHTBOX — fullscreen zoom for inserted images
@@ -66097,6 +66101,48 @@ function IbaGlobeDialog({ event, track, startYear, startRecord, label, onClose, 
   );
 }
 
+/* 도판 열람 — 노드 → 전시 페이지·시작 장면(#s번호). 전시 페이지는 exhibits/ 아래 독립 페이지이며 ?embed=1이면 자기 상단 바를 숨긴다.
+   DB 사본에 넣지 않고 여기서만 연결한다 (2026-12-15 사용자 승인) */
+window.IBA_EXHIBITS = {
+  'w-renaissance':   { src: 'exhibits/athens/index.html', start: 0,  title: '아테네 학당 · 소크라테스의 죽음' },
+  'w-greek-culture': { src: 'exhibits/athens/index.html', start: 12, title: '소크라테스의 죽음 · 아테네 학당' },
+};
+function IbaExhibitDialog({ exhibit, label, onClose }) {
+  const frameRef = useRefTC(null);
+  const closeRef = useRefTC(null);
+  const closeFn = useRefTC(onClose);
+  closeFn.current = onClose;
+  window.useEscLayer(true, onClose);
+  useEffectTC(() => {
+    const trigger = document.activeElement;
+    closeRef.current?.focus({ preventScroll: true });
+    return () => { if (trigger?.isConnected) trigger.focus({ preventScroll: true }); };
+  }, []);
+  /* iframe에 포커스가 있으면 ESC가 부모로 오지 않는다 — 같은 출처이므로 iframe 창에 직접 건다 */
+  const onLoad = () => {
+    const w = frameRef.current && frameRef.current.contentWindow;
+    if (!w) return;
+    try {
+      w.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); closeFn.current(); } });
+      w.focus();
+    } catch (_) {}
+  };
+  return ReactDOM.createPortal(
+    <div className="tl-mapmodal iba-exhibit" onClick={e => { e.stopPropagation(); onClose(); }}>
+      <section className="tl-mapmodal__win iba-exhibit__win" role="dialog" aria-modal="true" aria-labelledby="iba-exhibit-heading"
+        onClick={e => e.stopPropagation()}>
+        <header className="tl-mapmodal__head">
+          <h2 id="iba-exhibit-heading" className="tl-mapmodal__title">▸ 도판 열람 · VESTIGIUM</h2>
+          <span className="tl-mapmodal__sub">{label} · {exhibit.title}</span>
+          <button type="button" ref={closeRef} className="tl-mapmodal__close" onClick={onClose} aria-label="도판 열람 닫기">✕</button>
+        </header>
+        <iframe ref={frameRef} className="iba-exhibit__frame" title={`도판 열람 — ${exhibit.title}`}
+          src={`${exhibit.src}?embed=1#s${exhibit.start}`} onLoad={onLoad}/>
+      </section>
+    </div>, document.body
+  );
+}
+
 /* 가로 이동 값(panStore)이 바뀔 때 자기만 다시 그리는 칸 — 기록줄기 전체를 다시 그리지 않으려고 (2026-12-02) */
 function PanBound({ store, render }) {
   const [p, setP] = useStateTC(store.v);
@@ -67373,6 +67419,7 @@ const SyncIcon = {
 function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
   const [tab, setTab] = useStateSync('notes');
   const [mapFor, setMapFor] = useStateSync(null);
+  const [exhibitFor, setExhibitFor] = useStateSync(null);   // 도판 열람(2026-12-15)
   const [phase, setPhase] = useStateSync('boot'); // boot → ready
   const scanRef = useRefSync(null);
   const mapTabRef = useRefSync(null);
@@ -67415,6 +67462,10 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
     requestAnimationFrame(() => mapTabRef.current?.focus({ preventScroll: true }));
   };
   const mapOpen = !!db && mapFor === event.id;
+  const exhibit = (window.IBA_EXHIBITS && window.IBA_EXHIBITS[event.id]) || null;
+  const exhibitOpen = !!exhibit && exhibitFor === event.id;
+  const openExhibit = () => { if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('open'); setExhibitFor(event.id); };
+  const closeExhibit = () => { if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('close'); setExhibitFor(null); };
 
   // 모든 메인 노드 — 스캔 문서 연출 (2026-10-28 발해 문서를 전 노드로 확대). 요약 = 옛 정리, 상세 = 옛 개요
   let TABS = [
@@ -67442,7 +67493,7 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
 
   return (
     <>
-    <div className="sync-overlay" onClick={onClose} style={mapOpen ? { display: 'none' } : undefined}>
+    <div className="sync-overlay" onClick={onClose} style={mapOpen || exhibitOpen ? { display: 'none' } : undefined}>
       <div
         className={`sync-dialog ${phase === 'boot' ? 'sync-dialog--boot' : ''}`}
         role="dialog"
@@ -67480,6 +67531,14 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
             </div>
           </div>
           <div className="sync-head__right">
+            {/* 도판 열람 — VESTIGIUM 3D 서고 전시가 연결된 노드만 (2026-12-15) */}
+            {exhibit && (
+              <button className="sync-annexbtn" onClick={openExhibit} aria-haspopup="dialog" title={`도판 열람 — ${exhibit.title}`}>
+                <span className="sync-annexbtn__k">EXHIBIT · 도판</span>
+                <span className="sync-annexbtn__v"><SyncIcon.Image/><span>열람</span></span>
+                <span className="sync-annexbtn__n">{exhibit.title}</span>
+              </button>
+            )}
             {/* 부속 자료 열람 — 확정 기록 옆에 등재된 주해·증언·분기 기록·복원. 누르면 가운데에 따로 창이 뜬다 */}
             {db && (
               <button className="sync-annexbtn" onClick={openAnnex} title="부속 자료 열람 — 주해·증언·분기 기록·복원">
@@ -67534,6 +67593,7 @@ function SyncDialog({ event, onClose, onJumpTo, accessMode = 'researcher' }) {
       {annexOpen && db && <AnnexModal event={event} db={db} onClose={closeAnnex}/>}
     </div>
     {mapOpen && <IbaGlobeDialog event={event} label={event.label} onClose={closeMap} onOpenRecord={onJumpTo}/>}
+    {exhibitOpen && <IbaExhibitDialog exhibit={exhibit} label={event.label} onClose={closeExhibit}/>}
     </>
   );
 }

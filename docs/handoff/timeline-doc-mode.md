@@ -115,3 +115,11 @@ Related: [timeline-node-terminology](timeline-node-terminology.md)
   - 대응요원 접속 상세 패널의 「원본 기록 근거」 칸(`.detail__risk-foot`)과 그 CSS를 지웠다.
   - 두 데이터 사본에서 `risk.evidence` 125건(문자열 122건, 배열 3건)도 지웠다. 패널에는 `risk.note`(상황)만 남는다.
   - 같이 고친 것: `rec_json.set_fields`는 따옴표 없는 키(`lumina:`)만 찾는다. 그래서 JSON 형식으로 쓰인 레코드 4곳(k-geumgwan, k-daegaya, k-era-nambuk, k-era-husamguk)에는 옛 `"lumina"` 블록이 남아 있었고, 그 뒤에 새 `lumina`가 하나 더 붙어 키가 둘이 되었다. JS는 뒤의 값을 쓰므로 화면은 새 값이었지만, 옛 블록에 대조 내용이 남아 있어 지웠다. 앞으로 `set_fields`로 고칠 때는 따옴표 키 레코드가 있는지 확인한다.
+
+## 도판 열람 (EXHIBIT) — 2026-12-15
+
+- 사용자가 만든 3D 그림 열람 페이지(「아테네 학당」→「소크라테스의 죽음」)를 VESTIGIUM 미감으로 바꿔 `exhibits/athens/index.html`에 두었다. 관리국 구성원이 VESTIGIUM에서 도판을 여는 설정이므로 수업 활용·수업 질문 문구는 빼고 「열람 주해」로 바꿨다.
+- 그림 파일은 `exhibits/athens/`의 `pic.jpg`·`pic2.jpg`(그림)와 `dep.png`·`dep2.png`(깊이 지도). 없는 WebGL 대체 그림도 `pic.jpg`를 쓴다. three.js는 CDN r128.
+- 연결은 DB가 아니라 `index.html`의 `window.IBA_EXHIBITS`에서만 한다: `w-renaissance` → 시작 장면 0(아테네 학당), `w-greek-culture` → 시작 장면 12(소크라테스의 죽음). 메인 노드이므로 버튼은 상세 패널이 아니라 기록 열람 창 머리의 ANNEX 옆 「EXHIBIT · 도판 열람」이다.
+- 창은 `IbaExhibitDialog`(지구본 창과 같은 `tl-mapmodal` 틀, iframe `?embed=1#s<n>`). `embed=1`이면 전시 페이지가 자기 상단 바를 숨긴다. iframe 안의 ESC는 같은 출처 iframe 창에 건 keydown으로 닫는다.
+- 출처 표시 금지 규칙에 따라 원본의 「퍼블릭 도메인·위키미디어 커먼즈」 문장을 뺐고, 「기원전 399년」은 「399 BCE」로 고쳤다. 인물 비정·해석 문장은 원문의 유보 표현 그대로 둔다.
