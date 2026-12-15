@@ -66106,6 +66106,10 @@ function IbaGlobeDialog({ event, track, startYear, startRecord, label, onClose, 
 window.IBA_EXHIBITS = {
   'w-renaissance':   { src: 'exhibits/athens/index.html', start: 0,  title: '아테네 학당 · 소크라테스의 죽음' },
   'w-greek-culture': { src: 'exhibits/athens/index.html', start: 12, title: '소크라테스의 죽음 · 아테네 학당' },
+  /* 유럽·미주 고대 — 그림은 Google Arts & Culture 수록작 중 소장 기관이 공개(CC0·퍼블릭 도메인)한 것만 (2026-12-15) */
+  'w-greco-persian': { src: 'exhibits/thermopylae/index.html', start: 0, title: '테르모필레의 레오니다스' },
+  'w-athens':        { src: 'exhibits/parthenon/index.html',   start: 0, title: '파르테논 신전의 폐허' },
+  'w-rome-emp':      { src: 'exhibits/rome/index.html',        start: 0, title: '고대 로마 · 판테온 내부' },
 };
 function IbaExhibitDialog({ exhibit, label, onClose }) {
   const frameRef = useRefTC(null);

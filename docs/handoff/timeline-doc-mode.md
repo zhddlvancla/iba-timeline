@@ -123,3 +123,11 @@ Related: [timeline-node-terminology](timeline-node-terminology.md)
 - 연결은 DB가 아니라 `index.html`의 `window.IBA_EXHIBITS`에서만 한다: `w-renaissance` → 시작 장면 0(아테네 학당), `w-greek-culture` → 시작 장면 12(소크라테스의 죽음). 메인 노드이므로 버튼은 상세 패널이 아니라 기록 열람 창 머리의 ANNEX 옆 「EXHIBIT · 도판 열람」이다.
 - 창은 `IbaExhibitDialog`(지구본 창과 같은 `tl-mapmodal` 틀, iframe `?embed=1#s<n>`). `embed=1`이면 전시 페이지가 자기 상단 바를 숨긴다. iframe 안의 ESC는 같은 출처 iframe 창에 건 keydown으로 닫는다.
 - 출처 표시 금지 규칙에 따라 원본의 「퍼블릭 도메인·위키미디어 커먼즈」 문장을 뺐고, 「기원전 399년」은 「399 BCE」로 고쳤다. 인물 비정·해석 문장은 원문의 유보 표현 그대로 둔다.
+
+### 유럽·미주 고대 도판 열람 3건 — 2026-12-15
+
+- 사용자 지시: Google Arts & Culture의 작품으로 같은 구성을 더 만든다. Arts & Culture는 **작품 고르기에만** 쓰고, 파일은 소장 기관의 공개 다운로드(Met Open Access, NGA IIIF)에서 받는다. 공개 저장소이고 화면에 출처를 쓰지 않으므로 CC0·퍼블릭 도메인만 쓴다(CC BY·비상업·권리 미표시 제외). 작품·권리·근거 목록은 `exhibits/ATTRIBUTION.md`.
+- 공통 엔진: `exhibits/_shared/exhibit.js`·`exhibit.css`. 각 전시 `index.html`은 `window.EXHIBIT`(그림 1~2점, 장면 배열)만 둔다. 그림이 둘이면 아치·통로 너머 방 B가 생긴다. 깊이 지도는 쓰지 않는다(첫 전시도 D:0이라 효과가 없었다). 밝은 종이 소묘에서 주사선이 도드라져 새 전시의 주사선은 첫 전시의 절반 농도다. athens는 손대지 않았다.
+- 연결: `w-greco-persian` → `thermopylae`(다비드 「테르모필레의 레오니다스」 습작), `w-athens` → `parthenon`(기퍼드 「파르테논 신전의 폐허」), `w-rome-emp` → `rome`(판니니 「고대 로마」 → 「판테온 내부」).
+- 설명 근거: 파르테논·판테온은 NGA 해설, 레오니다스는 Met 작품 정보와 위키백과 항목. 「고대 로마」는 해설문을 얻지 못해 그림 속 유명 기념물·조각의 식별과 일반 사실만 적고, 주문자·인물 신원은 쓰지 않았다.
+- 장면 상자는 그림 픽셀(긴 변 2000px) 기준이다. 새 전시를 만들 때는 모든 상자를 그림 위에 한꺼번에 그려 보는 임시 화면으로 위치를 확인한 뒤 지운다.

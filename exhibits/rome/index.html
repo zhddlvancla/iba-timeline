@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VESTIGIUM · 고대 로마와 판테온</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/exhibit.css">
+</head>
+<body>
+<script>
+/* 도판 A: 조반니 파올로 판니니, 「고대 로마」(메트로폴리탄 미술관 52.63.1, 퍼블릭 도메인)
+   도판 B: 같은 화가, 「판테온 내부」(워싱턴 국립미술관 1939.1.24, CC0). 근거는 exhibits/ATTRIBUTION.md */
+window.EXHIBIT={
+  title:'고대 로마와 판테온',
+  topRight:'판니니 1757 · 1734년경',
+  pics:[
+    {key:'A',src:'ancient-rome.jpg',W:2000,H:1545,ko:'고대 로마',en:'Ancient Rome',by:'판니니 · 1757'},
+    {key:'B',src:'pantheon.jpg',W:1538,H:2000,ko:'판테온 내부',en:'Interior of the Pantheon',by:'판니니 · 1734년경'}
+  ],
+  steps:[
+    {pic:'A',intro:true,html:`<h1 class="big">Ancient<br>Rome</h1><div class="introrow"><p class="ko">고대 로마<span>조반니 파올로 판니니 · 1757 · 유화</span></p><p class="lede">판니니는 로마의 고대 기념물과 조각을 상상 속 화랑 하나에 모아 그렸다. 벽에 걸린 그림 하나하나가 실제 로마의 유적이고, 바닥에 놓인 조각들도 실제 고대 조각을 옮긴 것이다.</p></div>`},
+    {pic:'A',box:[1150,910,1350,1120],en:'The Pantheon',name:'판테온',who:'모든 신을 위한 신전',
+     html:`<p>오른쪽 아래 큰 그림 속 둥근 지붕의 건물이 <b>판테온</b>이다. 2세기 하드리아누스 황제 때 지금의 모습으로 다시 지었다.</p><p class="look">앞쪽에는 기둥이 늘어선 현관이, 뒤에는 거대한 돔이 붙어 있다. 그리스식 신전 정면과 로마식 둥근 지붕이 한 건물에 합쳐졌다.</p><p class="note">이 건물의 안쪽은 다음 방의 그림에서 열람한다.</p>`},
+    {pic:'A',box:[1150,630,1360,820],en:'The Colosseum',name:'콜로세움',who:'원형 경기장',
+     html:`<p>그 위의 그림은 <b>콜로세움</b>이다. 1세기 베스파시아누스 황제가 짓기 시작해 80 CE 그의 아들 티투스 때 완성한 원형 경기장이다.</p><p class="look">검투사 경기와 맹수 사냥 같은 구경거리가 열렸다. 황제는 시민에게 볼거리를 베풀어 인기를 얻었다.</p>`},
+    {pic:'A',box:[45,880,260,1080],en:'Arch of Constantine',name:'콘스탄티누스 개선문',who:'세 개의 아치',
+     html:`<p>왼쪽 아래의 세 갈래 아치 그림은 <b>콘스탄티누스 개선문</b>이다.</p><p class="look">콘스탄티누스 황제가 312년 밀비우스 다리 전투에서 이긴 것을 기념해 315 CE 세웠다. 로마의 개선문은 전쟁에서 이긴 장군이나 황제의 승리를 기리는 기념물이다.</p>`},
+    {pic:'A',box:[160,950,350,1350],en:'Hercules',name:'몽둥이에 기댄 헤라클레스',who:'근육질의 거상',
+     html:`<p>개선문 그림 앞, 몽둥이에 몸을 기대고 쉬는 거대한 남자 조각은 <b>파르네세의 헤라클레스</b>로 보인다.</p><p class="look">로마의 카라칼라 욕장 터에서 발굴된 대리석상이다. 열두 가지 과업을 마친 영웅이 지쳐 쉬는 모습이다.</p>`},
+    {pic:'A',box:[490,1140,790,1340],en:'The Dying Gaul',name:'쓰러진 전사',who:'바닥에 기댄 조각',
+     html:`<p>앞쪽 받침대 위에 쓰러져 몸을 기댄 남자 조각은 <b>죽어 가는 갈리아인</b>으로 보인다.</p><p class="look">상처 입고 쓰러진 이방인 전사를 그린 조각이다. 그리스 페르가몬의 청동 원작을 로마 시대에 대리석으로 옮긴 것으로 알려져 있다.</p>`},
+    {pic:'A',box:[1720,870,2000,1310],en:'Laocoön',name:'라오콘 군상',who:'뱀과 싸우는 세 사람',
+     html:`<p>오른쪽, 몸을 비틀며 뱀에 감긴 세 사람의 조각이 <b>라오콘 군상</b>이다.</p><p class="look">트로이의 사제 라오콘과 두 아들이 거대한 뱀에게 공격당하는 장면이다. 1506년 로마에서 발굴되어 르네상스 미술가들에게 큰 충격을 주었다.</p>`},
+    {pic:'A',box:[720,1030,1250,1510],en:'Visitors in the Gallery',name:'화랑의 사람들',who:'그림을 보고 베끼는 사람들',
+     html:`<p>가운데에는 18세기 옷차림의 신사들이 그림을 들여다보고, 앞쪽 바닥의 두 젊은이는 그림을 펼쳐 놓고 베끼고 있다.</p><p class="look">고대 로마의 유적은 이 시대 사람들에게 보고 배워야 할 본보기였다. 유적을 그린 그림은 로마를 찾은 여행자들이 사 가는 기념물이기도 했다.</p><p class="note">이제 판테온 안으로 들어간다.</p>`},
+    {pic:'B',big:true,html:`<h1 class="big">Interior of<br>the Pantheon</h1><div class="introrow"><p class="ko">판테온 내부<span>조반니 파올로 판니니 · 1734년경 · 유화</span></p><p class="lede">2세기 하드리아누스 황제 때 지은 이 둥근 신전은 609년 크리스트교 성당으로 바뀐 덕분에 거의 온전히 남았다. 판니니의 시대에도 지금처럼 로마에서 손꼽히는 명소였다.</p></div>`},
+    {pic:'B',box:[640,100,1080,340],en:'The Oculus',name:'하늘로 난 구멍',who:'돔 꼭대기의 오쿨루스',
+     html:`<p>돔 한가운데에 둥근 구멍이 뚫려 있고, 그 너머로 구름 낀 파란 하늘이 보인다. 이 구멍을 <b>오쿨루스</b>(눈)라고 한다.</p><p class="look">건물 안의 빛은 대부분 이 구멍 하나로 들어온다. 돔 안쪽은 네모난 홈을 층층이 파서 무게를 줄였다.</p><p>판테온의 돔은 철근 없이 콘크리트로 지은 돔 가운데 지금도 세계에서 가장 크다.</p>`},
+    {pic:'B',box:[840,1200,1080,1620],en:'Toward the Door',name:'입구 쪽 풍경',who:'현관 기둥과 광장',
+     html:`<p>화가는 건물 안쪽 깊숙한 곳에서 입구를 바라보는 자리에 섰다.</p><p class="look">열린 문 너머로 현관의 거대한 기둥들이 보이고, 그 바깥 광장의 오벨리스크도 살짝 보인다.</p>`},
+    {pic:'B',box:[640,1320,820,1580],en:'Altars in the Niches',name:'벽감의 조각',who:'신전에서 성당으로',
+     html:`<p>둥근 벽을 따라 기둥으로 둘러싼 벽감이 있고, 그 안에 조각상과 제단이 놓여 있다.</p><p class="look">고대에는 신들을 모신 신전이었지만, 성당이 된 뒤로는 크리스트교의 예배 공간으로 쓰였다. 위쪽 띠에 새겨진 라틴어 글귀도 성서 시편의 구절이다.</p>`},
+    {pic:'B',box:[0,1600,1538,2000],en:'Romans and Travelers',name:'모여든 사람들',who:'기도하고, 이야기하고, 올려다보는',
+     html:`<p>바닥에는 외국인 여행자와 온갖 신분의 로마 사람들이 섞여 있다.</p><p class="look">무릎 꿇고 기도하는 사람, 모여서 이야기하는 사람, 고개를 들어 건물을 감탄하며 올려다보는 사람이 함께 그려졌다.</p>`},
+    {pic:'B',cam:{p:[0,4.6,-36.4],t:[0,4.4,-45]},en:'A View Too Wide',name:'한 자리에서는 볼 수 없는 장면',who:'화가가 늘린 원근',
+     html:`<p>건축과 무대 미술을 배운 판니니는 원근을 조작해, 실제로는 어느 한 자리에서도 볼 수 없을 만큼 넓은 실내를 한 화면에 담았다.</p><p class="look">돔 꼭대기와 바닥, 좌우의 벽감이 한꺼번에 보이는 것은 그 때문이다. 정확해 보이는 기록화에도 화가의 선택이 들어 있다.</p>`}
+  ],
+  credit:'그림: 조반니 파올로 판니니, 「고대 로마」(Ancient Rome), 1757, 유화, 뉴욕 메트로폴리탄 미술관. 같은 화가, 「판테온 내부」(Interior of the Pantheon, Rome), 1734년경, 유화, 워싱턴 국립미술관.'
+};
+</script>
+<script src="../../iba-emblem.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../_shared/exhibit.js"></script>
+</body>
+</html>
