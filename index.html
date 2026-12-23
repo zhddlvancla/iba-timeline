@@ -700,11 +700,6 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
 /* --- MIDDLE: side meta panel --- */
 .subnav__mnemo{position:relative;flex:1;width:100%;min-height:120px;padding:0;border:0;background:transparent;cursor:pointer;display:block;overflow:hidden}
 .subnav__mnemo:focus-visible{outline:1.5px solid var(--amber);outline-offset:-2px}
-.subnav__mnemo-shapes{flex:none;display:flex;justify-content:center;gap:6px;padding-top:4px}
-.subnav__mnemo-shapes button{font-family:inherit;font-size:12px;line-height:1.3;letter-spacing:.04em;white-space:nowrap;padding:3px 8px;background:transparent;border:1px solid rgba(63,174,116,.3);color:var(--ink-3,#5f8f74);cursor:pointer}
-.subnav__mnemo-shapes button:hover,.subnav__mnemo-shapes button[aria-checked="true"]{border-color:rgba(63,174,116,.85);color:#7fe0ab}
-.subnav__mnemo-shapes button[aria-checked="true"]{background:rgba(63,174,116,.14)}
-.subnav__mnemo-shapes button:focus-visible{outline:1.5px solid var(--amber);outline-offset:1px}
 .subnav__mnemo-stage{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(63,174,116,.13) 0%,rgba(63,174,116,.05) 36%,rgba(63,174,116,0) 66%)}
 .subnav__mnemo-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .subnav__sidemeta{
@@ -4437,7 +4432,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
 <script src="semantic-search.js?v=20261026g"></script>
 <!-- 므네모시네 대조 — 검색창 채팅. 기록과 총람의 문장을 그대로 돌려준다 -->
 <script src="mnemosyne-chat.js?v=20261209j"></script>
-<script src="mnemosyne-particles.js?v=20261223d"></script>
+<script src="mnemosyne-particles.js?v=20261223f"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -94605,11 +94600,6 @@ function SubNav({ tracks, setTracks, query, setQuery, focusedTrack, onFocusTrack
   const activeCount = Object.values(tracks).filter(Boolean).length;
   // 대응요원 접속 — 상황판을 왜곡 대응 모드로 바꾼다
   const resp = accessMode === 'response';
-  const [mnemoShape, setMnemoShape] = useState(() => {   // 므네모시네 입자 형태 — 접속하는 동안 기억
-    try { const s = sessionStorage.getItem('iba.mnemo.shape'); if (MNEMO_SHAPES.some(m => m[0] === s)) return s; } catch (e) {}
-    return 'hourglass';
-  });
-  const pickMnemoShape = (s) => { setMnemoShape(s); try { sessionStorage.setItem('iba.mnemo.shape', s); } catch (e) {} };
   const riskCount = TIMELINE_DATA.events.filter(e => e.risk).length;
 
   // 검색어 매칭 카운트 — 활성 트랙·포커스 조건도 함께 적용
@@ -94830,13 +94820,8 @@ function SubNav({ tracks, setTracks, query, setQuery, focusedTrack, onFocusTrack
             입자를 누르면 파동이 퍼지며 므네모시네 대조 창이 열린다( / 키도 같다). */}
         <button type="button" className="subnav__mnemo" onClick={openChat} aria-haspopup="dialog" aria-expanded={chat}
                 aria-label="므네모시네 대조 · 질의" title="므네모시네에게 묻기 ( / )">
-          <MnemoParticles shape={mnemoShape}/>
+          <MnemoParticles/>
         </button>
-        <div className="subnav__mnemo-shapes" role="radiogroup" aria-label="므네모시네 입자 형태">
-          {MNEMO_SHAPES.map(([id, ko]) => (
-            <button key={id} type="button" role="radio" aria-checked={mnemoShape === id} onClick={() => pickMnemoShape(id)}>{ko}</button>
-          ))}
-        </div>
         {chat && ReactDOM.createPortal(<MnemoChat onClose={closeChat} onPick={pickNode}/>, document.body)}   {/* 확대 중 머리 패널이 접혀도 창은 남게 body에 띄운다 */}
       </div>
     </div>
@@ -94844,16 +94829,18 @@ function SubNav({ tracks, setTracks, query, setQuery, focusedTrack, onFocusTrack
 }
 
 // 므네모시네 입자 그림판 (mnemosyne-particles.js)
-const MNEMO_SHAPES = [['hourglass', '모래시계'], ['sphere', '구형'], ['scatter', '흩어짐']];
-function MnemoParticles({ shape }) {
+// 사이트 동작(iba:react — 효과음이 울리는 지점)과 관내 방송에 맞춰 입자가 반응하고, 형태가 무작위로 바뀐다
+function MnemoParticles() {
   const host = useRef(null);
-  const part = useRef(null);
   useEffect(() => {
     if (!host.current || !window.MnemosyneParticles) return;
-    const p = part.current = window.MnemosyneParticles.mount(host.current, shape);
-    return () => { part.current = null; p.destroy(); };
+    const p = window.MnemosyneParticles.mount(host.current);
+    const onAct = (e) => p.react(e.detail);
+    const onBc = (e) => { if (e.detail) p.react('broadcast'); };
+    window.addEventListener('iba:react', onAct);
+    window.addEventListener('vestigia-bc', onBc);
+    return () => { window.removeEventListener('iba:react', onAct); window.removeEventListener('vestigia-bc', onBc); p.destroy(); };
   }, []);
-  useEffect(() => { if (part.current) part.current.setShape(shape); }, [shape]);
   return <span className="subnav__mnemo-stage" ref={host}/>;
 }
 
@@ -98538,6 +98525,12 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
    늘어나면 모바일에서 리소스 문제가 생기므로 엔진 하나만 쓴다.
    ============================================================ */
 (function () {
+  /* 효과음이 울리는 동작을 므네모시네 입자에도 알린다(iba:react). 음소거 중에도 보낸다 */
+  var A = window.DENDRO_AUDIO, play = A && A.sfx;
+  if (play) A.sfx = function (name) {
+    window.dispatchEvent(new CustomEvent('iba:react', { detail: name }));
+    return play.apply(A, arguments);
+  };
   /* 열림·닫힘 소리는 상태 핸들러(openSync/closeSync 등)가 직접 낸다.
      여기서 또 울리면 같은 소리가 두 번 겹치므로 아래 요소는 위임에서 제외한다. */
   var SKIP = '.notice-actions button, .btn-sync, .sync-close, .detail__close, .tl-mapmodal__close,' +

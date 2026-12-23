@@ -1,12 +1,13 @@
 /* 므네모시네 입자 — 기록줄기 머리 오른쪽 칸(2026-12-23 사용자 지시).
  * 사용자가 준 「MNEMOSYNE 실시간 입자」 코드에서 입자 계산·그리기만 옮기고, 조절판·마이크·내려받기는 뺐다.
  * 입자 수·반응 세기는 칸 크기에 맞춘다. 모래시계 형태·심록 색 비율·흐름 속도 0.5는 원본 기본값 그대로다.
- * 형태는 모래시계(hourglass)·구형(sphere)·흩어짐(scatter) 셋이며, 바꾸면 입자가 부드럽게 옮겨 가고 색 비율도 함께 바뀐다.
- * window.MnemosyneParticles.mount(host, shape) → { setShape, wave, destroy } */
+ * 형태는 모래시계(hourglass)·구형(sphere)·흩어짐(scatter) 셋이며, 사이트에서 일어나는 동작에 맞춰 무작위로 바뀐다(respond).
+ * 고르는 단추는 두지 않는다(사용자 결정). 바뀔 때 입자가 부드럽게 옮겨 가고 색 비율도 함께 바뀐다.
+ * window.MnemosyneParticles.mount(host) → { react, wave, destroy } */
 (function () {
   "use strict";
   window.MnemosyneParticles = { mount: mount };
-  function mount(host, firstShape) {
+  function mount(host) {
     var canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
     host.appendChild(canvas);
@@ -217,6 +218,7 @@
     function setShape(name) {
       if (!PROFILES[name] || name === shape) return;
       shape = name;
+      host.setAttribute("data-shape", name);
       targetProfile = PROFILES[name];
       scatterTarget = name === "scatter" ? 1 : 0;
       colorTarget = SHAPE_COLORS[name];
@@ -399,10 +401,38 @@
     /* ---------- 파동 ---------- */
     var waves = [];
     var waveSeq = 0;
+    var lastWave = -1e9;
     function triggerWave() {
+      var t = performance.now();
+      if (t - lastWave < 300) return;   /* 한 번 누를 때 겹쳐 들어온 신호는 파동 하나로 친다 */
+      lastWave = t;
       waveSeq += 1;
       waves.push({ id: waveSeq, r: 0 });
       if (waves.length > 4) waves.shift();
+    }
+
+    /* ---------- 사이트 동작에 대한 반응 ----------
+       chance: 형태가 바뀔 확률. 형태는 지금 것을 뺀 둘 가운데서 뽑고, 2.2초 안에는 다시 바꾸지 않는다.
+       몸짓은 파동(중심에서 퍼짐)과 휘돌기(무리 전체가 돌며 흐름이 잠깐 빨라짐) 가운데 하나다. */
+    var CHANCE = { select: 0.7, open: 0.85, close: 0.85, transition: 1, alert: 1, click: 0.4 };
+    var swirlKick = 0;      /* 다음 프레임에 한 번 실어 주는 회전 힘 */
+    var flowBoost = 0;      /* 흐름 가속분, 서서히 0으로 */
+    var lastShape = -1e9;
+    var lastMove = -1e9;
+    function respond(kind) {
+      if (!host.clientWidth) return;   /* 확대·강의 모드로 칸이 접혀 있으면 쌓아 두지 않는다 */
+      var t = performance.now();
+      if (t - lastMove >= 300) {
+        lastMove = t;
+        if (CHANCE[kind] && !reducedMotion && Math.random() < 0.5) {
+          swirlKick = Math.random() < 0.5 ? 1 : -1;
+          flowBoost = 2.2;
+        } else triggerWave();
+      }
+      if (t - lastShape < 2200 || Math.random() >= (CHANCE[kind] || 0)) return;
+      lastShape = t;
+      var others = Object.keys(PROFILES).filter(function (n) { return n !== shape; });
+      setShape(others[Math.random() < 0.5 ? 0 : 1]);
     }
 
     /* ---------- 메인 루프 ---------- */
@@ -480,6 +510,10 @@
       if (sizeScale < 0.85) sizeScale = 0.85;
       else if (sizeScale > 1.45) sizeScale = 1.45;
       var wobbleT = time * 0.9;
+      flowBoost *= Math.exp(-dt * 1.6);
+      var flowNow = flow * (1 + flowBoost);
+      var kickNow = swirlKick * 2.6;
+      swirlKick = 0;
 
       for (var i = 0; i < activeCount; i++) {
         var y = pY[i];
@@ -489,7 +523,7 @@
         var neck = NECK_LUT[lutIdx];
 
         /* 흐름: 좁은 지점에서 빨라지고, 양 끝에서 되돌아옴 */
-        y += pDirSpeed[i] * flow * (0.5 + 2.0 * neck) * 0.115 * dt;
+        y += pDirSpeed[i] * flowNow * (0.5 + 2.0 * neck) * 0.115 * dt;
         if (y > 1) y -= 2;
         else if (y < -1) y += 2;
         pY[i] = y;
@@ -497,7 +531,7 @@
         /* 회전: 위쪽과 아래쪽 소용돌이가 반대로 돌고, 좁은 지점에서 부드럽게 전환 */
         var rot = ROT_LUT[lutIdx];
         if (y < 0) rot = -rot;
-        var theta = pTheta[i] + rot * flow * (0.55 + 0.5 * neck) * dt;
+        var theta = pTheta[i] + rot * flowNow * (0.55 + 0.5 * neck) * dt;
         if (theta >= TWO_PI) theta -= TWO_PI;
         else if (theta < 0) theta += TWO_PI;
         pTheta[i] = theta;
@@ -533,6 +567,12 @@
             vx += ((-dy / dist) * swirl + pointer.vx * 1.6 * fall * reactScale) * dt;
             vy += ((dx / dist) * swirl + pointer.vy * 1.6 * fall * reactScale) * dt;
           }
+        }
+
+        /* 휘돌기: 중심을 축으로 무리 전체를 한 번 돌려 민다 */
+        if (kickNow) {
+          vx -= (sy - CY) * kickNow;
+          vy += (sx - CX) * kickNow;
         }
 
         /* 파동: 중심에서 퍼지는 고리가 닿으면 바깥으로 밀어냄 */
@@ -677,17 +717,11 @@
         ctx.globalCompositeOperation = "source-over";
       }
     }
-    if (firstShape && PROFILES[firstShape] && firstShape !== shape) {   /* 처음부터 고른 형태로 시작한다 */
-      setShape(firstShape);
-      currentProfile = targetProfile.slice();
-      scatterAmt = scatterTarget;
-      curAlphaMul = colorTarget.alphaMul;
-      colorTransStart = -10;
-    }
+    host.setAttribute("data-shape", shape);
     raf = requestAnimationFrame(frame);
 
     return {
-      setShape: setShape,
+      react: respond,
       wave: triggerWave,
       destroy: function () {
         cancelAnimationFrame(raf);
