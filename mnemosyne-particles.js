@@ -1,413 +1,224 @@
 /* 므네모시네 입자 — 기록줄기 머리 오른쪽 칸(2026-12-23 사용자 지시).
- * 사용자가 준 「MNEMOSYNE 실시간 입자」 코드에서 입자 계산·그리기만 옮기고, 조절판·마이크·내려받기는 뺐다.
- * 입자 수·반응 세기는 칸 크기에 맞춘다. 모래시계 형태·심록 색 비율·흐름 속도 0.5는 원본 기본값 그대로다.
+ * 이어진 얇은 면(구면·모래시계 면)을 그래픽 카드에서 비틀고 접어 막과 결을 만든다. 입자마다 계산하는 반복문은 없다.
  * 형태는 모래시계(hourglass)·구형(sphere)·흩어짐(scatter) 셋이며, 사이트에서 일어나는 동작에 맞춰 무작위로 바뀐다(respond).
- * 고르는 단추는 두지 않는다(사용자 결정). 바뀔 때 입자가 부드럽게 옮겨 가고 색 비율도 함께 바뀐다.
+ *   모래시계 — 잔주름이 이는 두 겹 막과 목을 지나는 모래 줄기 / 구형 — 몽글몽글한 덩어리 / 흩어짐 — 크게 펼쳐진 주름 막
+ * 형태가 바뀌는 동안에는 가운데로 모이며 고운 가루로 풀렸다가 다음 형태로 뭉친다.
+ * 고르는 단추는 두지 않는다(사용자 결정). 색은 심록 계열만 쓴다.
  * window.MnemosyneParticles.mount(host) → { react, wave, destroy } */
 (function () {
   "use strict";
   window.MnemosyneParticles = { mount: mount };
+
+  var SHAPES = ["hourglass", "sphere", "scatter"];
+  var MAX = 40000;
+
+  var VS = [
+    "precision highp float;",
+    "attribute vec3 aN;",       /* 구면 위의 점 */
+    "attribute vec4 aR;",       /* 고정 난수 */
+    "uniform vec2 uRes, uPtr, uPv;",
+    "uniform vec3 uW;",         /* 형태 비중: 모래시계·구형·흩어짐 */
+    "uniform vec4 uWave;",      /* 파동 네 개의 반지름(R 단위, 음수면 없음) */
+    "uniform float uPh, uFall, uR, uDpr, uCloud, uSpin, uPs, uGain;",
+    "varying vec4 vC;",
+    "float tanh2(float x) { float e = exp(-2.0 * x); return (1.0 - e) / (1.0 + e); }",   /* WebGL1에는 tanh가 없다 */
+    "mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }",
+    /* 접기: 상수항을 빼서 중심이 떠내려가지 않게 한다 */
+    "vec3 bend(vec3 p, float a, float f, vec3 o) { return a * (sin(f * p + o) - 0.75 * sin(o)); }",
+    "vec3 fold(vec3 p, float t) {",
+    "  p += bend(p.yzx, 0.60, 1.9, vec3(0.0, 1.7, 3.9) + t * vec3(0.9, 0.7, 0.8));",
+    "  p += bend(p.zxy, 0.50, 2.6, vec3(2.1, 0.4, 5.2) - t * vec3(0.6, 0.9, 0.5));",
+    "  p += bend(p.yzx, 0.26, 3.9, vec3(4.4, 2.6, 0.9) + t * vec3(0.8, 0.5, 1.0));",
+    "  p += bend(p.zxy, 0.12, 6.2, vec3(1.3, 3.3, 2.2) - t * vec3(1.1, 0.7, 0.9));",
+    "  return p;",
+    "}",
+    "float lump(vec3 p, float t) {",
+    "  float a = sin(4.1 * p.x + t) * sin(3.8 * p.y + 1.3 - t * 0.6)",
+    "    + sin(3.9 * p.y + 2.0 + t * 0.5) * sin(4.1 * p.z + t * 0.8)",
+    "    + sin(3.7 * p.z + 0.7) * sin(4.0 * p.x + 4.0 - t * 0.7);",
+    "  return 0.80 + 0.13 * (sqrt(a * a + 0.22) - 0.45);",
+    "}",
+    /* 모래시계 반지름: 목은 가늘고 어깨는 둥글다 */
+    "float glass(float a) { float c = max(a - 0.5, 0.0) / 0.515; return 0.035 + 0.78 * smoothstep(0.0, 0.52, a) * sqrt(max(0.0, 1.0 - c * c)); }",
+    "vec3 stage(float u, float d, float m, float g) {",
+    "  vec3 c = mix(vec3(0.071, 0.329, 0.212), vec3(0.118, 0.478, 0.322), g);",
+    "  c = mix(c, mix(vec3(0.180, 0.620, 0.420), vec3(0.247, 0.682, 0.455), g), smoothstep(d - 0.05, d + 0.05, u));",
+    "  return mix(c, mix(vec3(0.341, 0.788, 0.541), vec3(0.498, 0.878, 0.671), g), smoothstep(d + m - 0.05, d + m + 0.05, u));",
+    "}",
+    "void main() {",
+    "  vec3 n = aN;",
+    /* 모래시계 */
+    "  float sand = step(0.965, aR.x);",
+    "  float s = fract(n.y * 0.5 + 0.5 + uFall * mix(0.035, 0.16, sand) * mix(1.0, 0.7 + 0.6 * aR.z, sand)) * 2.0 - 1.0;",
+    "  s = -s;",                /* 모래는 아래로 흐른다 */
+    "  float a = abs(s), th = atan(n.z, n.x) + uPh * 0.22 * sign(s) * smoothstep(0.0, 0.3, a);",
+    "  float inner = step(0.66, aR.x) * (1.0 - sand);",
+    "  float rad = glass(a) * mix(1.0, 0.58, inner);",
+    "  rad *= 1.0 + smoothstep(0.08, 0.45, a) * (0.07 * sin(3.0 * th + 4.2 * s + uPh * 0.9 + inner * 2.0) + 0.05 * sin(5.0 * th - 6.0 * s - uPh * 0.7));",
+    "  rad = mix(rad, 0.022 * aR.y, sand);",
+    "  vec3 hg = vec3(cos(th) * rad, s * 0.94, sin(th) * rad);",
+    "  float cloth = smoothstep(0.06, 0.5, a) * (1.0 - sand);",
+    "  vec3 hw = hg * 2.1 + bend(hg.zxy, 0.5, 3.1, vec3(1.0, 2.6, 0.3) + uPh * vec3(0.5, 0.8, 0.6));",
+    "  hg += cloth * vec3(0.13, 0.05, 0.13) * sin(3.1 * hw.yzx + inner * 1.6 + uPh * vec3(0.7, -0.5, 0.6));",
+    "  float hgFade = mix(1.0, 0.5, smoothstep(0.88, 1.0, a)) * mix(1.0, (1.0 - smoothstep(0.55, 0.8, a)) * (1.0 - smoothstep(-0.02, 0.10, s)), sand);",
+    /* 구형: 변형된 표면의 법선으로 뒷면을 죽여 속이 찬 덩어리로 보이게 한다 */
+    "  float t2 = uPh * 0.8;",
+    "  vec3 t = normalize(cross(n, vec3(0.31, 0.93, 0.17))), b = cross(n, t);",
+    "  vec3 na = normalize(n + t * 0.04), nb = normalize(n + b * 0.04);",
+    "  vec3 sp = n * lump(n, t2);",
+    "  vec3 sn = normalize(cross(na * lump(na, t2) - sp, nb * lump(nb, t2) - sp));",
+    "  sn *= sign(dot(sn, n));",
+    /* 흩어짐: 크게 접힌 막. 칸 밖으로 나가지 않게 가장자리를 부드럽게 누른다 */
+    "  vec3 sc = fold(n * 1.02, uPh * 1.3);",
+    "  sc.xz = rot(uPh * 0.25) * sc.xz;",
+    "  sc *= 0.56;",
+    "  vec3 q = sc * sc; float m = pow(dot(q, q), 0.25);",
+    "  float mk = (m < 0.55 ? m : 0.55 + 0.36 * tanh2((m - 0.55) / 0.36)) / max(m, 0.0001);",
+    "  sc *= mk;",
+    /* 섞기 + 전환 중의 가루 */
+    "  vec3 p = hg * uW.x + sp * uW.y + sc * uW.z;",
+    "  vec3 j = aR.yzw - 0.5;",
+    "  p = p * (1.0 - 0.16 * uCloud) + j * uCloud * 0.75;",
+    "  p += j * 0.018;",
+    /* 파동·휘돌기·포인터 */
+    "  float rr = length(p.xy);",
+    "  vec4 wd = (vec4(rr) - uWave) * 6.0;",
+    "  vec4 we = exp(-wd * wd) * step(vec4(0.0), uWave) * max(vec4(0.0), 1.0 - uWave * 0.6);",
+    "  float w = dot(we, vec4(1.0)) * smoothstep(0.04, 0.35, rr);",
+    "  p.xy *= 1.0 + 0.15 * w * (1.0 - smoothstep(0.75, 1.0, rr));",
+    "  p.xy = rot(uSpin * (1.15 - rr * 0.6)) * p.xy;",
+    "  vec2 d = p.xy - uPtr; float dl = length(d) + 0.0001;",
+    "  float f = max(0.0, 1.0 - dl / 0.5); f *= f * uPs;",
+    "  p.xy += (vec2(-d.y, d.x) * 1.3 + d * 0.55 + uPv) * f;",
+    "  float edge = length(p.xy); p.xy *= edge > 0.84 ? (0.84 + 0.15 * tanh2((edge - 0.84) / 0.15)) / edge : 1.0;",
+    "  float rim = 1.0 - 0.8 * smoothstep(0.82, 0.97, edge);",   /* 가장자리에 눌려 몰린 입자가 흰 테로 보이지 않게 */
+    "  gl_Position = vec4(p.xy * uR / uRes * 2.0, 0.0, 1.0);",
+    /* 밝기: 깊이와 형태별 음영 */
+    "  float depth = clamp(0.5 + 0.55 * p.z, 0.0, 1.0);",
+    "  float bHg = (0.26 + 0.74 * depth) * mix(0.55, 1.0, smoothstep(0.0, 0.3, a)) * hgFade * mix(1.0, 0.75, inner) * mix(1.0, 1.35, sand);",
+    "  float bSp = smoothstep(-0.12, 0.25, sn.z) * (0.34 + 1.35 * pow(max(dot(sn, vec3(-0.42, 0.50, 0.76)), 0.0), 1.6));",
+    "  float bSc = (0.36 + 0.62 * depth) * mk * mk;",
+    "  float br = bHg * uW.x + bSp * uW.y + bSc * uW.z;",
+    "  br = mix(br, 0.16 + 0.40 * smoothstep(0.0, 0.6, rr), uCloud * 0.8) * (0.75 + 0.5 * aR.z) * (1.0 + 1.3 * w + 0.9 * f) * rim * uGain;",
+    /* 색: 왼쪽 위가 밝고 오른쪽 아래가 짙다. 형태별 심록 비율은 그대로 */
+    "  float g = clamp(0.5 + dot(p.xy, vec2(-0.40, 0.50)) + 0.16 * p.z, 0.0, 1.0);",
+    "  float u = mix(aR.w, g, 0.55);",
+    "  vec3 col = stage(u, 0.35, 0.50, aR.y) * uW.x + stage(u, 0.45, 0.38, aR.y) * uW.y + stage(u, 0.22, 0.40, aR.y) * uW.z;",
+    "  col = mix(col, vec3(0.498, 0.878, 0.671), clamp(w * 0.7 + f * 0.5, 0.0, 0.8));",
+    "  vC = vec4(col, br);",
+    "  gl_PointSize = max(1.0, (0.80 + 0.40 * aR.x + 0.30 * sand) * uDpr);",
+    "}"
+  ].join("\n");
+
+  var FS = [
+    "precision mediump float;",
+    "varying vec4 vC;",
+    "void main() {",
+    "  float k = min(1.0, vC.a * smoothstep(0.55, 0.22, length(gl_PointCoord - 0.5)));",
+    "  gl_FragColor = vec4(vC.rgb * k, k);",
+    "}"
+  ].join("\n");
+
   function mount(host) {
     var canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
     host.appendChild(canvas);
-    var raf = 0;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var offs = [];
-    function listen(type, fn) { host.addEventListener(type, fn); offs.push([type, fn]); }
-    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function on(el, type, fn) { el.addEventListener(type, fn); offs.push([el, type, fn]); }
 
-    /* ---------- 렌더러 선택 ----------
-       촘촘한 나노봇 무리(최대 100,000개)를 위해 WebGL 포인트로 그리고,
-       WebGL을 못 쓰는 환경에서는 Canvas 2D로 폴백한다. */
-    var MAX_PARTICLES = 12000;   /* 원본 100,000개는 전체 화면용 — 칸 크기에 맞춰 줄였다 */
-    var gl = null;
-    var ctx = null;
-    var glProgram = null;
-    var glBuffers = null;
-    var glUniforms = null;
-    var glAttribs = null;
-    var glFadeProgram = null;
-    var glFadeBuffer = null;
-    var glFadeAttrib = -1;
-    var glFadeUniform = null;
-
-    function replaceCanvasFor2D() {
-      var fresh = canvas.cloneNode(false);
-      canvas.parentNode.replaceChild(fresh, canvas);
-      canvas = fresh;
-      ctx = canvas.getContext("2d");
-    }
-
-    (function initRenderer() {
-      var attrs = { alpha: true, antialias: false, depth: false, stencil: false,
-        preserveDrawingBuffer: true };
-      var test = document.createElement("canvas");
-      var testGl = null;
-      try {
-        testGl = test.getContext("webgl", attrs) ||
-          test.getContext("experimental-webgl", attrs);
-      } catch (e) { testGl = null; }
-      if (!testGl) {
-        ctx = canvas.getContext("2d");
-        return;
-      }
-      try {
-        gl = canvas.getContext("webgl", attrs) ||
-          canvas.getContext("experimental-webgl", attrs);
-      } catch (e) { gl = null; }
-      if (!gl) replaceCanvasFor2D();
-    })();
-
-    if (gl) {
-      (function initGL() {
-        function compile(type, src) {
-          var sh = gl.createShader(type);
-          gl.shaderSource(sh, src);
-          gl.compileShader(sh);
-          return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
-        }
-        var vs = compile(gl.VERTEX_SHADER, [
-          "attribute vec2 aPos;",
-          "attribute vec4 aColor;",
-          "attribute float aSize;",
-          "uniform vec2 uRes;",
-          "uniform float uDpr;",
-          "varying vec4 vColor;",
-          "void main() {",
-          "  vColor = aColor;",
-          "  vec2 clip = vec2(aPos.x / uRes.x * 2.0 - 1.0,",
-          "                   1.0 - aPos.y / uRes.y * 2.0);",
-          "  gl_Position = vec4(clip, 0.0, 1.0);",
-          "  gl_PointSize = max(1.0, aSize * uDpr);",
-          "}"
-        ].join("\n"));
-        var fs = compile(gl.FRAGMENT_SHADER, [
-          "precision mediump float;",
-          "varying vec4 vColor;",
-          "void main() {",
-          "  float d = length(gl_PointCoord - vec2(0.5));",
-          "  float fall = smoothstep(0.5, 0.28, d);",
-          "  float a = vColor.a * fall;",
-          "  gl_FragColor = vec4(vColor.rgb * a, a);",
-          "}"
-        ].join("\n"));
-        if (!vs || !fs) { gl = null; replaceCanvasFor2D(); return; }
-        var prog = gl.createProgram();
-        gl.attachShader(prog, vs);
-        gl.attachShader(prog, fs);
-        gl.linkProgram(prog);
-        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-          gl = null; replaceCanvasFor2D(); return;
-        }
-        glProgram = prog;
-        gl.useProgram(prog);
-        glBuffers = {
-          pos: gl.createBuffer(),
-          col: gl.createBuffer(),
-          size: gl.createBuffer()
-        };
-        glUniforms = {
-          res: gl.getUniformLocation(prog, "uRes"),
-          dpr: gl.getUniformLocation(prog, "uDpr")
-        };
-        var posLoc = gl.getAttribLocation(prog, "aPos");
-        var colLoc = gl.getAttribLocation(prog, "aColor");
-        var sizeLoc = gl.getAttribLocation(prog, "aSize");
-        glAttribs = { pos: posLoc, col: colLoc, size: sizeLoc };
-        gl.bindBuffer(gl.ARRAY_BUFFER, glBuffers.pos);
-        gl.bufferData(gl.ARRAY_BUFFER, MAX_PARTICLES * 2 * 4, gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(posLoc);
-        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, glBuffers.col);
-        gl.bufferData(gl.ARRAY_BUFFER, MAX_PARTICLES * 4, gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(colLoc);
-        gl.vertexAttribPointer(colLoc, 4, gl.UNSIGNED_BYTE, true, 0, 0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, glBuffers.size);
-        gl.bufferData(gl.ARRAY_BUFFER, MAX_PARTICLES * 4, gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(sizeLoc);
-        gl.vertexAttribPointer(sizeLoc, 1, gl.FLOAT, false, 0, 0);
-        gl.disable(gl.DEPTH_TEST);
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.ONE, gl.ONE);
-        gl.clearColor(0, 0, 0, 0);
-        /* 짧은 잔상: 매 프레임 이전 화면을 조금씩 지워 흐름 결을 남긴다 */
-        var fvs = compile(gl.VERTEX_SHADER, [
-          "attribute vec2 aFadePos;",
-          "void main() { gl_Position = vec4(aFadePos, 0.0, 1.0); }"
-        ].join("\n"));
-        var ffs = compile(gl.FRAGMENT_SHADER, [
-          "precision mediump float;",
-          "uniform float uFade;",
-          "void main() { gl_FragColor = vec4(0.0, 0.0, 0.0, uFade); }"
-        ].join("\n"));
-        if (fvs && ffs) {
-          var fprog = gl.createProgram();
-          gl.attachShader(fprog, fvs);
-          gl.attachShader(fprog, ffs);
-          gl.linkProgram(fprog);
-          if (gl.getProgramParameter(fprog, gl.LINK_STATUS)) {
-            glFadeProgram = fprog;
-            glFadeAttrib = gl.getAttribLocation(fprog, "aFadePos");
-            glFadeUniform = gl.getUniformLocation(fprog, "uFade");
-            glFadeBuffer = gl.createBuffer();
-            gl.bindBuffer(gl.ARRAY_BUFFER, glFadeBuffer);
-            gl.bufferData(gl.ARRAY_BUFFER,
-              new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-          }
-        }
-        gl.useProgram(prog);
-      })();
-    }
-
-    /* ---------- 형태 프로파일 ----------
-       세로 위치 |y| (0=좁은 지점, 1=위/아래 끝)에 따른 반지름 비율 */
-    var PROFILE_X = [0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1];
-    var PROFILES = {
-      hourglass: [0.035, 0.24, 0.5, 0.72, 0.82, 0.78, 0.55, 0.16],
-      sphere:    [0.96, 0.953, 0.93, 0.88, 0.802, 0.686, 0.506, 0.03],   /* 원본 값은 세로로 길쭉해 세로 0.96에 맞춰 둥글게 고쳤다 */
-      scatter:   [0.3, 0.42, 0.55, 0.68, 0.78, 0.82, 0.78, 0.55]
-    };
-    /* ---------- 형태별 색 비율 (초록 계열만) ----------
-       입자마다 고정된 기준값 u(0~1)로 단계를 정하므로, 형태가 바뀌면
-       같은 입자가 점진적으로 단계를 바꾼다. 색 자체는 약 0.8초에 걸쳐 섞인다.
-       - 모래시계: 짙은 심록 35 · 심록 50 · 밝은 심록 15
-       - 구형: 짙은 심록 55 · 심록 35 · 밝은 심록 10, 밝기·채도를 낮춰 차분하게
-       - 흩어짐: 짙은 심록 15 · 심록 45 · 밝은 심록 40, 밝은 쪽이 도드라져 불안정하게
-       검은 입자는 쓰지 않는다. */
-    var GREEN_STAGES = [
-      [[18, 84, 54], [30, 122, 82]],      /* 짙은 심록 */
-      [[46, 158, 107], [63, 174, 116]],   /* 심록 */
-      [[87, 201, 138], [127, 224, 171]]   /* 밝은 심록 */
-    ];
-    function stageColors(mixTarget, amt, mul) {
-      return GREEN_STAGES.map(function (stage) {
-        return stage.map(function (c) {
-          return [
-            Math.round((c[0] + (mixTarget[0] - c[0]) * amt) * mul),
-            Math.round((c[1] + (mixTarget[1] - c[1]) * amt) * mul),
-            Math.round((c[2] + (mixTarget[2] - c[2]) * amt) * mul)
-          ];
-        });
+    /* ---------- 그리기 준비 ---------- */
+    var gl = null, ctx = null, U = null;
+    try { gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false, powerPreference: "low-power" }); } catch (e) { gl = null; }
+    function init() {
+      var prog = gl.createProgram();
+      [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (d) {
+        var sh = gl.createShader(d[0]);
+        gl.shaderSource(sh, d[1]); gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error("므네모시네 입자:", gl.getShaderInfoLog(sh));
+        gl.attachShader(prog, sh);
       });
-    }
-    var SHAPE_COLORS = {
-      hourglass: {
-        dark: 0.35, mid: 0.50, alphaMul: 1,
-        stages: stageColors([0, 0, 0], 0, 1),
-        ratio: [35, 50, 15]
-      },
-      sphere: {
-        dark: 0.55, mid: 0.35, alphaMul: 0.88,
-        stages: stageColors([86, 108, 94], 0.3, 0.88),
-        ratio: [55, 35, 10]
-      },
-      scatter: {
-        dark: 0.15, mid: 0.45, alphaMul: 1.08,
-        stages: stageColors([176, 244, 202], 0.14, 1),
-        ratio: [15, 45, 40]
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+      gl.useProgram(prog);
+      /* 활성 개수만 그려도 전체 면이 고르게 차도록 낮은 불일치 수열로 놓는다 */
+      var data = new Float32Array(MAX * 7);
+      for (var i = 0; i < MAX; i++) {
+        var y = 1 - 2 * ((0.5 + i * 0.7548776662466927) % 1), th = ((i * 0.5698402909980532) % 1) * Math.PI * 2;
+        var s = Math.sqrt(1 - y * y), o = i * 7;
+        data[o] = Math.cos(th) * s; data[o + 1] = y; data[o + 2] = Math.sin(th) * s;
+        for (var k = 3; k < 7; k++) data[o + k] = Math.random();
       }
-    };
-    var colorTarget = SHAPE_COLORS.hourglass;
-    var colorTransStart = -10;
-    var curAlphaMul = 1;
-    var currentProfile = PROFILES.hourglass.slice();
-    var targetProfile = PROFILES.hourglass;
-    var scatterAmt = 0;
-    var scatterTarget = 0;
-    var shape = "hourglass";
-    function setShape(name) {
-      if (!PROFILES[name] || name === shape) return;
-      shape = name;
-      host.setAttribute("data-shape", name);
-      targetProfile = PROFILES[name];
-      scatterTarget = name === "scatter" ? 1 : 0;
-      colorTarget = SHAPE_COLORS[name];
-      colorTransStart = time;
-      colorDirtyAll = true;
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      [["aN", 3, 0], ["aR", 4, 12]].forEach(function (a) {
+        var loc = gl.getAttribLocation(prog, a[0]);
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, a[1], gl.FLOAT, false, 28, a[2]);
+      });
+      U = {};
+      ["uRes", "uPtr", "uPv", "uW", "uWave", "uPh", "uFall", "uR", "uDpr", "uCloud", "uSpin", "uPs", "uGain"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);   /* 겹쳐도 하얗게 타지 않고 가장 밝은 심록에서 멈춘다 */
+      gl.clearColor(0, 0, 0, 0);
+      return true;
     }
-
-    function profileRadius(a) {
-      if (a <= 0) return currentProfile[0];
-      for (var i = 1; i < PROFILE_X.length; i++) {
-        if (a <= PROFILE_X[i]) {
-          var t = (a - PROFILE_X[i - 1]) / (PROFILE_X[i] - PROFILE_X[i - 1]);
-          t = t * t * (3 - 2 * t);
-          return currentProfile[i - 1] + (currentProfile[i] - currentProfile[i - 1]) * t;
-        }
-      }
-      return currentProfile[currentProfile.length - 1];
+    if (gl && !init()) {
+      gl = null;
+      var fresh = canvas.cloneNode(false);
+      host.replaceChild(fresh, canvas); canvas = fresh;
     }
+    if (!gl) ctx = canvas.getContext("2d");
+    on(canvas, "webglcontextlost", function (e) { e.preventDefault(); U = null; });
+    on(canvas, "webglcontextrestored", function () { if (init()) resize(); });
 
-    /* ---------- 입자 풀 (구조체 배열) ----------
-       최대 100,000개를 미리 할당하고, 활성 개수만 물리·그리기에 쓴다.
-       입자는 150개 줄기(strand)에 묶여 있어 흐름을 따라 가느다란 결이
-       생기고 무리 지어 함께 움직이는 응집감이 있다. */
-    var NUM_STRANDS = 150;
-    var pY = new Float32Array(MAX_PARTICLES);
-    var pTheta = new Float32Array(MAX_PARTICLES);
-    var pFrac = new Float32Array(MAX_PARTICLES);
-    var pDirSpeed = new Float32Array(MAX_PARTICLES);
-    var pSize = new Float32Array(MAX_PARTICLES);
-    var pU = new Float32Array(MAX_PARTICLES);
-    var pG = new Float32Array(MAX_PARTICLES);
-    var pPhase = new Float32Array(MAX_PARTICLES);
-    var pScatterX = new Float32Array(MAX_PARTICLES);
-    var pScatterY = new Float32Array(MAX_PARTICLES);
-    var pOx = new Float32Array(MAX_PARTICLES);
-    var pOy = new Float32Array(MAX_PARTICLES);
-    var pVx = new Float32Array(MAX_PARTICLES);
-    var pVy = new Float32Array(MAX_PARTICLES);
-    var pCr = new Float32Array(MAX_PARTICLES);
-    var pCg = new Float32Array(MAX_PARTICLES);
-    var pCb = new Float32Array(MAX_PARTICLES);
-    var pWaveId = new Int32Array(MAX_PARTICLES);
-    /* 그리기 버퍼 */
-    var drawPos = new Float32Array(MAX_PARTICLES * 2);
-    var drawCol = new Uint8Array(MAX_PARTICLES * 4);
-    var drawSize = new Float32Array(MAX_PARTICLES);
-
-    function gauss() {
-      return (Math.random() + Math.random() + Math.random() - 1.5) * 0.6667;
-    }
-    (function initParticles() {
-      var strandTheta = new Float32Array(NUM_STRANDS);
-      var strandFrac = new Float32Array(NUM_STRANDS);
-      var strandDir = new Float32Array(NUM_STRANDS);
-      var strandSpeed = new Float32Array(NUM_STRANDS);
-      var strandPhase = new Float32Array(NUM_STRANDS);
-      for (var s = 0; s < NUM_STRANDS; s++) {
-        strandTheta[s] = Math.random() * Math.PI * 2;
-        strandFrac[s] = Math.random() < 0.58
-          ? 0.66 + Math.random() * 0.34
-          : Math.sqrt(Math.random()) * 0.82;
-        strandDir[s] = Math.random() < 0.55 ? 1 : -1;
-        strandSpeed[s] = 0.8 + Math.random() * 0.45;
-        strandPhase[s] = Math.random() * Math.PI * 2;
-      }
-      for (var i = 0; i < MAX_PARTICLES; i++) {
-        var st = i % NUM_STRANDS;
-        pY[i] = Math.random() * 2 - 1;
-        var th = strandTheta[st] + gauss() * 0.024;
-        pTheta[i] = th < 0 ? th + Math.PI * 2 : th;
-        var fr = strandFrac[st] + gauss() * 0.034;
-        pFrac[i] = fr < 0.02 ? 0.02 : (fr > 1.02 ? 1.02 : fr);
-        pDirSpeed[i] = strandDir[st] * strandSpeed[st] *
-          (0.94 + Math.random() * 0.12);
-        /* 지름 기준 가늘게 (CSS 픽셀) */
-        pSize[i] = 0.85 + Math.random() * 0.95;
-        pU[i] = Math.random();
-        pG[i] = Math.random();
-        pPhase[i] = strandPhase[st] + gauss() * 0.35;
-        pScatterX[i] = Math.random() * 2 - 1;
-        pScatterY[i] = Math.random() * 2 - 1;
-        pCr[i] = 63; pCg[i] = 174; pCb[i] = 116;
-      }
-    })();
-
-    /* 빠른 삼각함수·형태 조회표 */
-    var SIN_LUT = new Float32Array(8192);
-    for (var li = 0; li < 8192; li++) {
-      SIN_LUT[li] = Math.sin(li / 8192 * Math.PI * 2);
-    }
-    var NECK_LUT = new Float32Array(513);
-    var ROT_LUT = new Float32Array(513);
-    for (var lj = 0; lj <= 512; lj++) {
-      var la = lj / 512;
-      NECK_LUT[lj] = Math.exp(-Math.pow(la / 0.16, 2));
-      ROT_LUT[lj] = Math.tanh(la * 3.5);
-    }
-    var PROFILE_LUT = new Float32Array(513);
-
-    /* ---------- 상태 ---------- */
-    var flow = 0.5;
-    var react = 1;
-    var densityTarget = MAX_PARTICLES;
-    var activeCount = 2000;
-    var paused = false;
-    var time = 0;
-    var colorDirtyAll = true;
-
-    var W = 0, H = 0, CX = 0, CY = 0, R = 100, DPR = 1;
-
+    /* ---------- 크기 ---------- */
+    var W = 0, H = 0, R = 100, DPR = 1, count = 0;
     function resize() {
-      var rect = canvas.getBoundingClientRect();
+      W = host.clientWidth; H = host.clientHeight;
+      if (!W || !H) return;
       DPR = Math.min(Math.max(1, window.devicePixelRatio || 1), 2);
-      W = Math.max(50, rect.width);
-      H = Math.max(50, rect.height);
-      canvas.width = Math.round(W * DPR);
-      canvas.height = Math.round(H * DPR);
-      CX = W / 2;
-      CY = H / 2;
+      canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
       R = Math.min(W, H) * 0.49;
-      densityTarget = Math.max(3500, Math.min(MAX_PARTICLES, Math.round(R * R * 0.75)));
-      if (gl) {
-        gl.viewport(0, 0, canvas.width, canvas.height);
-      } else if (ctx) {
-        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        ctx.clearRect(0, 0, W, H);
-      }
+      count = Math.round(Math.max(9000, Math.min(MAX, R * R * 3.6)));   /* 칸 크기에 맞춘 입자 수 */
+      if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
     }
-    if (reducedMotion) flow = 0.2;
     resize();
     var ro = window.ResizeObserver ? new ResizeObserver(resize) : null;
-    if (ro) ro.observe(host); else window.addEventListener("resize", resize);
+    if (ro) ro.observe(host); else on(window, "resize", resize);
 
-    /* ---------- 포인터 반응 ---------- */
-    var pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false, lastT: 0 };
-    var downInfo = null;
+    /* ---------- 형태 ---------- */
+    var shape = "hourglass", weight = [1, 0, 0];
+    host.setAttribute("data-shape", shape);
+    function setShape(name) { shape = name; host.setAttribute("data-shape", name); }
 
-    function canvasPos(e) {
-      var rect = canvas.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    /* ---------- 포인터 ---------- */
+    var ptr = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, s: 0, on: false };
+    function track(e) {
+      var r = canvas.getBoundingClientRect(), k = W / Math.max(1, r.width);   /* 화면 확대 중에도 자리가 맞게 */
+      var x = ((e.clientX - r.left) * k - W / 2) / R, y = -((e.clientY - r.top) * k - H / 2) / R;
+      if (ptr.on) { ptr.vx += (x - ptr.tx) * 0.8; ptr.vy += (y - ptr.ty) * 0.8; }
+      else if (ptr.s < 0.05) { ptr.x = x; ptr.y = y; }
+      ptr.tx = x; ptr.ty = y; ptr.on = true;
     }
-    listen("pointermove", function (e) {
-      var p = canvasPos(e);
-      var now = performance.now();
-      var dt = Math.max(8, now - pointer.lastT) / 1000;
-      if (pointer.active) {
-        pointer.vx = (p.x - pointer.x) / dt;
-        pointer.vy = (p.y - pointer.y) / dt;
-      }
-      pointer.x = p.x; pointer.y = p.y;
-      pointer.active = true;
-      pointer.lastT = now;
+    function leave() { ptr.on = false; }
+    var down = null;
+    on(host, "pointermove", track);
+    on(host, "pointerdown", function (e) { track(e); down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+    on(host, "pointerup", function (e) {
+      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 9 && performance.now() - down.t < 450) triggerWave();
+      down = null;
+      if (e.pointerType !== "mouse") leave();
     });
-    listen("pointerdown", function (e) {
-      var p = canvasPos(e);
-      pointer.x = p.x; pointer.y = p.y;
-      pointer.vx = 0; pointer.vy = 0;
-      pointer.active = true;
-      pointer.lastT = performance.now();
-      downInfo = { x: p.x, y: p.y, t: performance.now() };
-      });
-    listen("pointerup", function (e) {
-      var p = canvasPos(e);
-      if (downInfo) {
-        var moved = Math.hypot(p.x - downInfo.x, p.y - downInfo.y);
-        var held = performance.now() - downInfo.t;
-        if (moved < 9 && held < 450) triggerWave();
-      }
-      downInfo = null;
-      if (e.pointerType !== "mouse") pointer.active = false;
-    });
-    listen("pointerleave", function () {
-      pointer.active = false;
-    });
-    listen("pointercancel", function () {
-      pointer.active = false;
-      downInfo = null;
-    });
+    on(host, "pointerleave", leave);
+    on(host, "pointercancel", function () { leave(); down = null; });
 
     /* ---------- 파동 ---------- */
-    var waves = [];
-    var waveSeq = 0;
-    var lastWave = -1e9;
+    var waves = [], lastWave = -1e9;
     function triggerWave() {
       var t = performance.now();
       if (t - lastWave < 300) return;   /* 한 번 누를 때 겹쳐 들어온 신호는 파동 하나로 친다 */
       lastWave = t;
-      waveSeq += 1;
-      waves.push({ id: waveSeq, r: 0 });
+      waves.push(0);
       if (waves.length > 4) waves.shift();
     }
 
@@ -415,309 +226,76 @@
        chance: 형태가 바뀔 확률. 형태는 지금 것을 뺀 둘 가운데서 뽑고, 2.2초 안에는 다시 바꾸지 않는다.
        몸짓은 파동(중심에서 퍼짐)과 휘돌기(무리 전체가 돌며 흐름이 잠깐 빨라짐) 가운데 하나다. */
     var CHANCE = { select: 0.7, open: 0.85, close: 0.85, transition: 1, alert: 1, click: 0.4 };
-    var swirlKick = 0;      /* 다음 프레임에 한 번 실어 주는 회전 힘 */
+    var spin = 0, spinV = 0;
     var flowBoost = 0;      /* 흐름 가속분, 서서히 0으로 */
-    var lastShape = -1e9;
-    var lastMove = -1e9;
+    var lastShape = -1e9, lastMove = -1e9;
     function respond(kind) {
       if (!host.clientWidth) return;   /* 확대·강의 모드로 칸이 접혀 있으면 쌓아 두지 않는다 */
       var t = performance.now();
       if (t - lastMove >= 300) {
         lastMove = t;
-        if (CHANCE[kind] && !reducedMotion && Math.random() < 0.5) {
-          swirlKick = Math.random() < 0.5 ? 1 : -1;
+        if (CHANCE[kind] && !reduced && Math.random() < 0.5) {
+          spinV += Math.random() < 0.5 ? 5 : -5;
           flowBoost = 2.2;
         } else triggerWave();
       }
       if (t - lastShape < 2200 || Math.random() >= (CHANCE[kind] || 0)) return;
       lastShape = t;
-      var others = Object.keys(PROFILES).filter(function (n) { return n !== shape; });
+      var others = SHAPES.filter(function (n) { return n !== shape; });
       setShape(others[Math.random() < 0.5 ? 0 : 1]);
     }
 
     /* ---------- 메인 루프 ---------- */
-    var lastFrame = performance.now();
-    var TWO_PI = Math.PI * 2;
-    var SIN_SCALE = 8192 / TWO_PI;
-
+    var raf = 0, last = performance.now(), phase = Math.random() * 20, fall = 0;
     function frame(now) {
       raf = requestAnimationFrame(frame);
-      if (!host.isConnected || !host.clientWidth) { lastFrame = now; return; }
-      var rawDt = (now - lastFrame) / 1000;
-      lastFrame = now;
-      if (paused || rawDt <= 0) return;
-      var dt = Math.min(0.05, rawDt);
-      time += dt;
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!host.isConnected || !host.clientWidth || dt <= 0) return;
 
-      var desired = densityTarget;   /* 이 칸의 입자 수(6천 개 안팎)는 부담이 작아 자동 품질 조절을 두지 않는다 */
-      if (activeCount < desired) activeCount = Math.min(desired, activeCount + 2200);
-      else if (activeCount > desired) activeCount = Math.max(desired, activeCount - 6000);
-
-      /* 형태 보간 + 조회표 갱신 */
-      var blend = 1 - Math.exp(-dt * 2.4);
-      for (var pi = 0; pi < currentProfile.length; pi++) {
-        currentProfile[pi] += (targetProfile[pi] - currentProfile[pi]) * blend;
-      }
-      scatterAmt += (scatterTarget - scatterAmt) * blend;
-      for (var qi = 0; qi <= 512; qi++) {
-        PROFILE_LUT[qi] = profileRadius(qi / 512);
-      }
-
-      /* 색 전환: 약 0.8초에 걸쳐 섞임 */
-      var colorK = 1 - Math.exp(-dt / 0.27);
-      var colorTransitioning = time - colorTransStart < 1.6;
-      var colorUpdating = colorTransitioning || colorDirtyAll;
-      var colorBlend = colorTransitioning ? colorK : 1;
-      curAlphaMul += (colorTarget.alphaMul - curAlphaMul) * colorK;
-      var darkT = colorTarget.dark;
-      var midT = colorTarget.dark + colorTarget.mid;
-      var stageLo = [colorTarget.stages[0][0], colorTarget.stages[1][0], colorTarget.stages[2][0]];
-      var stageHi = [colorTarget.stages[0][1], colorTarget.stages[1][1], colorTarget.stages[2][1]];
-
-      /* 파동 진행 */
-      var waveSpeed = R * 1.15;
-      for (var wi = waves.length - 1; wi >= 0; wi--) {
-        waves[wi].r += waveSpeed * dt;
-        if (waves[wi].r > R * 1.5) waves.splice(wi, 1);
-      }
-      var hasWaves = waves.length > 0;
-      var waveBand = R * 0.16;
-
-      var decay = Math.exp(-dt * 5);
-      pointer.vx *= decay;
-      pointer.vy *= decay;
-      var pointerRadius = Math.max(30, R * 0.42);
-      var kick = Math.min(1, R / 330);   /* 밀어내는 힘도 칸 크기에 맞춘다 */
-      var pointerRadiusSq = pointerRadius * pointerRadius;
-      var reactScale = react * (reducedMotion ? 0.5 : 1);
-      var pointerOn = pointer.active && reactScale > 0;
-
-      var springK = 20;
-      var damping = 4.6;
-      var scaleR = Math.max(0.6, Math.min(1.08, R / 330));
-      var invDepth = 0.5 / (R * 0.85);
-      var invPersp = 1 / (R * 3.4);
-      var offMax = R * 0.55;
-      var offMaxSq = offMax * offMax;
-      var scatterOn = scatterAmt > 0.001;
-      var fit = 1 / (1 + 0.36 * scatterAmt);   /* 흩어진 입자가 칸 위아래에서 잘리지 않게 줄인다 */
-      /* 실제 표시 수가 적을수록 입자당 밝기를 올려 윤곽을 유지하고,
-         100,000개에서는 낮춰 겹침이 뭉개지지 않게 한다 */
-      var alphaScale = Math.pow(12000 / Math.max(4000, activeCount), 0.85);
-      if (alphaScale < 0.16) alphaScale = 0.16;
-      else if (alphaScale > 1.1) alphaScale = 1.1;
-      var sizeScale = Math.pow(30000 / Math.max(4000, activeCount), 0.18);
-      if (sizeScale < 0.85) sizeScale = 0.85;
-      else if (sizeScale > 1.45) sizeScale = 1.45;
-      var wobbleT = time * 0.9;
       flowBoost *= Math.exp(-dt * 1.6);
-      var flowNow = flow * (1 + flowBoost);
-      var kickNow = swirlKick * 2.6;
-      swirlKick = 0;
+      var flow = (reduced ? 0.2 : 0.5) * (1 + flowBoost);
+      phase += dt * flow; fall += dt * flow;
+      var k = 1 - Math.exp(-dt / 0.42);
+      for (var i = 0; i < 3; i++) weight[i] += ((SHAPES[i] === shape ? 1 : 0) - weight[i]) * k;
+      var cloud = Math.min(1, 2 * (1 - weight[0] * weight[0] - weight[1] * weight[1] - weight[2] * weight[2]));
+      if (cloud < 0.002) cloud = 0;
+      spinV += (-14 * spin - 4.6 * spinV) * dt; spin += spinV * dt;
+      for (var j = waves.length - 1; j >= 0; j--) { waves[j] += 1.15 * dt; if (waves[j] > 1.6) waves.splice(j, 1); }
+      var follow = 1 - Math.exp(-dt * 12), fade = Math.exp(-dt * 5);
+      ptr.x += (ptr.tx - ptr.x) * follow; ptr.y += (ptr.ty - ptr.y) * follow;
+      ptr.vx = Math.max(-0.3, Math.min(0.3, ptr.vx * fade)); ptr.vy = Math.max(-0.3, Math.min(0.3, ptr.vy * fade));
+      ptr.s += ((ptr.on ? (reduced ? 0.5 : 1) : 0) - ptr.s) * (1 - Math.exp(-dt * 6));
 
-      for (var i = 0; i < activeCount; i++) {
-        var y = pY[i];
-        var a = y < 0 ? -y : y;
-        var lutIdx = (a * 512) | 0;
-        if (lutIdx > 512) lutIdx = 512;
-        var neck = NECK_LUT[lutIdx];
+      if (gl) draw(cloud); else draw2d();
+    }
+    function draw(cloud) {
+      if (!U || gl.isContextLost()) return;
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(U.uRes, W, H);
+      gl.uniform2f(U.uPtr, ptr.x, ptr.y);
+      gl.uniform2f(U.uPv, ptr.vx, ptr.vy);
+      gl.uniform3f(U.uW, weight[0], weight[1], weight[2]);
+      gl.uniform4f(U.uWave, wv(0), wv(1), wv(2), wv(3));
+      gl.uniform1f(U.uPh, phase); gl.uniform1f(U.uFall, fall);
+      gl.uniform1f(U.uR, R); gl.uniform1f(U.uDpr, DPR);
+      gl.uniform1f(U.uCloud, cloud); gl.uniform1f(U.uSpin, spin);
+      gl.uniform1f(U.uPs, ptr.s); gl.uniform1f(U.uGain, DPR > 1.4 ? 1.35 : 1.1);
+      gl.drawArrays(gl.POINTS, 0, count);
+    }
+    function wv(i) { return i < waves.length ? waves[i] : -1; }
 
-        /* 흐름: 좁은 지점에서 빨라지고, 양 끝에서 되돌아옴 */
-        y += pDirSpeed[i] * flowNow * (0.5 + 2.0 * neck) * 0.115 * dt;
-        if (y > 1) y -= 2;
-        else if (y < -1) y += 2;
-        pY[i] = y;
-
-        /* 회전: 위쪽과 아래쪽 소용돌이가 반대로 돌고, 좁은 지점에서 부드럽게 전환 */
-        var rot = ROT_LUT[lutIdx];
-        if (y < 0) rot = -rot;
-        var theta = pTheta[i] + rot * flowNow * (0.55 + 0.5 * neck) * dt;
-        if (theta >= TWO_PI) theta -= TWO_PI;
-        else if (theta < 0) theta += TWO_PI;
-        pTheta[i] = theta;
-
-        /* 줄기 공통 흔들림: 같은 줄기 입자들이 함께 물결친다 */
-        var wob = SIN_LUT[(((wobbleT + pPhase[i] + y * 2.0) * SIN_SCALE) | 0) & 8191];
-        var radius = R * PROFILE_LUT[lutIdx] * pFrac[i] * (1 + 0.028 * wob);
-        var sinIdx = ((theta * SIN_SCALE) | 0) & 8191;
-        var x = SIN_LUT[(sinIdx + 2048) & 8191] * radius;
-        var z = SIN_LUT[sinIdx] * radius;
-        var yy = y * R * 0.96;
-        if (scatterOn) {
-          x += pScatterX[i] * scatterAmt * R * 0.5;
-          yy += pScatterY[i] * scatterAmt * R * 0.34;
-          x *= fit; yy *= fit; z *= fit;
-        }
-        var sx = CX + x;
-        var sy = CY + yy + z * 0.16;
-
-        var vx = pVx[i];
-        var vy = pVy[i];
-
-        /* 포인터 소용돌이: 접선 방향으로 밀고, 포인터 속도를 실어 줌 */
-        if (pointerOn) {
-          var dx = sx - pointer.x;
-          var dy = sy - pointer.y;
-          var distSq = dx * dx + dy * dy;
-          if (distSq < pointerRadiusSq && distSq > 1) {
-            var dist = Math.sqrt(distSq);
-            var fall = 1 - dist / pointerRadius;
-            fall *= fall;
-            var swirl = 620 * kick * 1.6 * fall * reactScale;
-            vx += ((-dy / dist) * swirl + pointer.vx * 1.6 * fall * reactScale) * dt;
-            vy += ((dx / dist) * swirl + pointer.vy * 1.6 * fall * reactScale) * dt;
-          }
-        }
-
-        /* 휘돌기: 중심을 축으로 무리 전체를 한 번 돌려 민다 */
-        if (kickNow) {
-          vx -= (sy - CY) * kickNow;
-          vy += (sx - CX) * kickNow;
-        }
-
-        /* 파동: 중심에서 퍼지는 고리가 닿으면 바깥으로 밀어냄 */
-        if (hasWaves) {
-          for (var wj = 0; wj < waves.length; wj++) {
-            var wave = waves[wj];
-            if (pWaveId[i] === wave.id) continue;
-            var wdx = sx - CX;
-            var wdy = sy - CY;
-            var wdist = Math.sqrt(wdx * wdx + wdy * wdy);
-            var bandDist = wdist - wave.r;
-            if (bandDist < 0) bandDist = -bandDist;
-            if (bandDist < waveBand && wdist > 2) {
-              var strength = (1 - bandDist / waveBand) *
-                260 * kick * 1.6 * Math.max(0.35, reactScale);
-              vx += (wdx / wdist) * strength;
-              vy += (wdy / wdist) * strength;
-              pWaveId[i] = wave.id;
-            }
-          }
-        }
-
-        /* 원래 흐름으로 복귀하는 스프링 (흔들린 입자만 계산) */
-        var ox = pOx[i];
-        var oy = pOy[i];
-        if (ox !== 0 || oy !== 0 || vx !== 0 || vy !== 0) {
-          vx += (-springK * ox - damping * vx) * dt;
-          vy += (-springK * oy - damping * vy) * dt;
-          ox += vx * dt;
-          oy += vy * dt;
-          var offSq = ox * ox + oy * oy;
-          if (offSq > offMaxSq) {
-            var offScale = offMax / Math.sqrt(offSq);
-            ox *= offScale;
-            oy *= offScale;
-          } else if (offSq < 0.01 && vx * vx + vy * vy < 0.01) {
-            ox = 0; oy = 0; vx = 0; vy = 0;
-          }
-          pOx[i] = ox; pOy[i] = oy;
-          pVx[i] = vx; pVy[i] = vy;
-        }
-
-        var posIdx = i * 2;
-        drawPos[posIdx] = sx + ox;
-        drawPos[posIdx + 1] = sy + oy;
-
-        /* 깊이·끝부분·좁은 지점에 따른 투명도와 크기.
-           겹침이 뭉개지지 않게 투명도를 낮게 유지한다. */
-        var depth = 0.5 + z * invDepth;
-        if (depth < 0) depth = 0;
-        else if (depth > 1) depth = 1;
-        var endFade = a > 0.86 ? Math.max(0.12, 1 - (a - 0.86) / 0.14) : 1;
-        var alpha = (0.16 + 0.42 * depth) * endFade *
-          (0.85 + 0.6 * neck) * curAlphaMul * alphaScale;
-        if (alpha > 0.8) alpha = 0.8;
-
-        drawSize[i] = pSize[i] * (1 + z * invPersp) *
-          (0.9 + 0.2 * neck) * scaleR * sizeScale;
-
-        if (colorUpdating) {
-          var u = pU[i];
-          var stage = u < darkT ? 0 : (u < midT ? 1 : 2);
-          var lo = stageLo[stage];
-          var hi = stageHi[stage];
-          var gg = pG[i];
-          pCr[i] += (lo[0] + (hi[0] - lo[0]) * gg - pCr[i]) * colorBlend;
-          pCg[i] += (lo[1] + (hi[1] - lo[1]) * gg - pCg[i]) * colorBlend;
-          pCb[i] += (lo[2] + (hi[2] - lo[2]) * gg - pCb[i]) * colorBlend;
-        }
-        var ci = i * 4;
-        drawCol[ci] = pCr[i];
-        drawCol[ci + 1] = pCg[i];
-        drawCol[ci + 2] = pCb[i];
-        drawCol[ci + 3] = alpha * 255;
-      }
-      if (colorUpdating && !colorTransitioning) colorDirtyAll = false;
-
-      if (gl) {
-        if (glFadeProgram) {
-          gl.useProgram(glFadeProgram);
-          gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_ALPHA);
-          gl.bindBuffer(gl.ARRAY_BUFFER, glFadeBuffer);
-          gl.enableVertexAttribArray(glFadeAttrib);
-          gl.vertexAttribPointer(glFadeAttrib, 2, gl.FLOAT, false, 0, 0);
-          gl.uniform1f(glFadeUniform, 1 - Math.exp(-dt * 9));
-          gl.drawArrays(gl.TRIANGLES, 0, 3);
-        } else {
-          gl.clear(gl.COLOR_BUFFER_BIT);
-        }
-        gl.useProgram(glProgram);
-        gl.blendFunc(gl.ONE, gl.ONE);
-        gl.bindBuffer(gl.ARRAY_BUFFER, glBuffers.pos);
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, drawPos.subarray(0, activeCount * 2));
-        gl.enableVertexAttribArray(glAttribs.pos);
-        gl.vertexAttribPointer(glAttribs.pos, 2, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, glBuffers.col);
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, drawCol.subarray(0, activeCount * 4));
-        gl.enableVertexAttribArray(glAttribs.col);
-        gl.vertexAttribPointer(glAttribs.col, 4, gl.UNSIGNED_BYTE, true, 0, 0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, glBuffers.size);
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, drawSize.subarray(0, activeCount));
-        gl.enableVertexAttribArray(glAttribs.size);
-        gl.vertexAttribPointer(glAttribs.size, 1, gl.FLOAT, false, 0, 0);
-        gl.uniform2f(glUniforms.res, W, H);
-        gl.uniform1f(glUniforms.dpr, DPR);
-        gl.drawArrays(gl.POINTS, 0, activeCount);
-      } else if (ctx) {
-        /* Canvas 2D 폴백: 색·투명도 단계별로 묶어 그린다 */
-        ctx.globalCompositeOperation = "destination-out";
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = "rgba(0,0,0,0.30)";
-        ctx.fillRect(0, 0, W, H);
-        ctx.globalCompositeOperation = "lighter";
-        var buckets = {};
-        var bucketKeys = [];
-        for (var bi = 0; bi < activeCount; bi++) {
-          var bci = bi * 4;
-          var key = ((drawCol[bci] >> 3) << 13) |
-            ((drawCol[bci + 1] >> 3) << 8) |
-            ((drawCol[bci + 2] >> 3) << 3) |
-            (drawCol[bci + 3] >> 5);
-          var bucket = buckets[key];
-          if (!bucket) {
-            bucket = buckets[key] = {
-              path: new Path2D(),
-              fill: "rgb(" + (drawCol[bci] & 248) + "," +
-                (drawCol[bci + 1] & 248) + "," + (drawCol[bci + 2] & 248) + ")",
-              alpha: Math.min(1, ((drawCol[bci + 3] >> 5) + 0.5) / 8 * 1.15)
-            };
-            bucketKeys.push(key);
-          }
-          var d = drawSize[bi] * 0.9;
-          bucket.path.rect(drawPos[bi * 2] - d / 2, drawPos[bi * 2 + 1] - d / 2, d, d);
-        }
-        for (var bk = 0; bk < bucketKeys.length; bk++) {
-          var bb = buckets[bucketKeys[bk]];
-          ctx.globalAlpha = bb.alpha;
-          ctx.fillStyle = bb.fill;
-          ctx.fill(bb.path);
-        }
-        ctx.globalAlpha = 1;
-        ctx.globalCompositeOperation = "source-over";
+    /* WebGL을 못 쓰는 환경: 모래시계 윤곽만 가볍게 그린다. 누르면 대조 창이 열리는 것은 같다 */
+    function draw2d() {
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(63,174,116,0.75)";
+      for (var i = 0; i < 1600; i++) {
+        var s = ((i * 0.7548776662 + fall * 0.035) % 1) * 2 - 1, a = Math.abs(s);
+        var r = 0.045 + 0.8 * Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(a, 0.8) * 0.93)), 0.85) * Math.min(1, (a + 0.05) / 0.42);
+        ctx.fillRect(W / 2 + Math.cos(i * 0.5698402909 * 6.2832 + phase * 0.3) * r * R, H / 2 + s * 0.94 * R, 1.2, 1.2);
       }
     }
-    host.setAttribute("data-shape", shape);
     raf = requestAnimationFrame(frame);
 
     return {
@@ -725,8 +303,8 @@
       wave: triggerWave,
       destroy: function () {
         cancelAnimationFrame(raf);
-        if (ro) ro.disconnect(); else window.removeEventListener("resize", resize);
-        offs.forEach(function (o) { host.removeEventListener(o[0], o[1]); });
+        if (ro) ro.disconnect();
+        offs.forEach(function (o) { o[0].removeEventListener(o[1], o[2]); });
         if (gl) { var x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); }
         if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
       }

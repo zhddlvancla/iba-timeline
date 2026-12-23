@@ -130,12 +130,6 @@
   .tl-stickylabel{padding-top:4px;padding-bottom:4px;gap:1px}
 }
 
-/* 접속 확인(랜딩) 화면: 높이가 낮으면 아래 장식 가지선이 CONNECT 단추 위로 지나간다 — 장식만 뺀다 */
-@media (max-height:760px) {
-  .landing-view .lv-trunk-deco{display:none}
-}
-
-
 /* 화면 확대(html.zoom) 중에는 위의 100dvh 높이가 배율만큼 커져 창 아래가 잘린다 — 배율로 나눈다 */
 @media (min-width:700px) {
   html.zoom .sync-overlay,html.zoom .iba-about,html.zoom .tl-mapmodal,html.zoom .annexmodal,html.zoom .tmb-lightbox{

@@ -92,10 +92,10 @@ Related: [timeline-labels-always-visible](timeline-labels-always-visible.md)
 - Event field `hideYear: true` hides the year on the timeline label and places that label above the same-year node (used for 「이슬람 문화」 over 「이슬람교 성립」).
 
 **2026-10-29 UI (commit 3313ff5):**
-- No corner-bracket (꺽쇠) decorations on boxes. They are all hidden by a `display:none` override block at the end of the main `<style>`. Kept: the face reticle in the operator panel and the screen-corner frames on portal/landing.
+- No corner-bracket (꺽쇠) decorations on boxes. They are all hidden by a `display:none` override block at the end of the main `<style>`. Kept: the face reticle in the operator panel and the screen-corner frames on the portal.
 - The minimap is a 3px line. (A tighter label/trunk gap was tried and reverted — the user meant some other "두 간격", still unclear.)
 - No entry transition from the oath (briefing) to the timeline. The user asked for it to be removed.
-- Access-mode switch: `.mode-glitch` + `is-mode-glitch`, a weaker version of the landing title 「제1보존서고 접근 주의」 glitch. Three random horizontal bands jump, 1–2px red/cyan RGB offset, 0.5s, colors swap at 60ms.
+- Access-mode switch: `.mode-glitch` + `is-mode-glitch`, a weaker version of the old landing title glitch (that screen was removed on 2026-12-23). Three random horizontal bands jump, 1–2px red/cyan RGB offset, 0.5s, colors swap at 60ms.
   - Rejected: flash/scan line/stamp, and the dim-lights → emergency-lamp version.
 - Typewriter sfx (`key`/`carriageReturn`) follows the ambient toggle via `DENDRO_AUDIO.typing()`.
 - **CONDITORES is the enemy, never an operation name.** 「제3층」 means the bureau's own restoration layer (fiction that must be labelled), not distortion. Response-zone broadcasts talk about 왜곡/정정.
@@ -117,4 +117,13 @@ Related: [timeline-labels-always-visible](timeline-labels-always-visible.md)
 - 「IBA · 기록보관소」 현황 표(ACTIVE·NODES·RANGE·FOCUS)와 「므네모시네 대조 · 질의」 줄을 없애고 사용자가 준 므네모시네 입자를 넣었다(`mnemosyne-particles.js`, `MnemoParticles`). 대응요원 접속도 같다.
 - 입자를 누르면 파동이 퍼지며 대조 창이 열린다. `/` 키도 그대로다. 대조 창으로 들어가는 길이 이 둘뿐이므로 누르기 동작을 빼지 않는다.
 - 형태는 모래시계(시작)·구형·흩어짐 셋이다. **고르는 단추를 두지 않는다(2026-12-23 사용자 결정).** 노드 선택, 기록 열기·닫기, 시대 이동, 접속 전환, 단추 누르기처럼 효과음이 울리는 동작(`iba:react`)에 입자가 파동이나 휘돌기로 반응하고, 형태는 무작위로 바뀐다. 관내 방송에는 파동만 인다. 확률과 간격은 `mnemosyne-particles.js`의 `respond`에 있다. 가만히 두면 바뀌지 않는다. 흩어짐은 칸 위아래에서 잘리지 않게 줄여 그린다.
+- **그리는 방식(2026-12-23 사용자 지시로 교체):** 이어진 얇은 면을 셰이더에서 비틀고 접어 막과 결을 만든다. 모래시계는 두 겹 막과 목을 지나는 모래 줄기, 구형은 몽글몽글한 덩어리, 흩어짐은 크게 펼친 주름 막이다. 형태가 바뀌는 동안 고운 가루로 풀렸다가 다시 뭉친다. 시작 형태(모래시계)와 심록 계열 색은 그대로다.
 - 입자 수와 밀어내는 힘은 칸 크기에 맞춘다. 화면 주사율이 낮으면 입자가 줄어 성기게 보이므로 원본의 자동 품질 조절은 쓰지 않는다.
+
+## 접속 점검 화면 (2026-12-23 사용자 지시)
+
+- 대외판에서 승인 번호를 넣거나 「단순 열람」을 누른 뒤 나오던 「제1보존서고 접근 주의」 대문을 없애고, 사용자가 준 영상의 점검 화면 방식을 넣었다(`iba-system-check.js`, `SystemCheck`). 뒤의 로더와 맹세는 그대로다. 학습용 접속은 거치지 않는다.
+- 순서: 접힌 입자 구체 → 펼쳐지며 점검 항목 13개를 차례로 확인 → 가루로 흩어짐 → 다시 뭉침 → CONNECT. 약 9초이고 **저절로 넘어가지 않는다.** 도중의 Enter·Space·클릭은 끝으로 건너뛰고, 끝난 뒤에는 Enter·Space·C·CONNECT가 접속이다.
+- **점검 값은 지어내지 않는다.** `systemCheckRows()`가 불러온 자료에서 센다. 단순 열람은 명부 대조가 「생략」으로 나온다.
+- 영상의 음성 안내·마이크·날씨는 넣지 않았다(음성은 V-BC 관내 방송에만 쓴다). 색은 심록 계열만 쓰고, 겹쳐도 하얗게 타지 않게 마지막 단계에서 초록 채널로 밝기를 누른다.
+- WebGL2를 못 쓰면 입자만 빠지고 점검 목록과 CONNECT는 동작한다.

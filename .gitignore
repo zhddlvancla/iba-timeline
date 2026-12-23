@@ -13,6 +13,7 @@
 !/semantic-search.js
 !/mnemosyne-chat.js
 !/mnemosyne-particles.js
+!/iba-system-check.js
 !/semantic-worker.js
 !/search-index.js
 !/AGENTS.md

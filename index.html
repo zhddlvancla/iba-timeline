@@ -2969,11 +2969,12 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
 @keyframes pt-flash{0%,70%{opacity:0;transform:scaleX(.2)}80%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
 
 /* ============================================================
-   LANDING VIEW — 대문 (Record Archive home)
+   SYSTEM CHECK — 승인 번호를 넣은 뒤의 접속 점검 화면 (iba-system-check.js, 2026-12-23)
+   --u = 화면 높이의 1%. 글자는 12px 아래로 내려가지 않는다
    ============================================================ */
-.landing-view{position:fixed;inset:0;z-index:50;overflow:hidden;color:var(--amber);font-family:var(--font-ui);animation:lv-glitch-in .6s steps(1) both}
+.syscheck-view{position:fixed;inset:0;z-index:50;overflow:hidden;background:var(--bg);color:var(--amber);font-family:var(--font-mono);animation:sc-glitch-in .6s steps(1) both}
 /* 포털 우회 직후 — 화면이 끊기며 들어온다 */
-@keyframes lv-glitch-in{
+@keyframes sc-glitch-in{
   0%{clip-path:inset(48% 0 48% 0);filter:brightness(3)}
   12%{clip-path:inset(20% 0 60% 0);filter:brightness(1.8) hue-rotate(-20deg)}
   24%{clip-path:inset(55% 0 10% 0);filter:contrast(1.8)}
@@ -2981,116 +2982,43 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
   48%{clip-path:inset(0 0 70% 0);filter:none}
   60%,100%{clip-path:none;filter:none}
 }
-/* 배경 — 관리국 내부판 인장 (흐림) */
-.landing-view .lv-bgseal{
-  position:fixed;left:50%;top:50%;z-index:1;pointer-events:none;
-  width:min(100vh, 1040px, 120vw);aspect-ratio:1;transform:translate(-50%,-50%);
-  opacity:.2;filter:blur(4px);transition:opacity 1s ease, filter 1.2s ease;
-}
-.landing-view .lv-bgseal svg{width:100%;height:100%;display:block}
-.landing-view .lv-bgseal.is-warping{opacity:0;filter:blur(12px)}
-.landing-view .lv-frame{position:fixed;width:18px;height:18px;border:2px solid var(--amber-2);pointer-events:none;z-index:5;filter:drop-shadow(0 0 4px var(--amber))}
-.landing-view .lv-frame.tl{top:18px;left:18px;border-right:0;border-bottom:0}
-.landing-view .lv-frame.tr{top:18px;right:18px;border-left:0;border-bottom:0}
-.landing-view .lv-frame.bl{bottom:18px;left:18px;border-right:0;border-top:0}
-.landing-view .lv-frame.br{bottom:18px;right:18px;border-left:0;border-top:0}
-.landing-view .lv-stage{
-  position:fixed;inset:0;display:grid;grid-template-rows:1fr;
-  padding:40px 64px;z-index:2;
-  transition:transform 1.4s cubic-bezier(.6,0,.2,1), filter 1.2s ease, opacity 1s ease;
-}
-.landing-view .lv-stage::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(0deg, var(--amber-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--amber-line) 1px, transparent 1px);
-  background-size:80px 40px;opacity:.08;
-}
-.landing-view .lv-stage.is-warping{transform:scale(1.05);filter:blur(8px) brightness(.4);opacity:0}
-.landing-view .lv-center{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:32px 0;gap:22px;position:relative;height:100%;
-}
-.landing-view .lv-kicker{
-  display:inline-flex;align-items:center;gap:14px;padding:6px 16px;
-  border:1px solid var(--amber-line);background:rgba(47,174,94,.05);
-  font-family:var(--font-mono);font-size:12px;letter-spacing:.32em;
-  color:var(--amber);text-transform:uppercase;text-shadow:0 0 4px var(--amber-glow);
-}
-.landing-view .lv-kicker b{color:var(--amber-2);font-weight:600;letter-spacing:.32em}
-.landing-view .lv-kicker .sep{color:var(--amber-dim)}
-.landing-view .lv-alertrow{display:flex;align-items:center;justify-content:center;gap:32px}
-.landing-view .lv-tri{width:74px;height:74px;display:grid;place-items:center;position:relative}
-.landing-view .lv-tri svg{width:100%;height:100%;filter:drop-shadow(0 0 14px var(--amber-glow))}
-.landing-view .lv-title{
-  font-family:var(--font-display);font-weight:700;font-size:64px;line-height:1;
-  color:var(--amber);letter-spacing:.14em;
-  text-shadow:0 0 14px var(--amber-glow), 0 0 38px var(--amber-glow);
-  text-transform:uppercase;position:relative;
-  animation:lv-title-static 11s infinite steps(60);
-  will-change:transform, text-shadow, clip-path, filter;
-  margin:0;
-}
-@keyframes lv-title-static{
-  0%, 91.5%, 100%{transform:none;text-shadow:0 0 14px var(--amber-glow), 0 0 38px var(--amber-glow);clip-path:none;filter:none}
-  92%{transform:translate(3px,0);text-shadow:-3px 0 #ff4422, 3px 0 #4ad6e0, 0 0 14px var(--amber-glow);clip-path:inset(0 0 62% 0);filter:brightness(1.25)}
-  92.5%{transform:translate(-2px,1px) skewX(-1.2deg);text-shadow:3px 0 #ff4422, -3px 0 #4ad6e0, 0 0 14px var(--amber-glow);clip-path:inset(35% 0 28% 0)}
-  93%{transform:translate(2px,-2px);text-shadow:-2px 0 #ff4422, 2px 0 #4ad6e0, 0 0 14px var(--amber-glow);clip-path:inset(58% 0 5% 0);filter:brightness(1.4) contrast(1.15)}
-  93.5%{transform:none;text-shadow:0 0 14px var(--amber-glow), 0 0 38px var(--amber-glow);clip-path:none;filter:none}
-  97.6%{transform:translate(1px,0);text-shadow:-1px 0 #ff4422, 1px 0 #4ad6e0, 0 0 14px var(--amber-glow);clip-path:inset(45% 0 40% 0)}
-  98%{transform:translate(-1px,0);text-shadow:1px 0 #ff4422, -1px 0 #4ad6e0, 0 0 14px var(--amber-glow)}
-  98.4%{transform:none;text-shadow:0 0 14px var(--amber-glow), 0 0 38px var(--amber-glow);clip-path:none}
-}
-.landing-view .lv-sub{
-  font-family:var(--font-mono);font-size:18px;letter-spacing:.42em;
-  color:var(--amber-2);text-transform:uppercase;text-shadow:0 0 8px var(--amber-glow);
-}
-.landing-view .lv-checks{
-  display:flex;flex-direction:column;gap:8px;margin:8px auto 0;
-  font-family:var(--font-mono);font-size:13px;letter-spacing:.30em;
-  color:var(--amber);text-transform:uppercase;
-}
-.landing-view .lv-check::before{content:'■ ';color:var(--green);margin-right:6px}
-.landing-view .lv-routes{
-  display:flex;flex-direction:column;gap:6px;margin:6px auto;
-  font-family:var(--font-mono);font-size:12px;letter-spacing:.30em;
-  color:var(--amber-dim);text-transform:uppercase;
-}
-.landing-view .lv-routes--ko{
-  font-family:var(--font-ko, 'IBM Plex Sans KR', sans-serif);
-  font-size:14px;letter-spacing:.06em;text-transform:none;
-}
-.landing-view .lv-route{position:relative;padding-right:14px;display:inline-block}
-.landing-view .lv-route::after{content:'_';position:absolute;right:0;animation:lv-blink 1s steps(2) infinite;color:var(--amber)}
-.landing-view .lv-route--done::after{display:none}
-@keyframes lv-blink{50%{opacity:0}}
-.landing-view .lv-observed{
-  display:inline-flex;align-items:center;gap:14px;margin:14px auto 0;padding:8px 18px;
-  border:1.5px solid var(--amber);background:rgba(47,174,94,.06);
-  font-family:var(--font-mono);font-size:12px;letter-spacing:.26em;
-  color:var(--amber-dim);text-transform:uppercase;position:relative;
-}
-.landing-view .lv-observed b{color:var(--amber-2);text-shadow:0 0 6px var(--amber-glow);font-weight:400}
-.landing-view .lv-observed::before{content:'';position:absolute;top:-4px;left:-4px;width:8px;height:8px;border-top:1.5px solid var(--amber-2);border-left:1.5px solid var(--amber-2)}
-.landing-view .lv-observed::after{content:'';position:absolute;bottom:-4px;right:-4px;width:8px;height:8px;border-bottom:1.5px solid var(--amber-2);border-right:1.5px solid var(--amber-2)}
-.landing-view .lv-actions{display:flex;justify-content:center;gap:14px;margin-top:18px}
-.landing-view .lv-btn{
-  display:inline-flex;align-items:center;gap:8px;padding:11px 22px;min-width:140px;
-  border:1.5px solid var(--amber-line);background:var(--panel-2);color:var(--amber-dim);
-  font-family:var(--font-mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;
-  position:relative;transition:all .15s ease;justify-content:center;cursor:pointer;
-}
-.landing-view .lv-btn::before{content:'';position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-top:1.5px solid var(--amber-line);border-left:1.5px solid var(--amber-line)}
-.landing-view .lv-btn::after{content:'';position:absolute;bottom:-3px;right:-3px;width:8px;height:8px;border-bottom:1.5px solid var(--amber-line);border-right:1.5px solid var(--amber-line)}
-.landing-view .lv-btn:hover{border-color:var(--amber);color:var(--amber);background:rgba(47,174,94,.08);text-shadow:0 0 4px var(--amber-glow)}
-.landing-view .lv-btn--primary{border-color:var(--amber);color:var(--amber);background:rgba(47,174,94,.12);text-shadow:0 0 6px var(--amber-glow);box-shadow:0 0 14px var(--amber-glow)}
-.landing-view .lv-btn--primary::before, .landing-view .lv-btn--primary::after{border-color:var(--amber-2)}
-.landing-view .lv-btn[disabled]{cursor:not-allowed;opacity:.55}
-.landing-view .lv-trunk-deco{
-  position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);
-  width:min(820px, 80vw);height:120px;opacity:.42;pointer-events:none;
-}
-.landing-view .lv-trunk-deco svg{width:100%;height:100%;filter:drop-shadow(0 0 8px var(--amber-glow))}
+.syscheck{--u:1vh;position:absolute;inset:0;transition:opacity .85s ease-in}
+.syscheck.is-leaving{opacity:0}
+.syscheck [hidden]{display:none}
+.syscheck canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.sc-hud{position:absolute;left:max(28px,calc(var(--u)*3.4));top:max(28px,calc(var(--u)*4.2));display:flex;flex-direction:column;gap:max(8px,var(--u));opacity:0;pointer-events:none}
+.sc-kicker{font-size:max(12px,calc(var(--u)*1.2));letter-spacing:.2em;color:var(--amber-dim)}
+.sc-grant{font-size:max(20px,calc(var(--u)*2.6));line-height:1.1;letter-spacing:.12em;color:var(--amber-2);text-shadow:0 0 12px var(--amber-glow)}
+.sc-agent{display:flex;flex-direction:column;gap:4px;font-size:max(12px,calc(var(--u)*1.25));letter-spacing:.12em;color:var(--amber-dim)}
+.sc-agent b{font-weight:500;color:var(--amber)}
+.sc-panel{position:absolute;top:50%;right:max(24px,calc(var(--u)*3));transform:translateY(-50%);width:max(290px,calc(var(--u)*33));height:max(470px,calc(var(--u)*56));animation:sc-in .25s both}
+.sc-panel h1,.sc-panel h2{margin:0;font-size:max(17px,calc(var(--u)*2));line-height:1.25;font-weight:700;letter-spacing:.12em;color:var(--amber-2);text-shadow:0 0 12px var(--amber-glow)}
+.sc-sub{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;font-size:max(12px,calc(var(--u)*1.35));line-height:1.5;color:var(--amber-dim)}
+.sc-sub button{padding:0;border:0;background:none;cursor:pointer;font:inherit;font-family:var(--font-ko);color:var(--amber-dim);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--amber-line)}
+.sc-sub button:hover,.sc-sub button:focus-visible{color:var(--amber);outline:none}
+.sc-panel ul{list-style:none;margin:max(12px,calc(var(--u)*1.6)) 0 0;padding:0}
+.sc-panel li{height:max(23px,calc(var(--u)*2.85));display:flex;align-items:center;font-family:var(--font-ko);font-size:max(13px,calc(var(--u)*1.55));animation:sc-row .18s both}
+.sc-panel li .m{position:relative;width:1.7em;height:1em;flex:none}
+.sc-panel li .m::before{content:"";position:absolute;left:.45em;top:50%;width:.25em;height:.25em;border-radius:50%;background:var(--amber-dim);transform:translate(-50%,-50%)}
+.sc-panel li .m svg{position:absolute;left:0;top:0;height:100%;opacity:0}
+.sc-panel svg path{fill:none;stroke:var(--amber-2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sc-panel li.hit .m::before{width:.85em;height:.85em;background:var(--green);box-shadow:0 0 12px 2px var(--amber-glow)}
+.sc-panel li.hit .l{color:var(--green);text-shadow:0 0 9px var(--amber-glow)}
+.sc-panel li.ok .m::before{display:none}
+.sc-panel li.ok .m svg{opacity:1}
+.sc-panel li .l{flex:1;white-space:nowrap;transition:color .4s,text-shadow .4s}
+.sc-panel li .p{white-space:nowrap;font-family:var(--font-mono);font-size:.93em;color:var(--amber-2);opacity:0}
+.sc-panel li.hit .p,.sc-panel li.ok .p{opacity:1}
+.sc-clear{margin-top:max(14px,calc(var(--u)*1.8));animation:sc-in .4s both}
+.sc-clear h2{display:flex;align-items:center;gap:.6em}
+.sc-clear h2 svg{height:.9em}
+.sc-connect{margin-top:max(12px,calc(var(--u)*1.4));width:100%;height:max(42px,calc(var(--u)*4.8));display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;
+  border:1.5px solid var(--amber);background:rgba(47,174,94,.12);color:var(--amber-2);font-family:var(--font-mono);font-size:max(13px,calc(var(--u)*1.5));letter-spacing:.28em;text-shadow:0 0 6px var(--amber-glow);box-shadow:0 0 14px var(--amber-glow)}
+.sc-connect:hover,.sc-connect:focus-visible{background:rgba(47,174,94,.24);outline:none}
+.sc-say{position:absolute;left:max(28px,calc(var(--u)*3.4));bottom:max(28px,calc(var(--u)*4.2));min-height:3.4em;font-family:var(--font-ko);font-size:max(14px,calc(var(--u)*1.7));line-height:1.7;color:var(--amber);pointer-events:none}
+.sc-say p{margin:0;min-height:1.7em}
+@keyframes sc-in{from{opacity:0}}
+@keyframes sc-row{from{opacity:0;transform:translateX(6px)}}
 
 /* ============================================================
    LOADER VIEW — Globe / Temporal Loop
@@ -3842,8 +3770,6 @@ html.zoom .tmb-lightbox__img{width:calc(98vw / var(--lz));height:calc(94vh / var
 html.zoom .sync-dialog{width:min(1640px, calc(98vw / var(--lz)));height:min(1080px, calc(97vh / var(--lz)))}
 html.zoom .portal-view .pt-stage{gap:clamp(28px, calc(6vh / var(--lz)), 60px)}
 html.zoom .portal-view .pt-seal{height:min(calc(64vh / var(--lz)), 600px);max-width:calc(78vw / var(--lz))}
-html.zoom .landing-view .lv-bgseal{width:min(calc(100vh / var(--lz)), 1040px, calc(120vw / var(--lz)))}
-html.zoom .landing-view .lv-trunk-deco{width:min(820px, calc(80vw / var(--lz)))}
 html.zoom .briefing-view .bf-win{width:min(1080px, calc(96vw / var(--lz)));min-height:min(560px, calc(84vh / var(--lz)))}
 html.zoom .iba-about__win{width:min(1020px, calc(94vw / var(--lz)));max-height:calc(88vh / var(--lz))}
 html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, calc(90vh / var(--lz)))}
@@ -3861,8 +3787,6 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
 .tl-intro__btn::before,.tl-intro__btn::after,
 .detail::before,.detail::after,
 .sync-corner,.sync-art__corner,
-.landing-view .lv-observed::before,.landing-view .lv-observed::after,
-.landing-view .lv-btn::before,.landing-view .lv-btn::after,
 .loader-view .lo-shell::before,.loader-view .lo-shell::after,
 .loader-view .lo-shell .lo-c-bl,.loader-view .lo-shell .lo-c-br,
 .briefing-view .bf-win::before,.briefing-view .bf-win::after,
@@ -3874,7 +3798,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
 .tl-minimap__bar{opacity:.9;box-shadow:0 0 4px var(--amber-glow)}
 .tl-minimap__label{top:-16px;text-align:right}
 
-/* 접속 전환 — 대문 「제1보존서고 접근 주의」 제목의 글리치를 화면 전체에 약하게.
+/* 접속 전환 — 옛 대문(2026-12-23 삭제) 제목의 글리치를 화면 전체에 약하게.
    몇 줄이 옆으로 튀고, 붉은·청록 색이 1~2px 어긋났다 붙는다. 색은 첫 튐 사이에 바뀐다 */
 .timeline-root.is-mode-glitch{animation:mg-jitter .5s steps(1,end) both}
 @keyframes mg-jitter{
@@ -3896,7 +3820,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
   .mode-glitch{display:none}
 }
 </style>
-<link rel="stylesheet" href="tablet.css?v=20261209a"/>
+<link rel="stylesheet" href="tablet.css?v=20261223a"/>
 <link rel="stylesheet" href="globe.css?v=20261117"/>
 <script src="globe.js?v=20261127"></script>
 <script src="iba-globe-records.js?v=20261127"></script>
@@ -4432,7 +4356,9 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
 <script src="semantic-search.js?v=20261026g"></script>
 <!-- 므네모시네 대조 — 검색창 채팅. 기록과 총람의 문장을 그대로 돌려준다 -->
 <script src="mnemosyne-chat.js?v=20261209j"></script>
-<script src="mnemosyne-particles.js?v=20261223f"></script>
+<script src="mnemosyne-particles.js?v=20261223h"></script>
+<!-- 접속 점검 화면 — 승인 번호 입력 뒤 -->
+<script src="iba-system-check.js?v=20261223c"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -97811,7 +97737,7 @@ function Portal({ onBypass, rebooted = false }) {
 
   /* 배속 승인 번호 입력 — 버튼을 누르면 V-SYS-004(요청)와 함께 입력 칸 네 개가 열린다.
      [부서]-[배속 연도]-[등록 일련번호]-[끝자리]. 형식이 맞으면 005(인증 확인 중) → 006(인증 성공) 뒤
-     글리치로 대문 진입, 틀리면 007(인증 실패)과 함께 틀린 칸을 붉게 표시한다. 입력값은 window.setAgent로 접속자 데이터가 된다. */
+     글리치로 접속 점검 화면 진입, 틀리면 007(인증 실패)과 함께 틀린 칸을 붉게 표시한다. 입력값은 window.setAgent로 접속자 데이터가 된다. */
   const [asking, setAsking] = useStateApp(false);
   const [vals, setVals] = useStateApp(() => {
     const a = window.IBA_AGENT || {};
@@ -97982,143 +97908,41 @@ function Portal({ onBypass, rebooted = false }) {
 }
 
 // ====================================================================
-// LANDING VIEW — 대문 (Record Archive)
+// SYSTEM CHECK — 승인 번호 입력 뒤의 접속 점검 (iba-system-check.js)
 // ====================================================================
-function Landing({ onConnect }) {
-  const [warping, setWarping] = useStateApp(false);
-  const stageRef = useRefApp(null);
-
-  // Typewriter loop for route lines
+/* 점검 항목 — 값은 모두 지금 불러온 자료에서 센다. 불러오지 못한 것은 넣지 않는다 */
+function systemCheckRows() {
+  const D = window.TIMELINE_DATA, recs = Object.values(window.TIMELINE_DB), eras = window.TIMELINE_ERAS;
+  const guest = window.isGuestAgent(), n = (v, u) => v.toLocaleString('ko-KR') + u;
+  return [
+    ['배속 승인 번호', guest ? '단순 열람' : window.agentCode(false)],
+    ['비공개 명부 대조', guest ? '생략' : '등재 확인'],
+    ...D.tracks.map(t => [t.ko + ' 기록줄기', n(D.events.filter(e => e.track === t.id).length, '건')]),
+    ['시대 구분', n(eras.length, '단계')],
+    ['요약 정리본', n(recs.filter(r => window.hasNotes(r)).length, '건')],
+    ['자료 도판', n(recs.reduce((a, r) => a + (r.artifacts || []).filter(x => x.src).length, 0), '점')],
+    ['부속 자료', n(recs.filter(r => r.annex).length, '건')],
+    window.D2_DOC && ['관리국 총람', n(window.D2_DOC.length, '편')],
+    window.IBA_MNEMO && ['므네모시네 대조', '대기'],
+    window.IBA_EMBLEM && ['관리국 인장', '확인']
+  ].filter(Boolean);
+}
+function SystemCheck({ onConnect }) {
+  const hostRef = useRefApp(null), go = useRefApp(onConnect);
+  go.current = onConnect;
   useEffectApp(() => {
-    const routes = stageRef.current?.querySelectorAll('.lv-route') || [];
-    if (!routes.length) return;
-    let ri = 0, timer = null, nextTimer = null;
-    let cancelled = false;
-    const typeNext = () => {
-      if (cancelled) return;
-      if (ri >= routes.length) {
-        // 모든 줄 타이핑 완료 — 더 이상 반복하지 않고, 마지막 상태(전부 표시)로 고정
-        routes.forEach(r => {
-          r.textContent = r.dataset.text;
-          r.classList.add('lv-route--done');
-        });
-        return;
-      }
-      const el = routes[ri];
-      const text = el.dataset.text;
-      let i = 0;
-      el.textContent = '';
-      el.classList.remove('lv-route--done');
-      timer = setInterval(() => {
-        el.textContent = text.slice(0, ++i);
-        if (i >= text.length) {
-          clearInterval(timer);
-          el.classList.add('lv-route--done');
-          ri++;
-          nextTimer = setTimeout(typeNext, 360);
-        }
-      }, 28);
-    };
-    typeNext();
-    return () => { cancelled = true; if (timer) clearInterval(timer); if (nextTimer) clearTimeout(nextTimer); };
+    if (!window.IBA_SYSCHECK) { go.current(); return; }   // 파일을 못 불러왔으면 갇히지 않게 로더로 넘어간다
+    const eras = window.TIMELINE_ERAS;
+    const view = window.IBA_SYSCHECK.mount(hostRef.current, {
+      rows: systemCheckRows(),
+      agent: window.agentCode(false),
+      dept: 'IBA · MB · KR-04 / ' + window.agentDept(false),
+      lines: [`현재 ${eras[0].ko}부터 ${eras[eras.length - 1].ko}까지 전 구간 기록에 접근 중입니다.`, '열람만 가능합니다. 기록 본문은 수정할 수 없습니다.'],
+      onConnect: () => go.current()
+    });
+    return () => view.destroy();
   }, []);
-
-  const go = useCallbackApp(() => {
-    setWarping(true);
-    setTimeout(() => onConnect(), 900);
-  }, [onConnect]);
-
-  // Enter / Space / C activates CONNECT
-  useEffectApp(() => {
-    const onKey = (e) => {
-      if (warping) return;
-      if (e.key === 'Enter' || e.key === ' ' || e.key.toLowerCase() === 'c') {
-        e.preventDefault(); go();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [warping, go]);
-
-  return (
-    <div className="landing-view">
-      {/* 배경 — 관리국 내부판 인장을 흐리게 */}
-      <div className={`lv-bgseal ${warping ? 'is-warping' : ''}`} aria-hidden="true">
-        <IbaSealBF kind="internal" bg="var(--bg)"/>
-      </div>
-      <span className="lv-frame tl"/><span className="lv-frame tr"/>
-      <span className="lv-frame bl"/><span className="lv-frame br"/>
-
-      <div ref={stageRef} className={`lv-stage ${warping ? 'is-warping' : ''}`}>
-        <main className="lv-center">
-          <div className="lv-kicker">
-            <span>▸ INTERNATIONAL BUREAU OF ARCHIVES</span>
-            <span className="sep">·</span>
-            <b>IBA</b>
-            <span className="sep">·</span>
-            <span>국제기록보존기구</span>
-          </div>
-          <div className="lv-alertrow">
-            <div className="lv-tri" aria-hidden="true">
-              <svg viewBox="0 0 80 80" fill="none">
-                <path d="M40 6 L74 70 L6 70 Z" stroke="#2fae5e" strokeWidth="3" strokeLinejoin="round"/>
-                <path d="M40 28 L40 52" stroke="#2fae5e" strokeWidth="3.5" strokeLinecap="square"/>
-                <circle cx="40" cy="60" r="2.5" fill="#2fae5e"/>
-              </svg>
-            </div>
-            <h1 className="lv-title" data-text="제1보존서고 접근 주의">제1보존서고 접근 주의</h1>
-          </div>
-          <div className="lv-sub">CLEARANCE GRANTED &nbsp; · &nbsp; ARCHIVE ACCESS</div>
-
-          <div className="lv-checks">
-            <span className="lv-check">SESSION TOKEN VERIFIED</span>
-            <span className="lv-check">ORIGIN SIGNATURE CONFIRMED</span>
-            <span className="lv-check">ARCHIVE INTEGRITY VERIFIED</span>
-          </div>
-
-          <div className="lv-routes lv-routes--ko">
-            <span className="lv-route" data-text="현재 고대부터 현대까지 전 구간 기록에 접근 중입니다.">현재 고대부터 현대까지 전 구간 기록에 접근 중입니다.</span>
-            <span className="lv-route" data-text="열람만 가능합니다. 기록 본문은 수정할 수 없습니다.">열람만 가능합니다. 기록 본문은 수정할 수 없습니다.</span>
-          </div>
-
-          <div className="lv-observed">
-            <span>ACCESSING AGENT</span>
-            <b>{window.agentCode(false)}</b>
-            <span style={{color:'var(--amber-dim)'}}>·</span>
-            <span>IBA · MB · KR-04 / {window.agentDept(false)}</span>
-          </div>
-
-          <div className="lv-actions lv-actions--single">
-            <button className="lv-btn lv-btn--primary" autoFocus onClick={go}>
-              <span>◆</span><span>CONNECT</span>
-            </button>
-          </div>
-
-          <div className="lv-trunk-deco" aria-hidden="true">
-            <svg viewBox="0 0 820 120" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="lv-grad" x1="0" x2="1">
-                  <stop offset="0" stopColor="#2fae5e" stopOpacity="0"/>
-                  <stop offset=".3" stopColor="#2fae5e" stopOpacity=".9"/>
-                  <stop offset="1" stopColor="#56cf85"/>
-                </linearGradient>
-              </defs>
-              <line x1="40" y1="60" x2="240" y2="60" stroke="url(#lv-grad)" strokeWidth="2"/>
-              <path d="M 240 60 C 320 60, 320 12, 460 12" fill="none" stroke="#2fae5e" strokeWidth="2" strokeLinecap="round"/>
-              <path d="M 240 60 C 320 60, 320 36, 460 36" fill="none" stroke="#2fae5e" strokeWidth="2" strokeLinecap="round"/>
-              <path d="M 240 60 C 320 60, 320 84, 460 84" fill="none" stroke="#2fae5e" strokeWidth="2" strokeLinecap="round"/>
-              <path d="M 240 60 C 320 60, 320 108, 460 108" fill="none" stroke="#2fae5e" strokeWidth="2" strokeLinecap="round"/>
-              <line x1="460" y1="12" x2="780" y2="12" stroke="#2fae5e" strokeWidth="1" strokeDasharray="3 5"/>
-              <line x1="460" y1="36" x2="780" y2="36" stroke="#2fae5e" strokeWidth="1" strokeDasharray="3 5"/>
-              <line x1="460" y1="84" x2="780" y2="84" stroke="#2fae5e" strokeWidth="1" strokeDasharray="3 5"/>
-              <line x1="460" y1="108" x2="780" y2="108" stroke="#2fae5e" strokeWidth="1" strokeDasharray="3 5"/>
-              <rect x="32" y="52" width="16" height="16" transform="rotate(45 40 60)" fill="#56cf85" stroke="#2fae5e" strokeWidth="1.5"/>
-            </svg>
-          </div>
-        </main>
-      </div>
-    </div>
-  );
+  return <main className="syscheck-view" ref={hostRef}/>;
 }
 
 // ====================================================================
@@ -98508,8 +98332,8 @@ function App() {
   };
 
   if (view === 'notice')   return <Notice onStudy={enterStudy} onRead={() => setView('portal')}/>;
-  if (view === 'portal')   return <Portal   rebooted={rebootRef.current} onBypass={() => { rebootRef.current = false; setView('landing'); }}/>;
-  if (view === 'landing')  return <Landing  onConnect={() => { bootAudio(); setView('loader'); }}/>;
+  if (view === 'portal')   return <Portal   rebooted={rebootRef.current} onBypass={() => { rebootRef.current = false; setView('check'); }}/>;
+  if (view === 'check')    return <SystemCheck onConnect={() => { bootAudio(); setView('loader'); }}/>;
   if (view === 'loader')   return <Loader   onDone={() => setView('briefing')}/>;
   if (view === 'briefing') return <Briefing onEnter={() => { if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('connect'); setView('terminal'); }}/>;
   return <Terminal study={study} onReboot={reboot}/>;
