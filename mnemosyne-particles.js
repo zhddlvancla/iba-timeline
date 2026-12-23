@@ -1,15 +1,19 @@
 /* 므네모시네 입자 — 기록줄기 머리 오른쪽 칸(2026-12-23 사용자 지시).
  * 이어진 얇은 면(구면·모래시계 면)을 그래픽 카드에서 비틀고 접어 막과 결을 만든다. 입자마다 계산하는 반복문은 없다.
- * 형태는 모래시계(hourglass)·구형(sphere)·흩어짐(scatter) 셋이며, 사이트에서 일어나는 동작에 맞춰 무작위로 바뀐다(respond).
- *   모래시계 — 잔주름이 이는 두 겹 막과 목을 지나는 모래 줄기 / 구형 — 몽글몽글한 덩어리 / 흩어짐 — 크게 펼쳐진 주름 막
+ * 기본 형태는 구형(sphere)이다(2026-12-24 사용자 결정). 사이트에서 일어나는 동작에 맞춰 모래시계(hourglass)나 흩어짐(scatter)으로
+ * 무작위로 바뀌었다가 몇 초 뒤 구형으로 돌아온다(respond). 관내 방송 동안에는 파동형(wave)이 되어 음성의 크기에 따라 물결친다(broadcast).
+ *   구형 — 몽글몽글한 덩어리 / 모래시계 — 잔주름이 이는 두 겹 막과 목을 지나는 모래 줄기 / 흩어짐 — 크게 펼쳐진 주름 막
+ *   파동형 — 옆으로 뻗은 여러 가닥의 물결. 말소리의 크기가 가운데에서 양옆으로 번져 나간다
  * 형태가 바뀌는 동안에는 가운데로 모이며 고운 가루로 풀렸다가 다음 형태로 뭉친다.
  * 고르는 단추는 두지 않는다(사용자 결정). 색은 심록 계열만 쓴다.
- * window.MnemosyneParticles.mount(host) → { react, wave, destroy } */
+ * window.MnemosyneParticles.mount(host, { level }) → { react, broadcast, wave, destroy }
+ * level(ago) = ago초 전 방송 음성의 크기 0~1, 재생 중이 아니면 -1 */
 (function () {
   "use strict";
   window.MnemosyneParticles = { mount: mount };
 
-  var SHAPES = ["hourglass", "sphere", "scatter"];
+  var SHAPES = ["hourglass", "sphere", "scatter", "wave"], HOME = "sphere";
+  var LEVELS = 16, SPREAD = 0.45;   /* 파동형: 가운데에서 끝까지 음량 칸 수, 끝에 닿는 데 걸리는 시간(초) */
   var MAX = 40000;
 
   var VS = [
@@ -17,7 +21,8 @@
     "attribute vec3 aN;",       /* 구면 위의 점 */
     "attribute vec4 aR;",       /* 고정 난수 */
     "uniform vec2 uRes, uPtr, uPv;",
-    "uniform vec3 uW;",         /* 형태 비중: 모래시계·구형·흩어짐 */
+    "uniform vec4 uW;",         /* 형태 비중: 모래시계·구형·흩어짐·파동형 */
+    "uniform float uLv[" + LEVELS + "];",   /* 가운데(지금)에서 끝(조금 전)까지의 음량 */
     "uniform vec4 uWave;",      /* 파동 네 개의 반지름(R 단위, 음수면 없음) */
     "uniform float uPh, uFall, uR, uDpr, uCloud, uSpin, uPs, uGain;",
     "varying vec4 vC;",
@@ -76,7 +81,16 @@
     "  float mk = (m < 0.55 ? m : 0.55 + 0.36 * tanh2((m - 0.55) / 0.36)) / max(m, 0.0001);",
     "  sc *= mk;",
     /* 섞기 + 전환 중의 가루 */
-    "  vec3 p = hg * uW.x + sp * uW.y + sc * uW.z;",
+    /* 파동형: 가닥마다 위상이 조금씩 어긋난 물결. 진폭이 음량을 따른다 */
+    "  float wx = n.y, lane = floor(aR.x * 7.0) - 3.0;",
+    "  float li = abs(wx) * float(" + (LEVELS - 1) + "), lv = 0.0;",
+    "  for (int i = 0; i < " + LEVELS + "; i++) lv += uLv[i] * max(0.0, 1.0 - abs(li - float(i)));",
+    "  float env = 1.0 - wx * wx; env *= sqrt(env);",
+    "  float osc = sin(wx * 7.5 - uPh * 5.0 + lane * 0.42) * 0.72 + sin(wx * 13.0 + uPh * 6.5 - lane * 0.6) * 0.28;",
+    "  float amp = (0.07 + 0.74 * lv) * (1.0 - 0.11 * abs(lane)) * env;",
+    "  vec3 wv = vec3(wx * 0.93, osc * amp + lane * 0.012 * env + (aR.y - 0.5) * (0.018 + 0.05 * lv) * env, lane * 0.12);",
+    "  float bWv = (0.42 + 0.75 * lv) * (1.0 - 0.14 * abs(lane)) * (0.35 + 0.65 * env);",
+    "  vec3 p = hg * uW.x + sp * uW.y + sc * uW.z + wv * uW.w;",
     "  vec3 j = aR.yzw - 0.5;",
     "  p = p * (1.0 - 0.16 * uCloud) + j * uCloud * 0.75;",
     "  p += j * 0.018;",
@@ -98,12 +112,12 @@
     "  float bHg = (0.26 + 0.74 * depth) * mix(0.55, 1.0, smoothstep(0.0, 0.3, a)) * hgFade * mix(1.0, 0.75, inner) * mix(1.0, 1.35, sand);",
     "  float bSp = smoothstep(-0.12, 0.25, sn.z) * (0.34 + 1.35 * pow(max(dot(sn, vec3(-0.42, 0.50, 0.76)), 0.0), 1.6));",
     "  float bSc = (0.36 + 0.62 * depth) * mk * mk;",
-    "  float br = bHg * uW.x + bSp * uW.y + bSc * uW.z;",
+    "  float br = bHg * uW.x + bSp * uW.y + bSc * uW.z + bWv * uW.w;",
     "  br = mix(br, 0.16 + 0.40 * smoothstep(0.0, 0.6, rr), uCloud * 0.8) * (0.75 + 0.5 * aR.z) * (1.0 + 1.3 * w + 0.9 * f) * rim * uGain;",
     /* 색: 왼쪽 위가 밝고 오른쪽 아래가 짙다. 형태별 심록 비율은 그대로 */
     "  float g = clamp(0.5 + dot(p.xy, vec2(-0.40, 0.50)) + 0.16 * p.z, 0.0, 1.0);",
     "  float u = mix(aR.w, g, 0.55);",
-    "  vec3 col = stage(u, 0.35, 0.50, aR.y) * uW.x + stage(u, 0.45, 0.38, aR.y) * uW.y + stage(u, 0.22, 0.40, aR.y) * uW.z;",
+    "  vec3 col = stage(u, 0.35, 0.50, aR.y) * uW.x + stage(u, 0.45, 0.38, aR.y) * uW.y + stage(u, 0.22, 0.40, aR.y) * uW.z + stage(mix(aR.w, 0.45 + 0.55 * lv, 0.6), 0.30, 0.40, aR.y) * uW.w;",
     "  col = mix(col, vec3(0.498, 0.878, 0.671), clamp(w * 0.7 + f * 0.5, 0.0, 0.8));",
     "  vC = vec4(col, br);",
     "  gl_PointSize = max(1.0, (0.80 + 0.40 * aR.x + 0.30 * sand) * uDpr);",
@@ -119,7 +133,8 @@
     "}"
   ].join("\n");
 
-  function mount(host) {
+  function mount(host, opt) {
+    var level = opt && opt.level || function () { return -1; };
     var canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
     host.appendChild(canvas);
@@ -157,7 +172,7 @@
         gl.vertexAttribPointer(loc, a[1], gl.FLOAT, false, 28, a[2]);
       });
       U = {};
-      ["uRes", "uPtr", "uPv", "uW", "uWave", "uPh", "uFall", "uR", "uDpr", "uCloud", "uSpin", "uPs", "uGain"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+      ["uRes", "uPtr", "uPv", "uW", "uWave", "uPh", "uFall", "uR", "uDpr", "uCloud", "uSpin", "uPs", "uGain", "uLv"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);   /* 겹쳐도 하얗게 타지 않고 가장 밝은 심록에서 멈춘다 */
       gl.clearColor(0, 0, 0, 0);
       return true;
@@ -187,7 +202,7 @@
     if (ro) ro.observe(host); else on(window, "resize", resize);
 
     /* ---------- 형태 ---------- */
-    var shape = "hourglass", weight = [1, 0, 0];
+    var shape = HOME, weight = [0, 1, 0, 0];
     host.setAttribute("data-shape", shape);
     function setShape(name) { shape = name; host.setAttribute("data-shape", name); }
 
@@ -223,7 +238,8 @@
     }
 
     /* ---------- 사이트 동작에 대한 반응 ----------
-       chance: 형태가 바뀔 확률. 형태는 지금 것을 뺀 둘 가운데서 뽑고, 2.2초 안에는 다시 바꾸지 않는다.
+       CHANCE: 형태가 바뀔 확률. 모래시계·흩어짐 가운데 지금 것이 아닌 하나로 바뀌고, 2.2초 안에는 다시 바꾸지 않는다.
+       5초 동안 다른 변화가 없으면 구형으로 돌아온다. 방송 중에는 형태를 바꾸지 않고 몸짓만 한다.
        몸짓은 파동(중심에서 퍼짐)과 휘돌기(무리 전체가 돌며 흐름이 잠깐 빨라짐) 가운데 하나다. */
     var CHANCE = { select: 0.7, open: 0.85, close: 0.85, transition: 1, alert: 1, click: 0.4 };
     var spin = 0, spinV = 0;
@@ -239,10 +255,28 @@
           flowBoost = 2.2;
         } else triggerWave();
       }
-      if (t - lastShape < 2200 || Math.random() >= (CHANCE[kind] || 0)) return;
+      if (t < bcUntil || t - lastShape < 2200 || Math.random() >= (CHANCE[kind] || 0)) return;
       lastShape = t;
-      var others = SHAPES.filter(function (n) { return n !== shape; });
-      setShape(others[Math.random() < 0.5 ? 0 : 1]);
+      setShape(shape === "hourglass" ? "scatter" : shape === "scatter" ? "hourglass" : Math.random() < 0.5 ? "hourglass" : "scatter");
+    }
+
+    /* ---------- 관내 방송 ----------
+       방송이 나오면 파동형이 된다. 음성이 재생되는 동안 이어지고, 음성을 껐으면 8초(방송 문구가 밝은 동안) 잔잔히 물결친다 */
+    var bcUntil = 0, levels = new Float32Array(LEVELS);
+    function broadcast(on) {
+      bcUntil = on ? performance.now() + 8000 : 0;
+      if (on) { setShape("wave"); triggerWave(); }
+    }
+    function follow(now, dt) {
+      var v = level(0);
+      if (v >= 0 && bcUntil) bcUntil = Math.max(bcUntil, now + 900);
+      if (shape === "wave" ? now > bcUntil : shape !== HOME && now - lastShape > 5000) { bcUntil = 0; setShape(HOME); }
+      if (weight[3] < 0.002) return;
+      var k = 1 - Math.exp(-dt * 22);
+      for (var i = 0; i < LEVELS; i++) {
+        var fade = 1 - 0.35 * i / LEVELS;
+        levels[i] += ((v < 0 ? 0 : level(i / (LEVELS - 1) * SPREAD) * fade * (reduced ? 0.5 : 1)) - levels[i]) * k;
+      }
     }
 
     /* ---------- 메인 루프 ---------- */
@@ -253,17 +287,18 @@
       last = now;
       if (!host.isConnected || !host.clientWidth || dt <= 0) return;
 
+      follow(now, dt);
       flowBoost *= Math.exp(-dt * 1.6);
       var flow = (reduced ? 0.2 : 0.5) * (1 + flowBoost);
       phase += dt * flow; fall += dt * flow;
       var k = 1 - Math.exp(-dt / 0.42);
-      for (var i = 0; i < 3; i++) weight[i] += ((SHAPES[i] === shape ? 1 : 0) - weight[i]) * k;
-      var cloud = Math.min(1, 2 * (1 - weight[0] * weight[0] - weight[1] * weight[1] - weight[2] * weight[2]));
+      for (var i = 0; i < 4; i++) weight[i] += ((SHAPES[i] === shape ? 1 : 0) - weight[i]) * k;
+      var cloud = Math.min(1, 2 * (1 - weight[0] * weight[0] - weight[1] * weight[1] - weight[2] * weight[2] - weight[3] * weight[3]));
       if (cloud < 0.002) cloud = 0;
       spinV += (-14 * spin - 4.6 * spinV) * dt; spin += spinV * dt;
       for (var j = waves.length - 1; j >= 0; j--) { waves[j] += 1.15 * dt; if (waves[j] > 1.6) waves.splice(j, 1); }
-      var follow = 1 - Math.exp(-dt * 12), fade = Math.exp(-dt * 5);
-      ptr.x += (ptr.tx - ptr.x) * follow; ptr.y += (ptr.ty - ptr.y) * follow;
+      var chase = 1 - Math.exp(-dt * 12), fade = Math.exp(-dt * 5);
+      ptr.x += (ptr.tx - ptr.x) * chase; ptr.y += (ptr.ty - ptr.y) * chase;
       ptr.vx = Math.max(-0.3, Math.min(0.3, ptr.vx * fade)); ptr.vy = Math.max(-0.3, Math.min(0.3, ptr.vy * fade));
       ptr.s += ((ptr.on ? (reduced ? 0.5 : 1) : 0) - ptr.s) * (1 - Math.exp(-dt * 6));
 
@@ -275,7 +310,8 @@
       gl.uniform2f(U.uRes, W, H);
       gl.uniform2f(U.uPtr, ptr.x, ptr.y);
       gl.uniform2f(U.uPv, ptr.vx, ptr.vy);
-      gl.uniform3f(U.uW, weight[0], weight[1], weight[2]);
+      gl.uniform4f(U.uW, weight[0], weight[1], weight[2], weight[3]);
+      gl.uniform1fv(U.uLv, levels);
       gl.uniform4f(U.uWave, wv(0), wv(1), wv(2), wv(3));
       gl.uniform1f(U.uPh, phase); gl.uniform1f(U.uFall, fall);
       gl.uniform1f(U.uR, R); gl.uniform1f(U.uDpr, DPR);
@@ -285,21 +321,23 @@
     }
     function wv(i) { return i < waves.length ? waves[i] : -1; }
 
-    /* WebGL을 못 쓰는 환경: 모래시계 윤곽만 가볍게 그린다. 누르면 대조 창이 열리는 것은 같다 */
+    /* WebGL을 못 쓰는 환경: 구형 윤곽(방송 중에는 물결)만 가볍게 그린다. 누르면 대조 창이 열리는 것은 같다 */
     function draw2d() {
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = "rgba(63,174,116,0.75)";
+      var w = weight[3];
       for (var i = 0; i < 1600; i++) {
-        var s = ((i * 0.7548776662 + fall * 0.035) % 1) * 2 - 1, a = Math.abs(s);
-        var r = 0.045 + 0.8 * Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(a, 0.8) * 0.93)), 0.85) * Math.min(1, (a + 0.05) / 0.42);
-        ctx.fillRect(W / 2 + Math.cos(i * 0.5698402909 * 6.2832 + phase * 0.3) * r * R, H / 2 + s * 0.94 * R, 1.2, 1.2);
+        var y = 1 - 2 * ((i * 0.7548776662) % 1), x = Math.sqrt(1 - y * y) * Math.cos(i * 0.5698402909 * 6.2832 + phase * 0.3);
+        var wy = Math.sin(y * 7.5 - phase * 5 + i % 5 * 0.4) * (0.07 + 0.7 * levels[Math.round(Math.abs(y) * (LEVELS - 1))]) * (1 - y * y);
+        ctx.fillRect(W / 2 + (x * 0.85 * (1 - w) + y * 0.93 * w) * R, H / 2 + (y * 0.85 * (1 - w) + wy * w) * R, 1.2, 1.2);
       }
     }
     raf = requestAnimationFrame(frame);
 
     return {
       react: respond,
+      broadcast: broadcast,
       wave: triggerWave,
       destroy: function () {
         cancelAnimationFrame(raf);

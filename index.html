@@ -1280,11 +1280,6 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
   color:var(--darkred-2) !important;border-color:var(--darkred) !important;
   background:var(--panel) !important;text-shadow:0 0 4px var(--darkred-glow) !important;
 }
-/* glitch nodes should remain pointer-interactive even during branching phase */
-.tl-viewport--branching .tl-node.is-glitching,
-.tl-viewport--branching .tl-nodelabel.is-glitching{
-  opacity:1 !important;pointer-events:auto !important;
-}
 
 /* sticky label of unfocused tracks: dark red with subtle flicker */
 .tl-stickylabel.is-glitching{
@@ -1478,151 +1473,7 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
 .tl-minimap{opacity:0;pointer-events:none;transition:opacity .45s ease}
 .tl-minimap.is-visible{opacity:1;transition-duration:.12s}
 
-/* ============================================================
-   INTRO OVERLAY — load sacred timeline gate
-   ============================================================ */
-.tl-intro{
-  position:absolute;inset:0;z-index:20;
-  display:grid;place-items:center;
-  background:
-    radial-gradient(60% 50% at 50% 50%, transparent, transparent 70%),
-    rgba(10,10,18,.92);
-  backdrop-filter:blur(2px);
-  animation:tl-intro-in .35s ease;
-}
-@keyframes tl-intro-in{from{opacity:0}to{opacity:1}}
-.tl-intro--loading{background:rgba(10,10,18,.88)}
-
-/* idle: big call-to-action button */
-.tl-intro__btn{
-  position:relative;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
-  padding:36px 64px 32px;
-  background:var(--panel);
-  border:2px solid var(--amber);
-  color:var(--amber);
-  font-family:var(--font-mono);
-  text-transform:uppercase;
-  box-shadow:0 0 28px var(--amber-glow), inset 0 0 14px rgba(47,174,94,.05);
-  cursor:pointer;
-  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
-}
-.tl-intro__btn::before,.tl-intro__btn::after{
-  content:'';position:absolute;width:18px;height:18px;
-  border:2px solid var(--amber-2);
-  filter:drop-shadow(0 0 4px var(--amber));
-}
-.tl-intro__btn::before{top:-3px;left:-3px;border-right:0;border-bottom:0}
-.tl-intro__btn::after{bottom:-3px;right:-3px;border-left:0;border-top:0}
-.tl-intro__btn:hover{
-  background:rgba(47,174,94,.10);
-  box-shadow:0 0 36px var(--amber-glow), inset 0 0 18px rgba(47,174,94,.10);
-  transform:translateY(-1px);
-}
-.tl-intro__btn:active{transform:translateY(1px)}
-.tl-intro__btn-k{
-  font-size:12px;letter-spacing:.30em;color:var(--amber-dim);
-  white-space:nowrap;
-}
-.tl-intro__btn-l{
-  font-family:var(--font-ko);
-  font-size:32px;color:var(--amber-2);
-  letter-spacing:.06em;
-  text-shadow:0 0 14px var(--amber-glow);
-  white-space:nowrap;
-}
-.tl-intro__btn-hint{
-  margin-top:4px;
-  font-size:12px;letter-spacing:.24em;color:var(--amber-dim);
-  white-space:nowrap;
-}
-
-/* loading: status block */
-.tl-intro__status{
-  display:flex;flex-direction:column;align-items:center;gap:18px;
-  padding:32px 48px;
-  text-align:center;min-width:520px;
-}
-.tl-intro__status-icon{
-  font-family:var(--font-display);font-size:42px;
-  color:var(--amber);
-  text-shadow:0 0 18px var(--amber-glow);
-  animation:tl-icon-pulse 1.2s ease-in-out infinite;
-}
-@keyframes tl-icon-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.9)}}
-.tl-intro__status-k{
-  font-family:var(--font-mono);font-size:12px;
-  letter-spacing:.28em;color:var(--amber);
-  text-transform:uppercase;
-  text-shadow:0 0 6px var(--amber-glow);
-  white-space:nowrap;
-}
-.tl-intro__status-l{
-  font-family:var(--font-ko);font-size:24px;
-  color:var(--amber-2);letter-spacing:.04em;
-  text-shadow:0 0 12px var(--amber-glow);
-  white-space:nowrap;
-}
-.tl-intro__bar{
-  width:480px;height:6px;background:var(--panel-2);
-  border:1px solid var(--amber);position:relative;overflow:hidden;
-}
-.tl-intro__bar-fill{
-  position:absolute;left:0;top:0;height:100%;width:0%;
-  background:var(--amber);box-shadow:0 0 12px var(--amber-glow);
-  animation:tl-bar-fill 2.5s cubic-bezier(.6,.05,.4,1) forwards;
-}
-@keyframes tl-bar-fill{0%{width:0%}100%{width:100%}}
-.tl-intro__logs{
-  display:flex;flex-direction:column;gap:4px;
-  font-family:var(--font-mono);font-size:12px;
-  letter-spacing:.18em;color:var(--amber-dim);
-  text-transform:uppercase;text-align:left;
-  width:480px;
-  min-height:96px;
-}
-.tl-intro__logs span{opacity:0;transform:translateY(-2px);animation:tl-log-in .25s ease forwards}
-.tl-intro__logs span:nth-child(1){animation-delay:.2s}
-.tl-intro__logs span:nth-child(2){animation-delay:.8s}
-.tl-intro__logs span:nth-child(3){animation-delay:1.4s}
-.tl-intro__logs span:nth-child(4){animation-delay:2.0s;color:var(--amber)}
-@keyframes tl-log-in{to{opacity:1;transform:none}}
-
-/* ---- Branch drawing animation tied to phase ---- */
-.tl-viewport--idle .tl-trunk path,
-.tl-viewport--idle .tl-trunk line,
-.tl-viewport--loading .tl-trunk path,
-.tl-viewport--loading .tl-trunk line{
-  stroke-dasharray:1400;stroke-dashoffset:1400;
-}
-.tl-viewport--branching .tl-trunk path,
-.tl-viewport--branching .tl-trunk line{
-  stroke-dasharray:1400;stroke-dashoffset:1400;
-  animation:tl-branch-draw 2s cubic-bezier(.5,.05,.3,1) forwards;
-}
-.tl-viewport--branching .tl-trunk line{animation-delay:.1s}
-.tl-viewport--branching .tl-trunk path:nth-of-type(1){animation-delay:.4s}
-.tl-viewport--branching .tl-trunk path:nth-of-type(2){animation-delay:.7s}
-.tl-viewport--branching .tl-trunk path:nth-of-type(3){animation-delay:1.0s}
-.tl-viewport--branching .tl-trunk path:nth-of-type(4){animation-delay:1.3s}
-.tl-viewport--ready .tl-trunk path,
-.tl-viewport--ready .tl-trunk line{stroke-dashoffset:0}
-@keyframes tl-branch-draw{to{stroke-dashoffset:0}}
-
-/* origin diamond hidden until branching */
-.tl-viewport--idle .tl-trunk g,
-.tl-viewport--loading .tl-trunk g{opacity:0}
-.tl-viewport--branching .tl-trunk g{opacity:0;animation:tl-origin-fadein .35s ease .15s forwards}
-.tl-viewport--ready .tl-trunk g{opacity:1}
-@keyframes tl-origin-fadein{to{opacity:1}}
-
-/* nodes and labels — hidden until ready, then stagger in */
-.tl-viewport--idle .tl-node,
-.tl-viewport--idle .tl-nodelabel,
-.tl-viewport--loading .tl-node,
-.tl-viewport--loading .tl-nodelabel,
-.tl-viewport--branching .tl-node,
-.tl-viewport--branching .tl-nodelabel{opacity:0;pointer-events:none}
+/* ---- 노드·이름표 등장 ---- */
 .tl-viewport--ready .tl-nodelabel{pointer-events:auto}
 .tl-viewport--ready .tl-node,
 .tl-viewport--ready .tl-nodelabel{
@@ -1632,7 +1483,6 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
 .tl-viewport--ready .tl-nodelabel{animation:tl-label-fadein .5s ease forwards}
 @keyframes tl-label-fadein{from{opacity:0;transform:translate(-50%,calc(-100% + 8px))}to{opacity:1;transform:translate(-50%,-100%)}}
 /* 지시선 — 라벨과 함께 나타난다 */
-.tl-viewport--idle .tl-leader,.tl-viewport--loading .tl-leader,.tl-viewport--branching .tl-leader{opacity:0}
 .tl-viewport--ready .tl-leader{animation:tl-fade-in .5s ease forwards}
 /* 등장이 끝나면 애니메이션을 떼고 그 마지막 모습(불투명도 1, 아래 transform)을 그대로 고정한다 — 겉모습 변화 없음.
    끝난 forwards 애니메이션 2천여 개가 남아 이동 때마다 합성되던 것을 없앤다 (2026-12-02 아이패드 이동 끊김) */
@@ -1643,44 +1493,7 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
 .tl-viewport--settled .tl-node:not(.is-glitching):not(.is-alwayslit):not(.is-risk){transform:translate(-50%,-50%) scale(1) !important}
 .tl-viewport--settled .tl-nodelabel:not(.is-glitching){transform:translate(-50%,-100%) !important}
 
-/* sticky labels and ticks too — visible from branching onward */
-.tl-viewport--idle .tl-stickylabel,
-.tl-viewport--idle .tl-tick,
-.tl-viewport--loading .tl-stickylabel,
-.tl-viewport--loading .tl-tick{opacity:0}
-.tl-viewport--branching .tl-tick{opacity:0;animation:tl-fade-in .6s ease 1.6s forwards}
-.tl-viewport--branching .tl-stickylabel{opacity:0;animation:tl-stickylabel-slidein .5s ease forwards}
-.tl-viewport--branching .tl-stickylabel:nth-child(1){animation-delay:1.7s}
-.tl-viewport--branching .tl-stickylabel:nth-child(2){animation-delay:1.85s}
-.tl-viewport--branching .tl-stickylabel:nth-child(3){animation-delay:2.0s}
-.tl-viewport--branching .tl-stickylabel:nth-child(4){animation-delay:2.15s}
-.tl-viewport--ready .tl-stickylabel,
-.tl-viewport--ready .tl-tick{opacity:1}
 @keyframes tl-fade-in{from{opacity:0}to{opacity:1}}
-@keyframes tl-stickylabel-slidein{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
-
-/* branching-phase status banner */
-.tl-branching-status{
-  position:absolute;top:18px;left:50%;transform:translateX(-50%);
-  z-index:15;
-  display:flex;align-items:center;gap:14px;
-  padding:8px 18px;
-  background:var(--panel);
-  border:1.5px solid var(--amber);
-  font-family:var(--font-mono);font-size:12px;
-  letter-spacing:.24em;color:var(--amber);
-  text-transform:uppercase;text-shadow:0 0 6px var(--amber-glow);
-  box-shadow:0 0 18px var(--amber-glow);
-  animation:tl-branching-in .4s ease;
-}
-.tl-branching-status > :last-child{font-family:var(--font-ko);color:var(--amber-2);letter-spacing:.04em;text-transform:none}
-.tl-branching-status__dot{
-  width:8px;height:8px;border-radius:50%;background:var(--amber-2);
-  box-shadow:0 0 8px var(--amber);
-  animation:pulse 1s ease-in-out infinite;
-}
-@keyframes tl-branching-in{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
-
 /* ============================================================
    MAP — 시대별 지구본과 위치 확인 버튼
    ============================================================ */
@@ -2972,8 +2785,8 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
    SYSTEM CHECK — 승인 번호를 넣은 뒤의 접속 점검 화면 (iba-system-check.js, 2026-12-23)
    --u = 화면 높이의 1%. 글자는 12px 아래로 내려가지 않는다
    ============================================================ */
-.syscheck-view{position:fixed;inset:0;z-index:50;overflow:hidden;background:var(--bg);color:var(--amber);font-family:var(--font-mono);animation:sc-glitch-in .6s steps(1) both}
-/* 포털 우회 직후 — 화면이 끊기며 들어온다 */
+.syscheck-view{position:fixed;inset:0;z-index:50;overflow:hidden;background:var(--bg);color:var(--amber);font-family:var(--font-mono);animation:sc-in .5s both}
+/* 포털 우회 직후 — 맹세 화면이 끊기며 들어온다 */
 @keyframes sc-glitch-in{
   0%{clip-path:inset(48% 0 48% 0);filter:brightness(3)}
   12%{clip-path:inset(20% 0 60% 0);filter:brightness(1.8) hue-rotate(-20deg)}
@@ -2982,8 +2795,9 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
   48%{clip-path:inset(0 0 70% 0);filter:none}
   60%,100%{clip-path:none;filter:none}
 }
-.syscheck{--u:1vh;position:absolute;inset:0;transition:opacity .85s ease-in}
-.syscheck.is-leaving{opacity:0}
+.syscheck{--u:1vh;position:absolute;inset:0}
+.syscheck.is-leaving > :not(canvas){opacity:0 !important;transition:opacity .35s;pointer-events:none}
+.syscheck.is-fading{opacity:0;transition:opacity .5s ease-in}
 .syscheck [hidden]{display:none}
 .syscheck canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .sc-hud{position:absolute;left:max(28px,calc(var(--u)*3.4));top:max(28px,calc(var(--u)*4.2));display:flex;flex-direction:column;gap:max(8px,var(--u));opacity:0;pointer-events:none}
@@ -2991,6 +2805,15 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
 .sc-grant{font-size:max(20px,calc(var(--u)*2.6));line-height:1.1;letter-spacing:.12em;color:var(--amber-2);text-shadow:0 0 12px var(--amber-glow)}
 .sc-agent{display:flex;flex-direction:column;gap:4px;font-size:max(12px,calc(var(--u)*1.25));letter-spacing:.12em;color:var(--amber-dim)}
 .sc-agent b{font-weight:500;color:var(--amber)}
+/* 입자 이름표 — 구체 바로 아래. 자리(--cx·--ny)는 iba-system-check.js가 준다 */
+.sc-id{position:absolute;left:var(--cx);top:var(--ny);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:max(6px,calc(var(--u)*.8));text-align:center;white-space:nowrap;font-family:var(--font-ko);transition:top .8s cubic-bezier(.3,.7,.2,1);pointer-events:none}
+.sc-id b{font-family:var(--font-mono);font-weight:700;font-size:max(18px,calc(var(--u)*2.4));letter-spacing:.3em;margin-right:-.3em;color:var(--amber-2);text-shadow:0 0 12px var(--amber-glow)}
+.sc-id span{font-size:max(13px,calc(var(--u)*1.55));color:var(--amber-dim)}
+.sc-id .sc-to{font-size:max(15px,calc(var(--u)*1.9));color:var(--amber)}
+.sc-start{margin-top:max(8px,calc(var(--u)*1.2));padding:max(9px,var(--u)) max(20px,calc(var(--u)*2.4));cursor:pointer;pointer-events:auto;border:1px solid var(--amber);background:rgba(47,174,94,.10);color:var(--amber-2);font:inherit;font-size:max(14px,calc(var(--u)*1.7));animation:sc-call 2.4s ease-in-out infinite}
+.sc-start:hover,.sc-start:focus-visible{background:rgba(47,174,94,.24);outline:none}
+.syscheck.is-waiting{cursor:pointer}
+@keyframes sc-call{50%{box-shadow:0 0 18px var(--amber-glow)}}
 .sc-panel{position:absolute;top:50%;right:max(24px,calc(var(--u)*3));transform:translateY(-50%);width:max(290px,calc(var(--u)*33));height:max(470px,calc(var(--u)*56));animation:sc-in .25s both}
 .sc-panel h1,.sc-panel h2{margin:0;font-size:max(17px,calc(var(--u)*2));line-height:1.25;font-weight:700;letter-spacing:.12em;color:var(--amber-2);text-shadow:0 0 12px var(--amber-glow)}
 .sc-sub{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;font-size:max(12px,calc(var(--u)*1.35));line-height:1.5;color:var(--amber-dim)}
@@ -3021,59 +2844,6 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
 @keyframes sc-row{from{opacity:0;transform:translateX(6px)}}
 
 /* ============================================================
-   LOADER VIEW — Globe / Temporal Loop
-   ============================================================ */
-.loader-view{
-  position:fixed;inset:0;z-index:50;
-  display:grid;place-items:center;background:var(--bg);color:var(--amber);
-  font-family:var(--font-mono);overflow:hidden;
-}
-.loader-view .lo-shell{
-  display:flex;flex-direction:column;align-items:center;gap:24px;
-  padding:36px 48px;border:1.5px solid var(--amber);background:var(--panel);
-  box-shadow:0 0 24px var(--amber-glow), inset 0 0 14px rgba(47,174,94,.05);
-  position:relative;
-}
-.loader-view .lo-shell::before,.loader-view .lo-shell::after,
-.loader-view .lo-shell .lo-c-tl,.loader-view .lo-shell .lo-c-tr,
-.loader-view .lo-shell .lo-c-bl,.loader-view .lo-shell .lo-c-br{
-  content:'';position:absolute;width:14px;height:14px;
-  border:2px solid var(--amber-2);filter:drop-shadow(0 0 4px var(--amber));
-}
-.loader-view .lo-shell::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
-.loader-view .lo-shell::after{top:-2px;right:-2px;border-left:0;border-bottom:0}
-.loader-view .lo-shell .lo-c-bl{bottom:-2px;left:-2px;border-right:0;border-top:0}
-.loader-view .lo-shell .lo-c-br{bottom:-2px;right:-2px;border-left:0;border-top:0}
-.loader-view .lo-header{
-  display:flex;align-items:center;gap:12px;
-  font-size:12px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase;
-  text-shadow:0 0 4px var(--amber-glow);
-  padding-bottom:8px;border-bottom:1px dashed rgba(47,174,94,.3);
-  width:100%;justify-content:center;
-}
-.loader-view .lo-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:lo-pulse 1.3s ease-in-out infinite}
-@keyframes lo-pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.loader-view .lo-globe{width:240px;height:240px;position:relative}
-.loader-view .lo-globe svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.loader-view .lo-whirl{animation:lo-cw 4.8s linear infinite;transform-origin:100px 100px}
-.loader-view .lo-whirl-2{animation:lo-ccw 7.2s linear infinite;transform-origin:100px 100px}
-.loader-view .lo-whirl-3{animation:lo-cw 11s linear infinite;transform-origin:100px 100px}
-@keyframes lo-cw{to{transform:rotate(360deg)}}
-@keyframes lo-ccw{to{transform:rotate(-360deg)}}
-.loader-view .lo-halo{animation:lo-halo 2.4s ease-in-out infinite;transform-origin:100px 100px}
-@keyframes lo-halo{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.5;transform:scale(1.06)}}
-.loader-view .lo-status{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;letter-spacing:.22em;color:var(--amber-dim);text-transform:uppercase}
-.loader-view .lo-status-l{font-family:var(--font-display);font-size:18px;color:var(--amber);letter-spacing:.06em;text-shadow:0 0 8px var(--amber-glow)}
-.loader-view .lo-status-l--ko{font-family:var(--font-ko, 'IBM Plex Sans KR', sans-serif);font-size:20px;letter-spacing:.04em}
-.loader-view .lo-bar{width:280px;height:5px;background:var(--panel-2);border:1px solid var(--amber);position:relative;overflow:hidden;margin-top:6px}
-.loader-view .lo-bar__fill{position:absolute;left:0;top:0;height:100%;background:var(--amber);box-shadow:0 0 10px var(--amber-glow);animation:lo-fill 3.4s cubic-bezier(.7,.05,.3,1) forwards}
-@keyframes lo-fill{0%{width:0%}100%{width:100%}}
-.loader-view .lo-ticker{font-size:12px;letter-spacing:.18em;color:var(--amber-dim);text-transform:uppercase;overflow:hidden;width:280px;white-space:nowrap}
-.loader-view .lo-ticker__inner{display:inline-block;animation:lo-tick 14s linear infinite;padding-left:100%}
-@keyframes lo-tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-.loader-view .lo-skip{margin-top:6px;font-size:12px;letter-spacing:.22em;color:var(--amber-dim);text-transform:uppercase}
-
-/* ============================================================
    BRIEFING VIEW — IBA directive dialog with VESTIGIA
    ============================================================ */
 .briefing-view{
@@ -3081,7 +2851,7 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
   display:grid;place-items:center;
   background:radial-gradient(60% 50% at 50% 50%, transparent, transparent 70%), var(--bg);
   color:var(--amber);font-family:var(--font-ui);
-  overflow:hidden;
+  overflow:hidden;animation:sc-glitch-in .6s steps(1) both;
 }
 .briefing-view .bf-win{
   position:relative;
@@ -3304,6 +3074,7 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
 }
 .canvas__risk b{font-weight:700;letter-spacing:.08em}
 .canvas__risk-dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:lo-pulse 1s ease-in-out infinite}
+@keyframes lo-pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .badge.badge--risk{color:var(--red);border-color:var(--red);background:rgba(255,68,34,.12);box-shadow:0 0 8px var(--red-glow);font-weight:700}
 .detail.detail--risk{border-color:var(--red)}
 .detail__risk{
@@ -3784,11 +3555,8 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
 .tl-stickylabel::before,.tl-stickylabel::after,
 .tl-origin::before,.tl-origin::after,
 .tl-vrail::before,.tl-vrail::after,
-.tl-intro__btn::before,.tl-intro__btn::after,
 .detail::before,.detail::after,
 .sync-corner,.sync-art__corner,
-.loader-view .lo-shell::before,.loader-view .lo-shell::after,
-.loader-view .lo-shell .lo-c-bl,.loader-view .lo-shell .lo-c-br,
 .briefing-view .bf-win::before,.briefing-view .bf-win::after,
 .briefing-view .bf-c-bl,.briefing-view .bf-c-br,
 .brk::before,.brk::after,.brk > .brk-tl,.brk > .brk-tr,.brk > .brk-bl,.brk > .brk-br{display:none !important}
@@ -4195,6 +3963,30 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
     // 음성 파일을 다시 만들면 VOICE_VER를 올려 브라우저에 남은 옛 음성을 쓰지 않게 한다.
     return m && VOICE_DIR[m[1]] ? VOICE_DIR[m[1]] + '/' + id + '.mp3?v=' + VOICE_VER : null;
   }
+  /* 음성의 음량 곡선 — 므네모시네 입자가 말소리에 맞춰 물결치게 한다. 재생 경로는 건드리지 않고
+     같은 파일을 따로 풀어 1초에 60칸짜리 곡선(0~1)을 만든 뒤, 재생 위치에 맞춰 읽는다 */
+  var ENV_HZ = 60, envelopes = {}, voiceSrc = '';
+  function loadEnvelope(path) {
+    var Off = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!path || envelopes[path] || !Off) return;
+    envelopes[path] = [];
+    fetch(path).then(function (r) { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(function (b) {
+      return new Promise(function (ok, no) { new Off(1, 1, 44100).decodeAudioData(b, ok, no); });
+    }).then(function (buf) {
+      var d = buf.getChannelData(0), n = Math.floor(buf.sampleRate / ENV_HZ), out = [], top = 0;
+      for (var i = 0; i + n <= d.length; i += n) {
+        var sum = 0; for (var k = i; k < i + n; k++) sum += d[k] * d[k];
+        var v = Math.sqrt(sum / n); out.push(v); if (v > top) top = v;
+      }
+      envelopes[path] = out.map(function (v) { return Math.pow(v / (top || 1), 0.8); });
+    }).catch(function () { delete envelopes[path]; });
+  }
+  /* 지금(ago초 전)의 음량 0~1. 재생 중이 아니면 -1 */
+  function voiceLevel(ago) {
+    if (!voiceAudio || voiceAudio.paused || voiceAudio.ended) return -1;
+    var t = voiceAudio.currentTime - (ago || 0), e = envelopes[voiceSrc];
+    return t > 0 && e && e[Math.floor(t * ENV_HZ)] || 0;
+  }
   function playVoice(line) {
     if (!voiceEnabled || !line) return;
     var src = voicePath(line.id); if (!src) return;
@@ -4205,6 +3997,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
     if (voiceAudio) { voiceAudio.onended = null; voiceAudio.onerror = null; voiceAudio.pause(); }
     function start(path) {
       voiceAudio = new Audio(path);
+      voiceSrc = path; loadEnvelope(path);
       var vol = window.DENDRO_AUDIO && window.DENDRO_AUDIO.state ? window.DENDRO_AUDIO.state().volume.master : 0.70;
       voiceAudio.volume = Math.max(0, Math.min(1, vol));
       voiceAudio.onended = voiceAudio.onerror = function () {
@@ -4240,6 +4033,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
     var ambOn = !A || typeof A.state !== 'function' || !!A.state().ambient;
     if (A && ambOn) A.sfx('chime');
     clearTimeout(bcVoiceTimer);
+    if (voiceEnabled && !lectureOn()) loadEnvelope(voicePath(line.id));   // 차임이 울리는 동안 미리 푼다
     if (voiceEnabled && !lectureOn()) bcVoiceTimer = setTimeout(function () { playVoice(line); }, CHIME_MS);
   }
   function pump() {
@@ -4318,7 +4112,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
     lines: LINES, text: text, say: say, chain: chain, broadcast: broadcast, voice: playVoice,
     setVoiceEnabled: function (on) { voiceEnabled = !!on; if (!voiceEnabled) stopVoice(); return voiceEnabled; },
     voiceVolume: function (v) { if (voiceAudio) voiceAudio.volume = Math.max(0, Math.min(1, Number(v) || 0)); },
-    stopVoice: stopVoice,
+    stopVoice: stopVoice, voiceLevel: voiceLevel,
     current: function () { return cur; },
     currentBroadcast: function () { return bcCur; },
     clear: function () { q = []; clearTimeout(timer); timer = null; cur = null; window.dispatchEvent(new CustomEvent('vestigia', { detail: null })); }
@@ -4356,9 +4150,9 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
 <script src="semantic-search.js?v=20261026g"></script>
 <!-- 므네모시네 대조 — 검색창 채팅. 기록과 총람의 문장을 그대로 돌려준다 -->
 <script src="mnemosyne-chat.js?v=20261209j"></script>
-<script src="mnemosyne-particles.js?v=20261223h"></script>
+<script src="mnemosyne-particles.js?v=20261224a"></script>
 <!-- 접속 점검 화면 — 승인 번호 입력 뒤 -->
-<script src="iba-system-check.js?v=20261223c"></script>
+<script src="iba-system-check.js?v=20261224c"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -94755,14 +94549,14 @@ function SubNav({ tracks, setTracks, query, setQuery, focusedTrack, onFocusTrack
 }
 
 // 므네모시네 입자 그림판 (mnemosyne-particles.js)
-// 사이트 동작(iba:react — 효과음이 울리는 지점)과 관내 방송에 맞춰 입자가 반응하고, 형태가 무작위로 바뀐다
+// 기본은 구형. 사이트 동작(iba:react — 효과음이 울리는 지점)에는 형태가 잠깐 바뀌었다 돌아오고, 관내 방송에는 음성에 맞춰 물결친다
 function MnemoParticles() {
   const host = useRef(null);
   useEffect(() => {
     if (!host.current || !window.MnemosyneParticles) return;
-    const p = window.MnemosyneParticles.mount(host.current);
+    const p = window.MnemosyneParticles.mount(host.current, { level: window.VESTIGIA.voiceLevel });
     const onAct = (e) => p.react(e.detail);
-    const onBc = (e) => { if (e.detail) p.react('broadcast'); };
+    const onBc = (e) => p.broadcast(!!e.detail);
     window.addEventListener('iba:react', onAct);
     window.addEventListener('vestigia-bc', onBc);
     return () => { window.removeEventListener('iba:react', onAct); window.removeEventListener('vestigia-bc', onBc); p.destroy(); };
@@ -95715,18 +95509,16 @@ function PanBound({ store, render }) {
   useEffectTC(() => { setP(store.v); return store.sub(setP); }, [store]);
   return render(p);
 }
-function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onFocusTrack, onOpenMapRecord, accessMode = 'researcher', study }) {
+function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onFocusTrack, onOpenMapRecord, accessMode = 'researcher' }) {
   const [scale, setScale] = useStateTC(1);
   const axis = useMemoTC(() => focusedTrack ? buildFocusedAxis(focusedTrack) : BASE_TIMELINE_AXIS, [focusedTrack]);
   const projectYear = useCallbackTC(year => axis.xAtYear(year) * scale, [axis, scale]);
   const totalW = axis.width * scale;
-  const [phase, setPhase] = useStateTC(study ? 'ready' : 'idle'); // 열람용은 idle → loading → ready
   const [settled, setSettled] = useStateTC(false);   // 노드 등장 애니메이션(.5s)이 끝난 뒤
   useEffectTC(() => {
-    if (phase !== 'ready') { setSettled(false); return; }
     const t = setTimeout(() => setSettled(true), 900);
     return () => clearTimeout(t);
-  }, [phase]);
+  }, []);
   const [mapModal, setMapModal] = useStateTC(null); // 선택한 지부와 현재 연도
   const [eraMenu, setEraMenu] = useStateTC(false);   // 머리줄 시대 이름 → 시대 이동 메뉴
   const eraWrapRef = useRefTC(null);
@@ -96526,7 +96318,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
       </div>
 
       <div
-        className={`tl-viewport tl-viewport--quad ${focusedTrack ? 'has-focus' : ''} tl-viewport--${phase} ${settled ? 'tl-viewport--settled' : ''} ${accessMode === 'response' ? 'tl-viewport--response' : ''}`}
+        className={`tl-viewport tl-viewport--quad ${focusedTrack ? 'has-focus' : ''} tl-viewport--ready ${settled ? 'tl-viewport--settled' : ''} ${accessMode === 'response' ? 'tl-viewport--response' : ''}`}
         data-focus={focusedTrack || ''}
         role="region"
         aria-label="기록줄기. 좌우로 밀어 이동하고 노드 이름을 눌러 열람합니다."
@@ -96913,49 +96705,6 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
 
       {mapModal && <IbaGlobeDialog track={mapModal.track} startYear={mapModal.year} startRecord={mapModal.reference} label={trackMeta[mapModal.track].ko}
         onClose={closeTrackMap} onOpenRecord={onOpenMapRecord}/>}
-
-      {/* Intro overlay — idle: button to load; loading: progress; branching: gone */}
-      {(phase === 'idle' || phase === 'loading') && (
-        <div className={`tl-intro tl-intro--${phase}`} aria-live="polite">
-          {phase === 'idle' && (
-            <button className="tl-intro__btn" onClick={() => {
-              setPhase('loading');
-              // 묵직한 효과음 — 불러오기(서고 기계음) → 줄기가 퍼질 때(깊은 울림)
-              const A = window.DENDRO_AUDIO;
-              if (A) A.sfx('archiveLoad');
-              setTimeout(() => { setPhase('branching'); if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('archiveSpread'); }, 2600);
-              setTimeout(() => setPhase('ready'), 2600 + 2400);
-            }}>
-              <span className="tl-intro__btn-k">▸ LOAD RECORD ARCHIVE</span>
-              <span className="tl-intro__btn-l">기록줄기 불러오기</span>
-              <span className="tl-intro__btn-hint">[ENTER] · 4 REGIONAL OFFICES · {TIMELINE_DATA.events.filter(ev => !ev.hidden).length} NODES</span>
-            </button>
-          )}
-          {phase === 'loading' && (
-            <div className="tl-intro__status">
-              <div className="tl-intro__status-icon">◆</div>
-              <div className="tl-intro__status-k">▶ INITIALIZING RECORD ARCHIVE</div>
-              <div className="tl-intro__status-l">고대부터 현대까지 기록줄기를 불러옵니다…</div>
-              <div className="tl-intro__bar"><div className="tl-intro__bar-fill"/></div>
-              <div className="tl-intro__logs">
-                <span>[T+0.0] handshake established</span>
-                <span>[T+0.6] origin diamond synced · SAC-TL</span>
-                <span>[T+1.2] preparing 4 branches · 한국 · 동아시아 · 서양 · 서아시아·인도</span>
-                <span>[T+2.0] indexing 106 memory variants…</span>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Branching status (after overlay closes) */}
-      {phase === 'branching' && (
-        <div className="tl-branching-status" aria-live="polite">
-          <span>▶ CONNECTING REGIONAL OFFICES</span>
-          <span className="tl-branching-status__dot"/>
-          <span>4개 기록줄기 동기화 중…</span>
-        </div>
-      )}
     </section>
   );
 }
@@ -97927,117 +97676,25 @@ function systemCheckRows() {
     window.IBA_EMBLEM && ['관리국 인장', '확인']
   ].filter(Boolean);
 }
-function SystemCheck({ onConnect }) {
-  const hostRef = useRefApp(null), go = useRefApp(onConnect);
-  go.current = onConnect;
+/* onConnect: 입자가 화면을 덮은 순간(이때 뒤에 기록줄기를 띄운다) · onDone: 입자가 화면을 다 이루고 걷힌 뒤 */
+function SystemCheck({ onConnect, onDone }) {
+  const hostRef = useRefApp(null), go = useRefApp(onConnect), end = useRefApp(onDone);
+  go.current = onConnect; end.current = onDone;
   useEffectApp(() => {
-    if (!window.IBA_SYSCHECK) { go.current(); return; }   // 파일을 못 불러왔으면 갇히지 않게 로더로 넘어간다
+    if (!window.IBA_SYSCHECK) { go.current(); end.current(); return; }   // 파일을 못 불러왔으면 갇히지 않게 기록줄기로 넘어간다
     const eras = window.TIMELINE_ERAS;
     const view = window.IBA_SYSCHECK.mount(hostRef.current, {
       rows: systemCheckRows(),
       agent: window.agentCode(false),
       dept: 'IBA · MB · KR-04 / ' + window.agentDept(false),
       lines: [`현재 ${eras[0].ko}부터 ${eras[eras.length - 1].ko}까지 전 구간 기록에 접근 중입니다.`, '열람만 가능합니다. 기록 본문은 수정할 수 없습니다.'],
-      onConnect: () => go.current()
+      site: () => document.querySelector('.timeline-root'),
+      onConnect: () => go.current(),
+      onDone: () => end.current()
     });
     return () => view.destroy();
   }, []);
   return <main className="syscheck-view" ref={hostRef}/>;
-}
-
-// ====================================================================
-// LOADER VIEW — Globe / Temporal Loop
-// ====================================================================
-function Loader({ onDone }) {
-  const vline = window.useVestigia();
-  // 연표 로드 시작 V-RD-001 → 완료 V-RD-002
-  useEffectApp(() => {
-    const V = window.VESTIGIA;
-    V.clear(); V.say('V-RD-001');
-    const t = setTimeout(() => V.say('V-RD-002'), 2400);
-    return () => clearTimeout(t);
-  }, []);
-  useEffectApp(() => {
-    const t = setTimeout(onDone, 3600);
-    const onKey = (e) => {
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); onDone(); }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => { clearTimeout(t); window.removeEventListener('keydown', onKey); };
-  }, [onDone]);
-
-  return (
-    <div className="loader-view" onClick={onDone}>
-      <div className="lo-shell">
-        {/* 좌상/우상 모서리는 ::before/::after로 그려지므로 좌하/우하만 명시 */}
-        <span className="lo-c-bl"/><span className="lo-c-br"/>
-        <div className="lo-header">
-          <span className="lo-dot"/>
-          <span>▸ 기록줄기 접속 중</span>
-        </div>
-        <div className="lo-globe" role="status" aria-label="Loading">
-          <svg viewBox="0 0 200 200" aria-hidden="true">
-            <defs>
-              <linearGradient id="lo-sweep-a" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#2fae5e" stopOpacity="0"/>
-                <stop offset=".35" stopColor="#2fae5e" stopOpacity="0"/>
-                <stop offset=".75" stopColor="#56cf85" stopOpacity=".95"/>
-                <stop offset="1" stopColor="#2fae5e" stopOpacity="0"/>
-              </linearGradient>
-              <linearGradient id="lo-sweep-b" x1="1" y1="0" x2="0" y2="0">
-                <stop offset="0" stopColor="#2fae5e" stopOpacity="0"/>
-                <stop offset=".4" stopColor="#2fae5e" stopOpacity="0"/>
-                <stop offset=".8" stopColor="#2fae5e" stopOpacity=".65"/>
-                <stop offset="1" stopColor="#2fae5e" stopOpacity="0"/>
-              </linearGradient>
-              <radialGradient id="lo-halo-grad" cx=".5" cy=".5" r=".5">
-                <stop offset=".55" stopColor="#2fae5e" stopOpacity="0"/>
-                <stop offset=".8" stopColor="#2fae5e" stopOpacity=".30"/>
-                <stop offset="1" stopColor="#2fae5e" stopOpacity="0"/>
-              </radialGradient>
-              <g id="lo-particles">
-                <rect x="98" y="4" width="4" height="4" fill="#56cf85"/>
-                <rect x="178" y="38" width="3" height="3" fill="#2fae5e" opacity=".7"/>
-                <rect x="192" y="118" width="3" height="3" fill="#2fae5e" opacity=".85"/>
-                <rect x="138" y="188" width="3" height="3" fill="#2fae5e" opacity=".55"/>
-                <rect x="38" y="184" width="3" height="3" fill="#2fae5e" opacity=".75"/>
-                <rect x="4" y="108" width="3" height="3" fill="#2fae5e" opacity=".60"/>
-                <rect x="16" y="48" width="4" height="4" fill="#56cf85"/>
-                <rect x="76" y="0" width="3" height="3" fill="#2fae5e" opacity=".5"/>
-              </g>
-              <filter id="lo-glow"><feGaussianBlur stdDeviation="1.2"/></filter>
-            </defs>
-            <circle className="lo-halo" cx="100" cy="100" r="74" fill="url(#lo-halo-grad)"/>
-            <g fill="none" strokeLinecap="round">
-              <g className="lo-whirl">
-                <circle cx="100" cy="100" r="92" stroke="url(#lo-sweep-a)" strokeWidth="1.5" strokeDasharray="2 7"/>
-                <use href="#lo-particles"/>
-              </g>
-              <g className="lo-whirl-2">
-                <circle cx="100" cy="100" r="84" stroke="url(#lo-sweep-b)" strokeWidth="1" strokeDasharray="1 5"/>
-              </g>
-              <g className="lo-whirl-3">
-                <circle cx="100" cy="100" r="78" stroke="#2fae5e" strokeOpacity=".25" strokeWidth=".75" strokeDasharray="14 220"/>
-                <circle cx="100" cy="100" r="78" stroke="#56cf85" strokeOpacity=".7" strokeWidth=".75" strokeDasharray="4 230" strokeDashoffset="-110"/>
-              </g>
-            </g>
-            {/* IBA 관리국 내부판 인장 — 회전 링 안쪽 중앙에 정적 배치 (400 → 약 144 단위로 축소) */}
-            <g className="lo-emblem" transform="translate(100 100) scale(0.37) translate(-200 -200)"
-               dangerouslySetInnerHTML={{ __html: window.IBA_EMBLEM ? window.IBA_EMBLEM.internal({ bg: 'var(--panel)' }) : '' }}/>
-          </svg>
-        </div>
-        <div className="lo-status">
-          <div className="lo-status-l lo-status-l--ko">▶ {vline ? vline.text : ''}</div>
-          <div>SYNCING RECORD ARCHIVE · 4 REGIONAL OFFICES</div>
-          <div className="lo-bar"><div className="lo-bar__fill"/></div>
-          <div className="lo-ticker">
-            <span className="lo-ticker__inner">// RS-3 · 색인 조회 중 · 주석 등재 대기 · 보관 상태 양호 · 갱신 이력 없음 · 반입 승인 대기 중 · </span>
-          </div>
-          <div className="lo-skip">[ENTER] · [CLICK] TO SKIP</div>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 // ====================================================================
@@ -98168,7 +97825,7 @@ function Terminal({ study, onReboot }) {
           selectedId={selectedId} onSelect={setSelectedId}
           focusedTrack={focusedTrack} onFocusTrack={onFocusTrack}
           onOpenMapRecord={openMapRecord}
-          accessMode={accessMode} study={study}
+          accessMode={accessMode}
         />
         <MemoryDetail event={selected} accessMode={accessMode} onSync={openSync} onJumpTo={jumpToNode} onClose={() => { if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('close'); setSelectedId(null); }}/>
       </div>
@@ -98287,7 +97944,7 @@ function Briefing({ onEnter }) {
             onClick={done ? onEnter : undefined}
             disabled={!done}
           >
-            <span>◆</span><span>기록보관소 접속</span>
+            <span>◆</span><span>베스티기움 접속</span>
           </button>
         </div>
       </div>
@@ -98332,11 +97989,17 @@ function App() {
   };
 
   if (view === 'notice')   return <Notice onStudy={enterStudy} onRead={() => setView('portal')}/>;
-  if (view === 'portal')   return <Portal   rebooted={rebootRef.current} onBypass={() => { rebootRef.current = false; setView('check'); }}/>;
-  if (view === 'check')    return <SystemCheck onConnect={() => { bootAudio(); setView('loader'); }}/>;
-  if (view === 'loader')   return <Loader   onDone={() => setView('briefing')}/>;
-  if (view === 'briefing') return <Briefing onEnter={() => { if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('connect'); setView('terminal'); }}/>;
-  return <Terminal study={study} onReboot={reboot}/>;
+  if (view === 'portal')   return <Portal   rebooted={rebootRef.current} onBypass={() => { rebootRef.current = false; setView('briefing'); }}/>;
+  if (view === 'briefing') return <Briefing onEnter={() => { bootAudio(); setView('check'); }}/>;
+  /* 접속 점검(check) → CONNECT(enter: 점검 화면의 입자 뒤에 기록줄기를 띄운다) → 기록줄기(terminal).
+     입자가 끊기지 않게 두 화면을 key로 고정한 한 나무에서 그린다 */
+  return (
+    <>
+      {view !== 'check' && <Terminal key="terminal" study={study} onReboot={reboot}/>}
+      {(view === 'check' || view === 'enter') &&
+        <SystemCheck key="check" onConnect={() => { window.VESTIGIA.clear(); setView('enter'); }} onDone={() => setView('terminal')}/>}
+    </>
+  );
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);

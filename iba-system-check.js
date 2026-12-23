@@ -1,15 +1,18 @@
-/* IBA 접속 점검 화면 — 대외판에서 승인 번호를 넣은 뒤 나온다(2026-12-23 사용자 지시, 옛 「제1보존서고 접근 주의」 대문 대신).
- * 입자 구체가 펼쳐지며 접속 점검 항목을 하나씩 확인하고, 가루로 흩어졌다가 다시 뭉친 뒤 CONNECT를 기다린다.
- * 점검이 끝나도 저절로 넘어가지 않는다. 점검 도중 Enter·Space·클릭은 끝으로 건너뛰고, 끝난 뒤 Enter·Space·C·CONNECT는 접속이다.
- * WebGL2를 쓸 수 없어도 점검 목록과 CONNECT는 그대로 동작한다. 색은 심록 계열만 쓴다.
- * window.IBA_SYSCHECK.mount(host, { rows:[[이름, 값]], agent, dept, lines:[문장], onConnect }) → { destroy } */
+/* IBA 접속 점검 화면 — 맹세 다음에 나온다(2026-12-23 사용자 지시, 2026-12-24 순서·연출 변경).
+ * 1. 대기: 접힌 입자 구체(므네모시네)가 누르기를 기다린다. 클릭·Enter·Space를 해야 입자가 퍼지고 점검이 시작된다.
+ * 2. 점검: 펼쳐진 입자가 항목을 하나씩 확인하고 CONNECT를 기다린다. 도중의 클릭·Enter·Space는 끝으로 건너뛴다.
+ * 3. CONNECT(Enter·Space·C): 입자가 화면 가득 퍼지고 → 그 뒤에서 기록줄기를 띄운 다음(onConnect) →
+ *    실제 화면의 글자·테두리·줄기를 읽어 입자가 그 자리로 모이며 화면을 이루고 → 진짜 화면으로 바뀐다(onDone).
+ * 저절로 넘어가는 단계는 없다. WebGL2를 쓸 수 없거나 움직임 줄이기 설정이면 3은 짧은 흐려짐으로 대신한다. 색은 심록 계열만 쓴다.
+ * window.IBA_SYSCHECK.mount(host, { rows:[[이름, 값]], agent, dept, lines:[문장], site:()=>요소, onConnect, onDone }) → { destroy } */
 (function () {
 'use strict';
 window.IBA_SYSCHECK = { mount };
 
-/* 시각(초). 0 = 점검 시작. LEAD 동안은 접힌 구체만 보인다 */
-const LEAD = .9;
-const T = { panel: .15, open: .8, rows: 1.5, step: .19, shrink: 4.5, hud: 4.6, cloud: 5.1, reform: 6.7, clear: 8.4 };
+/* 시각(초). 0 = 구체를 누른 순간 */
+const T = { open: .12, panel: .7, rows: 1.3, step: .19, hud: 3.9, clear: 4.5 };
+/* CONNECT 뒤의 시각(초): 퍼짐 → enter에 기록줄기를 띄움(1초쯤 멈추므로 다 퍼진 뒤에) → 등장 애니메이션이 끝난 뒤(settle) 화면을 읽음 → 모임 → 걷힘 */
+const X = { burst: 1.1, enter: 1.15, settle: .6, gather: 1.7, veil: .7, limit: 9000 };
 const TAU = { open: .42, rad: .2, cloud: .24, hud: .3, gold: 1.2, grain: .5, speed: .3, glow: .35 };
 
 const VS = `#version 300 es
@@ -17,6 +20,7 @@ precision highp float;
 uniform float N,uPh,uOpen,uRad,uCloud,uGold,uGrain,uRip,uGlow,uPx,uClk;
 uniform vec2 uC,uS;           // 중심(px), 화면(px)
 uniform float uU;             // 화면 높이 단위(px)
+uniform float uBurst,uGather,uDot; uniform int uTn; uniform highp sampler2D uT; uniform sampler2D uTc;   // CONNECT 연출: 퍼짐·모임·목표점
 out vec3 vC;
 float h(uint x){x+=uint(gl_VertexID)*8u;x=x*747796405u+2891336453u;x=((x>>((x>>28u)+4u))^x)*277803737u;x=(x>>22u)^x;return float(x)/4294967295.;}
 mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
@@ -63,7 +67,6 @@ void main(){
   vec3 p=mix(rest,o,e);
   float z=1./(1.-p.z*.55);
   vec2 c=uC+p.xy*z*uU;
-  gl_Position=vec4(c/uS*2.-1.,0.,1.);
   // 왼쪽 위는 밝은 민트, 오른쪽 아래는 짙은 초록
   vec2 u=p.xy/mix(.19,uRad,e);
   float g=smoothstep(-.75,.75,dot(u,vec2(-.62,.78))+.25*p.z/.3);
@@ -84,6 +87,22 @@ void main(){
   b*=mix(.85+.3*r3,.55+.9*r3,e);
   vC=col*b;
   gl_PointSize=uPx*(1.+.35*big*e)*mix(1.,z,.6)*mix(1.55,1.+.45*uCloud,e);
+  // CONNECT: 화면 가득 퍼졌다가(eb) 실제 화면의 글자·테두리 자리로 모인다(eg)
+  if(uBurst>0.){
+    float eb=smoothstep(0.,1.,clamp(uBurst*1.4-r4*.4,0.,1.));
+    vec2 far=vec2(h(0u),r3)*uS*1.06-uS*.03+uU*.02*vec2(sin(uClk*.9+r1*6.28),cos(uClk*.8+r2*6.28));
+    vec2 v=far-c; c+=v*eb+vec2(-v.y,v.x)*.22*sin(3.14159*eb);
+    vC=mix(vC,mix(vec3(.10,.42,.24),vec3(.40,.95,.62),r3*r3)*(.25+.9*r1*r1)
+      *(.35+1.1*smoothstep(-.9,1.3,sin(far.x/uU*5.+uClk*.5+1.7*sin(far.y/uU*4.-uClk*.4))+.6*sin(far.y/uU*7.+far.x/uU*3.))),eb);   // 고르게 깔리지 않고 구름처럼 결이 지게
+    if(uTn>0&&uGather>0.){
+      int k=gl_VertexID%uTn; ivec2 q2=ivec2(k&1023,k>>10);
+      float eg=clamp(uGather*1.45-r2*.45,0.,1.); eg=eg*eg*(3.-2.*eg);
+      v=texelFetch(uT,q2,0).xy-c; c+=v*eg+vec2(-v.y,v.x)*.16*sin(3.14159*eg);
+      vC=mix(vC,texelFetch(uTc,q2,0).rgb*1.1,eg*eg);
+      gl_PointSize=mix(gl_PointSize,uDot,eg);
+    }
+  }
+  gl_Position=vec4(c/uS*2.-1.,0.,1.);
 }`;
 const FS = `#version 300 es
 precision highp float;in vec3 vC;out vec4 o;
@@ -92,33 +111,121 @@ const VQ = `#version 300 es
 out vec2 v;void main(){v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0.,1.);}`;
 /* 밝기는 초록 채널 하나로 누르고 색 비율은 지킨다 → 많이 겹쳐도 하얗게 타지 않는다 */
 const FQ = `#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform sampler2D T;uniform vec2 uC,uS;uniform float uU,uHalo;
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D T;uniform vec2 uC,uS;uniform float uU,uHalo,uBg,uPart,uSharp;
 vec3 L(vec2 p,float l){vec2 e=exp2(l)/uS*.5;return .25*(textureLod(T,p+e,l).rgb+textureLod(T,p-e,l).rgb+textureLod(T,p+vec2(e.x,-e.y),l).rgb+textureLod(T,p+vec2(-e.x,e.y),l).rgb);}
 void main(){
   vec3 c=textureLod(T,v,0.).rgb;
-  c+=L(v,2.)*.10+L(v,4.)*.10+L(v,6.)*.10;
+  c+=(L(v,2.)+L(v,4.)+L(v,6.))*.10*uSharp;
   vec2 d=(v*uS-uC)/uU;
   vec3 bg=vec3(.0157,.0314,.0235)+vec3(.006,.040,.022)*exp(-dot(d,d)*3.2)*uHalo;
-  c=bg+c/max(c.g,1e-4)*(1.-exp(-c.g*1.05))*.80;
-  c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;
-  o=vec4(c,1.);
+  c=c/max(c.g,1e-4)*(1.-exp(-c.g*1.05))*.80*uPart+bg*uBg;
+  c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.*uBg;
+  o=vec4(c,clamp(max(uBg,max(c.r,max(c.g,c.b))),0.,1.));   // 배경(uBg)이 걷히면 뒤의 기록줄기가 비친다
 }`;
 
 const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.6 6 12.6 14 3.6"/></svg>';
 
+/* 기록줄기 화면을 2D 그림판에 옮겨 그려(테두리·글자·선·점) 입자가 앉을 자리와 색을 뽑는다.
+ * 보이는 것만, 스크롤 칸 밖은 잘라 낸다. 모양이 조금 달라도 곧 진짜 화면으로 바뀌므로 그림자·배경은 옮기지 않는다 */
+function sampleSite(site, W, H, scale, max) {
+  const cv = document.createElement('canvas'); cv.width = Math.round(W * scale); cv.height = Math.round(H * scale);
+  const c = cv.getContext('2d', { willReadFrequently: true }), range = document.createRange();
+  const seen = v => v && v !== 'none' && v !== 'transparent' && !/, 0\)$/.test(v);
+  const base = () => c.setTransform(scale, 0, 0, scale, 0, 0);
+  function word(t, r, cs) {
+    c.fillStyle = cs.color; c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    if ('letterSpacing' in c) c.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
+    c.fillText(cs.textTransform === 'uppercase' ? t.toUpperCase() : t, r.left, r.top + c.measureText(t).fontBoundingBoxAscent);
+  }
+  function text(node, cs, clip) {
+    const t = node.data; if (!t.trim()) return;
+    range.selectNodeContents(node);
+    const rs = range.getClientRects(); if (!rs.length) return;
+    const b = range.getBoundingClientRect();
+    if (b.right < clip[0] || b.left > clip[2] || b.bottom < clip[1] || b.top > clip[3]) return;
+    if (rs.length === 1) { word(t.replace(/\s+/g, ' ').trim(), rs[0], cs); return; }
+    for (const m of t.matchAll(/\S+/g)) { range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length); word(m[0], range.getBoundingClientRect(), cs); }
+  }
+  function shape(el, cs) {
+    const m = el.getScreenCTM && el.getScreenCTM(); if (!m) return;
+    const g = n => el[n].baseVal.value, p = new Path2D();
+    if (el.tagName === 'path') p.addPath(new Path2D(el.getAttribute('d') || ''));
+    else if (el.tagName === 'line') { p.moveTo(g('x1'), g('y1')); p.lineTo(g('x2'), g('y2')); }
+    else if (el.tagName === 'circle') p.arc(g('cx'), g('cy'), g('r'), 0, 7);
+    else if (el.tagName === 'rect') p.rect(g('x'), g('y'), g('width'), g('height'));
+    else if (el.points) [...el.points].forEach((q, i) => i ? p.lineTo(q.x, q.y) : p.moveTo(q.x, q.y));
+    else return;
+    c.transform(m.a, m.b, m.c, m.d, m.e, m.f);
+    c.globalAlpha = Math.min(1, +cs.opacity || 0);
+    if (seen(cs.stroke)) { c.strokeStyle = cs.stroke; c.lineWidth = parseFloat(cs.strokeWidth) || 1; c.stroke(p); }
+    c.globalAlpha = 1; base();
+  }
+  function walk(el, clip) {
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || +cs.opacity < .05) return;
+    const r = el.getBoundingClientRect(), svg = el instanceof SVGElement;
+    const out = r.right < clip[0] || r.left > clip[2] || r.bottom < clip[1] || r.top > clip[3];
+    if (out && (!el.children.length || cs.overflowX !== 'visible')) return;
+    if (!out && cs.visibility !== 'hidden') {
+      if (svg) { if (el.tagName !== 'svg') shape(el, cs); }
+      else {
+        const w = ['Top', 'Right', 'Bottom', 'Left'].map(k => cs[`border${k}Style`] !== 'none' && seen(cs[`border${k}Color`]) ? parseFloat(cs[`border${k}Width`]) : 0);
+        const bar = (k, x, y, a, b) => { c.fillStyle = cs[`border${k}Color`]; c.fillRect(x, y, a, b); };
+        if (w[0]) bar('Top', r.left, r.top, r.width, w[0]);
+        if (w[1]) bar('Right', r.right - w[1], r.top, w[1], r.height);
+        if (w[2]) bar('Bottom', r.left, r.bottom - w[2], r.width, w[2]);
+        if (w[3]) bar('Left', r.left, r.top, w[3], r.height);
+      }
+    }
+    if (!svg && cs.overflowX !== 'visible') {
+      clip = [Math.max(clip[0], r.left), Math.max(clip[1], r.top), Math.min(clip[2], r.right), Math.min(clip[3], r.bottom)];
+      if (clip[2] <= clip[0] || clip[3] <= clip[1]) return;
+      c.save(); c.beginPath(); c.rect(clip[0], clip[1], clip[2] - clip[0], clip[3] - clip[1]); c.clip();
+      kids(el, cs, clip); c.restore();
+    } else kids(el, cs, clip);
+  }
+  function kids(el, cs, clip) {
+    for (const n of el.childNodes) if (n.nodeType === 1) walk(n, clip); else if (n.nodeType === 3 && !(el instanceof SVGElement) && cs.visibility !== 'hidden') text(n, cs, clip);
+  }
+  base(); walk(site, [0, 0, W, H]);
+  // 므네모시네 칸 — 입자 한 무리는 본문의 구형으로 이어진다
+  const orb = site.querySelector('.subnav__mnemo-stage'), o = orb && orb.getBoundingClientRect();
+  if (o && o.width) {
+    const R = Math.min(o.width, o.height) * .4, x = o.left + o.width / 2, y = o.top + o.height / 2, g = c.createRadialGradient(x - R * .35, y - R * .4, 0, x, y, R);
+    g.addColorStop(0, 'rgb(127,224,171)'); g.addColorStop(.5, 'rgb(46,158,107)'); g.addColorStop(1, 'rgb(18,84,54)');
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, R, 0, 7); c.fill();
+  }
+  const d = c.getImageData(0, 0, cv.width, cv.height).data, hit = [];
+  for (let i = 3; i < d.length; i += 4) if (d[i] > 70) hit.push(i >> 2);
+  for (let i = hit.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0, t = hit[i]; hit[i] = hit[j]; hit[j] = t; }
+  const n = Math.min(hit.length, max), rows = Math.ceil(n / 1024), pos = new Float32Array(rows * 2048), col = new Uint8Array(rows * 4096);
+  for (let i = 0; i < n; i++) {
+    const q = hit[i], x = q % cv.width, y = q / cv.width | 0, a = d[q * 4 + 3] / 255;
+    pos[i * 2] = (x + .5) / scale; pos[i * 2 + 1] = H - (y + .5) / scale;
+    for (let k = 0; k < 3; k++) col[i * 4 + k] = d[q * 4 + k] * a;
+    col[i * 4 + 3] = 255;
+  }
+  return { n, rows, pos, col };
+}
+
 function mount(host, opt) {
-  const N = opt.rows.length, slow = matchMedia('(prefers-reduced-motion:reduce)').matches ? .35 : 1;
+  const N = opt.rows.length, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, slow = calm ? .35 : 1;
   const sfx = k => window.DENDRO_AUDIO && window.DENDRO_AUDIO.sfx(k);
 
   /* ── 화면 ── */
   const root = document.createElement('div');
-  root.className = 'syscheck';
+  root.className = 'syscheck is-waiting';
   root.innerHTML = `
     <canvas data-e="gl" aria-hidden="true"></canvas><canvas data-e="fx" aria-hidden="true"></canvas>
     <div class="sc-hud" data-e="hud">
       <div class="sc-kicker">▸ INTERNATIONAL BUREAU OF ARCHIVES</div>
-      <div class="sc-grant">CLEARANCE GRANTED</div>
+      <div class="sc-grant">ACCESSING VESTIGIUM</div>
       <div class="sc-agent"><span>ACCESSING AGENT</span><b data-e="agent"></b><span data-e="dept"></span></div>
+    </div>
+    <div class="sc-id">
+      <b>MNEMOSYNE</b><span>므네모시네 · VESTIGIUM 색인 및 대조 체계</span>
+      <span class="sc-to" data-e="to">국제기록보존기구 관리국 베스티기움(VESTIGIUM)에 접속합니다</span>
+      <button type="button" class="sc-start" data-e="start">므네모시네를 눌러 접속 시작</button>
     </div>
     <section class="sc-panel" data-e="panel" hidden aria-label="접속 점검">
       <h1>SYSTEM CHECK</h1>
@@ -143,51 +250,80 @@ function mount(host, opt) {
 
   /* ── 상태 ── */
   const P = { open: 0, rad: .3, cloud: 0, hud: 0, gold: 0, grain: 0, speed: .3, glow: 0 };
-  let run = -LEAD, phase = 3.1, clock = 0, ripple = 9, leaving = false, dead = false, leaveTimer = 0;
+  let started = false, run = -1, phase = 3.1, clock = 0, ripple = 9, dead = false;
+  let leaving = false, leave = 0, entered = 0, gather = 0, veil = 1, done = false, limitTimer = 0, fadeTimer = 0;   // CONNECT 뒤
   const said = lines.reduce((a, l) => a + l.t.length, 0) * .045 + 1.2;   // 안내 문장이 찍히는 동안 알갱이가 거칠어진다
   function targets() {
     const g = { open: 0, rad: .3, cloud: 0, hud: 0, gold: 0, grain: 0, speed: .3, glow: 0 }, r = run;
-    if (r > T.open) { g.open = 1; g.rad = .4; g.speed = .55; }
-    if (r > T.hud) g.hud = 1;
-    if (r > T.shrink && r < T.cloud) g.rad = .29;
-    if (r > T.cloud && r < T.reform) { g.cloud = 1; g.rad = .38; g.speed = 1.1; g.glow = r > T.cloud + .5 ? 1 : 0; }
-    if (r > T.reform) g.gold = 1;
+    if (r > T.open) { g.open = 1; g.rad = .37; g.speed = .55; }
+    if (r > T.hud) { g.hud = 1; g.gold = 1; g.rad = .34; }
     if (r > T.clear && r < T.clear + said) g.grain = 1;
     if (leaving) { g.cloud = 1; g.rad = .62; g.speed = 1.6; g.hud = 0; }
     return g;
   }
   function step(dt) {
     clock += dt; ripple += dt;
-    if (run < 0 && run + dt >= 0) ripple = 0;
-    run += dt;
+    if (started) run += dt;
+    if (leaving) stepLeave(dt);
     const g = targets();
     for (const k in P) P[k] += (g[k] - P[k]) * (1 - Math.exp(-dt / TAU[k]));
     phase += dt * P.speed * slow;
   }
 
+  /* ── CONNECT 연출 ── */
+  function enter() { if (!entered) { entered = leave || .001; opt.onConnect(); } }
+  function finish() {
+    if (done) return;
+    enter(); done = true; clearTimeout(limitTimer); opt.onDone();
+  }
+  function fade() {   // 입자를 쓸 수 없을 때
+    enter(); host.style.background = 'transparent'; host.style.pointerEvents = 'none';
+    root.classList.add('is-fading'); fadeTimer = setTimeout(finish, 550);
+  }
+  const plain = () => calm || !gl || gl.isContextLost();
+  function stepLeave(dt) {
+    leave += dt;
+    if (done || plain()) return;
+    if (!entered) { if (leave >= X.enter) enter(); return; }
+    if (!TN) {
+      if (leave < entered + X.settle) return;
+      const site = opt.site();
+      try { if (site) upload(sampleSite(site, W, H, dpr, count)); } catch (e) { console.error('접속 연출:', e); }
+      if (!TN) { TN = -1; fade(); return; }
+      host.style.background = 'transparent'; sfx('archiveSpread');
+    }
+    if (TN < 0) return;
+    gather = Math.min(1, gather + dt / X.gather);
+    if (gather > .8) { host.style.pointerEvents = 'none'; veil = Math.max(0, veil - dt / X.veil); }
+    if (!veil) finish();
+  }
+
   /* ── 동작 ── */
+  function start() { started = true; run = 0; ripple = 0; root.classList.remove('is-waiting'); el.start.remove(); place(); sfx('open'); }
   function skip() { if (run < T.clear) run = T.clear; }
   function connect() {
     if (leaving || run < T.clear) return;
-    leaving = true; root.classList.add('is-leaving');
-    leaveTimer = setTimeout(opt.onConnect, 900);
+    leaving = true; root.classList.add('is-leaving'); removeEventListener('keydown', onKey);
+    sfx(plain() ? 'connect' : 'archiveLoad');
+    limitTimer = setTimeout(finish, X.limit);   // 창이 가려져 그리기가 멈춰도 갇히지 않는다
+    if (plain()) fadeTimer = setTimeout(fade, 350);
   }
   function onKey(e) {
-    const enter = e.key === 'Enter' || e.key === ' ';
-    if (e.metaKey || e.ctrlKey || e.altKey || !(enter || e.key.toLowerCase() === 'c')) return;
+    const go = e.key === 'Enter' || e.key === ' ';
+    if (e.metaKey || e.ctrlKey || e.altKey || !(go || e.key.toLowerCase() === 'c')) return;
     e.preventDefault();
     if (e.repeat) return;
-    if (run >= T.clear) connect(); else if (enter) skip();
+    if (!started) { if (go) start(); } else if (run >= T.clear) connect(); else if (go) skip();
   }
   addEventListener('keydown', onKey);
-  root.addEventListener('click', e => { if (el.connect.contains(e.target)) connect(); else skip(); });
+  root.addEventListener('click', e => { if (!started) start(); else if (el.connect.contains(e.target)) connect(); else skip(); });
 
   /* ── 글자 갱신: 값이 바뀔 때만 DOM을 만진다 ── */
   const cache = {};
   const set = (k, v, f) => { if (cache[k] !== v) { cache[k] = v; f(v); } };
   const rowAt = i => T.rows + i * T.step;
   function paint() {
-    const r = run, done = r >= T.clear;
+    const r = run, ready = r >= T.clear;
     set('panel', r > T.panel, v => { el.panel.hidden = !v; });
     let vis = 0;
     rows.forEach((li, i) => {
@@ -198,7 +334,7 @@ function mount(host, opt) {
       });
     });
     set('count', vis ? `${Math.min(N, vis)} / ${N}` : '접속 점검', v => { el.count.textContent = v; });
-    set('clear', done, v => {
+    set('clear', ready, v => {
       el.clear.hidden = !v; el.skip.style.visibility = v ? 'hidden' : '';
       if (v) { sfx('chime'); el.connect.focus({ preventScroll: true }); }
     });
@@ -207,14 +343,16 @@ function mount(host, opt) {
       const k = Math.min(l.t.length, n); n = Math.max(0, n - l.t.length - 6);
       set('s' + i, k, v => { l.p.textContent = l.t.slice(0, v); });
     });
+    set('to', leaving ? 2 : ready ? 1 : 0, v => { if (v === 1) el.to.textContent = '베스티기움(VESTIGIUM) 접속 준비 완료'; });
     set('hud', P.hud.toFixed(2), v => { el.hud.style.opacity = v; });
   }
 
   /* ── 입자 (WebGL2) ── */
   const cv = el.gl;
   let gl = null;
-  try { gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) { gl = null; }
+  try { gl = cv.getContext('webgl2', { antialias: false, alpha: true, powerPreference: 'high-performance' }); } catch (e) { gl = null; }
   let W = 1, H = 1, U = 1, CX = 0, CY = 0, dpr = 1, count = 0, prog, quad, tex, fbo, UL, QL, hdr = false;
+  let TN = 0, tPos = null, tCol = null;   // 목표점 수(0 = 아직, -1 = 쓸 수 없음)와 텍스처
   function program(v, f) {
     const p = gl.createProgram();
     for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) {
@@ -229,17 +367,34 @@ function mount(host, opt) {
   function initGL() {
     hdr = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
     prog = program(VS, FS); quad = program(VQ, FQ);
-    UL = locs(prog, 'N uPh uOpen uRad uCloud uGold uGrain uRip uGlow uPx uClk uC uS uU');
-    QL = locs(quad, 'T uC uS uU uHalo');
+    UL = locs(prog, 'N uPh uOpen uRad uCloud uGold uGrain uRip uGlow uPx uClk uC uS uU uBurst uGather uDot uTn uT uTc');
+    QL = locs(quad, 'T uC uS uU uHalo uBg uPart uSharp');
     gl.bindVertexArray(gl.createVertexArray());
     tex = fbo = null;
+  }
+  function upload(t) {
+    if (!t.n) return;
+    const make = (unit, inner, format, type, data) => {
+      const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x);
+      gl.texImage2D(gl.TEXTURE_2D, 0, inner, 1024, t.rows, 0, format, type, data);
+      for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
+      gl.activeTexture(gl.TEXTURE0); return x;
+    };
+    for (let i = 0; i < t.pos.length; i++) t.pos[i] *= dpr;
+    tPos = make(1, gl.RG32F, gl.RG, gl.FLOAT, t.pos); tCol = make(2, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, t.col);
+    TN = t.n;
+  }
+  /* 이름표 자리 — 구체가 접혀 있을 때와 펼쳐졌을 때 */
+  function place() {
+    root.style.setProperty('--cx', CX + 'px');
+    root.style.setProperty('--ny', CY + U * (started ? .4 : .25) + 'px');
   }
   function resize() {
     W = host.clientWidth || innerWidth; H = host.clientHeight || innerHeight;
     dpr = Math.min(devicePixelRatio || 1, 1.5);
     U = Math.min(H * .94, W * .6);
     CX = W * (W / H < 1.7 ? .45 : .5); CY = H * .48;       // 창이 좁으면 오른쪽 점검 목록과 겹치지 않게 왼쪽으로
-    root.style.setProperty('--u', H / 100 + 'px');
+    root.style.setProperty('--u', H / 100 + 'px'); place();
     for (const c of [cv, el.fx]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
     makeStars();
     if (!gl || gl.isContextLost()) return;
@@ -265,6 +420,8 @@ function mount(host, opt) {
     f('N', count); f('uPh', phase); f('uOpen', P.open); f('uRad', P.rad); f('uCloud', P.cloud);
     f('uGold', P.gold); f('uGrain', P.grain); f('uRip', ripple); f('uGlow', P.glow); f('uClk', clock);
     f('uU', px); f('uPx', Math.max(1.5, px / 620));
+    f('uBurst', leaving ? Math.min(1, leave / X.burst) : 0); f('uGather', gather); f('uDot', Math.max(1, dpr) * 1.25);
+    gl.uniform1i(UL.uTn, Math.max(0, TN)); gl.uniform1i(UL.uT, 1); gl.uniform1i(UL.uTc, 2);
     gl.uniform2f(UL.uC, CX * dpr, (H - CY) * dpr); gl.uniform2f(UL.uS, cv.width, cv.height);
     gl.drawArrays(gl.POINTS, 0, count);
     gl.disable(gl.BLEND);
@@ -273,6 +430,7 @@ function mount(host, opt) {
     gl.useProgram(quad);
     gl.uniform2f(QL.uC, CX * dpr, (H - CY) * dpr); gl.uniform2f(QL.uS, cv.width, cv.height);
     gl.uniform1f(QL.uU, px); gl.uniform1f(QL.uHalo, 1 - .5 * P.open);
+    gl.uniform1f(QL.uBg, veil); gl.uniform1f(QL.uPart, Math.min(1, veil * 1.6)); gl.uniform1f(QL.uSharp, 1 - .85 * gather);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
@@ -289,7 +447,8 @@ function mount(host, opt) {
   }
   function drawFx() {
     const c = fx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
-    for (const s of stars) {
+    c.globalAlpha = Math.min(1, Math.max(0, 1 - gather * 1.4));
+    if (c.globalAlpha) for (const s of stars) {
       const x = ((s.x + Math.cos(s.d) * s.v * clock) % W + W) % W, y = ((s.y + Math.sin(s.d) * s.v * clock) % H + H) % H;
       c.fillStyle = `rgba(${s.c},${s.a * (.8 + .2 * Math.sin(clock * 1.3 + s.d * 5))})`;
       c.beginPath(); c.arc(x, y, s.r, 0, 7); c.fill();
@@ -316,6 +475,7 @@ function mount(host, opt) {
   function tethers(c) {
     const b = root.getBoundingClientRect(), k0 = W / Math.max(1, b.width), lr = el.rows.getBoundingClientRect(), u = U / 100;
     const px = (lr.left - b.left) * k0 + 5, top = (lr.top - b.top) * k0, pitch = rows[0].offsetHeight || 2.69 * u;
+    if (leaving) return;
     rows.forEach((_, i) => {
       const land = rowAt(i) + T.step, t = (run - land + .62) / .62;
       if (t <= 0 || t > 1.5) return;
@@ -349,7 +509,7 @@ function mount(host, opt) {
 
   return {
     destroy() {
-      dead = true; cancelAnimationFrame(raf); clearTimeout(leaveTimer);
+      dead = true; cancelAnimationFrame(raf); clearTimeout(limitTimer); clearTimeout(fadeTimer);
       removeEventListener('resize', resize); removeEventListener('keydown', onKey);
       if (gl) { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
       root.remove();
