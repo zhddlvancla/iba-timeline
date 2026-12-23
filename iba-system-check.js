@@ -291,6 +291,8 @@ function mount(host, opt) {
       try { if (site) upload(sampleSite(site, W, H, dpr, count)); } catch (e) { console.error('접속 연출:', e); }
       if (!TN) { TN = -1; fade(); return; }
       host.style.background = 'transparent'; sfx('archiveSpread');
+      prev = performance.now();   // 화면을 읽느라 멈춘 시간은 모이는 연출에서 뺀다
+      clearTimeout(limitTimer); limitTimer = setTimeout(finish, X.limit);
     }
     if (TN < 0) return;
     gather = Math.min(1, gather + dt / X.gather);
