@@ -1,12 +1,14 @@
 /* 므네모시네 입자 — 기록줄기 머리 오른쪽 칸(2026-12-23 사용자 지시).
  * 이어진 얇은 면(구면·모래시계 면)을 그래픽 카드에서 비틀고 접어 막과 결을 만든다. 입자마다 계산하는 반복문은 없다.
- * 기본 형태는 구형(sphere)이다(2026-12-24 사용자 결정). 사이트에서 일어나는 동작에 맞춰 모래시계(hourglass)나 흩어짐(scatter)으로
- * 무작위로 바뀌었다가 몇 초 뒤 구형으로 돌아온다(respond). 관내 방송 동안에는 파동형(wave)이 되어 음성의 크기에 따라 물결친다(broadcast).
+ * 기본 형태는 구형(sphere)이다(2026-12-24 사용자 결정). 클릭에는 반응하지 않고, 무작위 시각에 스스로 파동이나 휘돌기를 하며
+ * 가끔 모래시계(hourglass)나 흩어짐(scatter)으로 바뀌었다가 몇 초 뒤 구형으로 돌아온다(stir).
+ * 관내 방송 동안에는 파동형(wave)이 되어 음성의 크기에 따라 물결친다(broadcast).
+ * 대응요원 접속에서는 입자 일부가 글리치와 함께 붉은색으로 바뀐다(alert).
  *   구형 — 몽글몽글한 덩어리 / 모래시계 — 잔주름이 이는 두 겹 막과 목을 지나는 모래 줄기 / 흩어짐 — 크게 펼쳐진 주름 막
  *   파동형 — 옆으로 뻗은 여러 가닥의 물결. 말소리의 크기가 가운데에서 양옆으로 번져 나간다
  * 형태가 바뀌는 동안에는 가운데로 모이며 고운 가루로 풀렸다가 다음 형태로 뭉친다.
- * 고르는 단추는 두지 않는다(사용자 결정). 색은 심록 계열만 쓴다.
- * window.MnemosyneParticles.mount(host, { level }) → { react, broadcast, wave, destroy }
+ * 고르는 단추는 두지 않는다(사용자 결정). 색은 심록 계열만 쓰며, 대응요원 접속의 붉은 입자만 예외다.
+ * window.MnemosyneParticles.mount(host, { level }) → { broadcast, alert, wave, destroy }
  * level(ago) = ago초 전 방송 음성의 크기 0~1, 재생 중이 아니면 -1 */
 (function () {
   "use strict";
@@ -24,6 +26,7 @@
     "uniform vec4 uW;",         /* 형태 비중: 모래시계·구형·흩어짐·파동형 */
     "uniform float uLv[" + LEVELS + "];",   /* 가운데(지금)에서 끝(조금 전)까지의 음량 */
     "uniform vec4 uWave;",      /* 파동 네 개의 반지름(R 단위, 음수면 없음) */
+    "uniform float uRed, uGl, uGt;",   /* 붉은 입자(0~1), 글리치 세기(0~1), 글리치 박자 */
     "uniform float uPh, uFall, uR, uDpr, uCloud, uSpin, uPs, uGain;",
     "varying vec4 vC;",
     "float tanh2(float x) { float e = exp(-2.0 * x); return (1.0 - e) / (1.0 + e); }",   /* WebGL1에는 tanh가 없다 */
@@ -104,6 +107,10 @@
     "  vec2 d = p.xy - uPtr; float dl = length(d) + 0.0001;",
     "  float f = max(0.0, 1.0 - dl / 0.5); f *= f * uPs;",
     "  p.xy += (vec2(-d.y, d.x) * 1.3 + d * 0.55 + uPv) * f;",
+    /* 글리치: 가로 띠가 박자마다 옆으로 어긋난다. 붉은 입자는 크게, 나머지는 조금 */
+    "  float red = step(0.95, fract(aR.y * 7.31 + aR.z * 3.17));",
+    "  float gb = fract(sin(floor(p.y * 9.0) * 12.99 + uGt * 78.23) * 43758.55);",
+    "  p.x += uGl * step(0.45, gb) * (gb - 0.72) * mix(0.55, 1.7, red);",
     "  float edge = length(p.xy); p.xy *= edge > 0.84 ? (0.84 + 0.15 * tanh2((edge - 0.84) / 0.15)) / edge : 1.0;",
     "  float rim = 1.0 - 0.8 * smoothstep(0.82, 0.97, edge);",   /* 가장자리에 눌려 몰린 입자가 흰 테로 보이지 않게 */
     "  gl_Position = vec4(p.xy * uR / uRes * 2.0, 0.0, 1.0);",
@@ -119,8 +126,12 @@
     "  float u = mix(aR.w, g, 0.55);",
     "  vec3 col = stage(u, 0.35, 0.50, aR.y) * uW.x + stage(u, 0.45, 0.38, aR.y) * uW.y + stage(u, 0.22, 0.40, aR.y) * uW.z + stage(mix(aR.w, 0.45 + 0.55 * lv, 0.6), 0.30, 0.40, aR.y) * uW.w;",
     "  col = mix(col, vec3(0.498, 0.878, 0.671), clamp(w * 0.7 + f * 0.5, 0.0, 0.8));",
+    /* 붉은 입자는 다른 색보다 나중에 입혀 파동이 지나가도 심록으로 돌아가지 않는다 */
+    "  float hot = red * uRed * mix(1.0, step(0.35, fract(gb * 5.0 + uGt * 0.37)), uGl);",
+    "  col = mix(col, vec3(1.0, 0.267, 0.133), hot);",
+    "  br = mix(br, br * 1.4 + 0.2 * smoothstep(0.02, 0.12, br), hot);",
     "  vC = vec4(col, br);",
-    "  gl_PointSize = max(1.0, (0.80 + 0.40 * aR.x + 0.30 * sand) * uDpr);",
+    "  gl_PointSize = max(1.0, (0.80 + 0.40 * aR.x + 0.30 * sand + 0.75 * hot) * uDpr);",
     "}"
   ].join("\n");
 
@@ -172,7 +183,7 @@
         gl.vertexAttribPointer(loc, a[1], gl.FLOAT, false, 28, a[2]);
       });
       U = {};
-      ["uRes", "uPtr", "uPv", "uW", "uWave", "uPh", "uFall", "uR", "uDpr", "uCloud", "uSpin", "uPs", "uGain", "uLv"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+      ["uRes", "uPtr", "uPv", "uW", "uWave", "uPh", "uFall", "uR", "uDpr", "uCloud", "uSpin", "uPs", "uGain", "uLv", "uRed", "uGl", "uGt"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);   /* 겹쳐도 하얗게 타지 않고 가장 밝은 심록에서 멈춘다 */
       gl.clearColor(0, 0, 0, 0);
       return true;
@@ -237,27 +248,32 @@
       if (waves.length > 4) waves.shift();
     }
 
-    /* ---------- 사이트 동작에 대한 반응 ----------
-       CHANCE: 형태가 바뀔 확률. 모래시계·흩어짐 가운데 지금 것이 아닌 하나로 바뀌고, 2.2초 안에는 다시 바꾸지 않는다.
-       5초 동안 다른 변화가 없으면 구형으로 돌아온다. 방송 중에는 형태를 바꾸지 않고 몸짓만 한다.
-       몸짓은 파동(중심에서 퍼짐)과 휘돌기(무리 전체가 돌며 흐름이 잠깐 빨라짐) 가운데 하나다. */
-    var CHANCE = { select: 0.7, open: 0.85, close: 0.85, transition: 1, alert: 1, click: 0.4 };
+    /* ---------- 무작위 시각의 반응 ----------
+       클릭 같은 사이트 동작과는 이어져 있지 않다(2026-12-24 사용자 결정). GAP 사이의 무작위 시간이 지날 때마다
+       파동(중심에서 퍼짐)이나 휘돌기(무리 전체가 돌며 흐름이 잠깐 빨라짐) 가운데 하나를 하고, TURN의 확률로 형태도 바뀐다.
+       바뀐 형태는 5초 뒤 구형으로 돌아온다. 방송 중에는 쉰다. */
+    var GAP = [7, 22], TURN = 0.6;
     var spin = 0, spinV = 0;
     var flowBoost = 0;      /* 흐름 가속분, 서서히 0으로 */
-    var lastShape = -1e9, lastMove = -1e9;
-    function respond(kind) {
-      if (!host.clientWidth) return;   /* 확대·강의 모드로 칸이 접혀 있으면 쌓아 두지 않는다 */
-      var t = performance.now();
-      if (t - lastMove >= 300) {
-        lastMove = t;
-        if (CHANCE[kind] && !reduced && Math.random() < 0.5) {
-          spinV += Math.random() < 0.5 ? 5 : -5;
-          flowBoost = 2.2;
-        } else triggerWave();
-      }
-      if (t < bcUntil || t - lastShape < 2200 || Math.random() >= (CHANCE[kind] || 0)) return;
-      lastShape = t;
-      setShape(shape === "hourglass" ? "scatter" : shape === "scatter" ? "hourglass" : Math.random() < 0.5 ? "hourglass" : "scatter");
+    var lastShape = -1e9, rest = gap();
+    function gap() { return GAP[0] + Math.random() * (GAP[1] - GAP[0]); }
+    function stir(now, dt) {
+      if (shape === "wave" || (rest -= dt) > 0) return;
+      rest = gap();
+      if (!reduced && Math.random() < 0.5) {
+        spinV += Math.random() < 0.5 ? 5 : -5;
+        flowBoost = 2.2;
+      } else triggerWave();
+      if (Math.random() < TURN) { lastShape = now; setShape(Math.random() < 0.5 ? "hourglass" : "scatter"); }
+    }
+
+    /* ---------- 대응요원 접속 ---------- */
+    var hot = false, red = 0, glitch = 0;
+    function alert(on) {
+      if (on === hot) return;
+      hot = on;
+      if (!reduced) glitch = 1;
+      if (shape !== "wave") setShape(HOME);
     }
 
     /* ---------- 관내 방송 ----------
@@ -287,7 +303,9 @@
       last = now;
       if (!host.isConnected || !host.clientWidth || dt <= 0) return;
 
-      follow(now, dt);
+      follow(now, dt); stir(now, dt);
+      red += ((hot ? 1 : 0) - red) * (1 - Math.exp(-dt / 0.16));
+      glitch = Math.max(0, glitch - dt / 0.65);
       flowBoost *= Math.exp(-dt * 1.6);
       var flow = (reduced ? 0.2 : 0.5) * (1 + flowBoost);
       phase += dt * flow; fall += dt * flow;
@@ -312,6 +330,7 @@
       gl.uniform2f(U.uPv, ptr.vx, ptr.vy);
       gl.uniform4f(U.uW, weight[0], weight[1], weight[2], weight[3]);
       gl.uniform1fv(U.uLv, levels);
+      gl.uniform1f(U.uRed, red); gl.uniform1f(U.uGl, Math.sqrt(glitch)); gl.uniform1f(U.uGt, Math.floor(glitch * 11));
       gl.uniform4f(U.uWave, wv(0), wv(1), wv(2), wv(3));
       gl.uniform1f(U.uPh, phase); gl.uniform1f(U.uFall, fall);
       gl.uniform1f(U.uR, R); gl.uniform1f(U.uDpr, DPR);
@@ -325,19 +344,19 @@
     function draw2d() {
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = "rgba(63,174,116,0.75)";
       var w = weight[3];
       for (var i = 0; i < 1600; i++) {
         var y = 1 - 2 * ((i * 0.7548776662) % 1), x = Math.sqrt(1 - y * y) * Math.cos(i * 0.5698402909 * 6.2832 + phase * 0.3);
         var wy = Math.sin(y * 7.5 - phase * 5 + i % 5 * 0.4) * (0.07 + 0.7 * levels[Math.round(Math.abs(y) * (LEVELS - 1))]) * (1 - y * y);
+        ctx.fillStyle = i % 20 === 0 && red > 0.5 ? "rgba(255,68,34,0.9)" : "rgba(63,174,116,0.75)";
         ctx.fillRect(W / 2 + (x * 0.85 * (1 - w) + y * 0.93 * w) * R, H / 2 + (y * 0.85 * (1 - w) + wy * w) * R, 1.2, 1.2);
       }
     }
     raf = requestAnimationFrame(frame);
 
     return {
-      react: respond,
       broadcast: broadcast,
+      alert: alert,
       wave: triggerWave,
       destroy: function () {
         cancelAnimationFrame(raf);

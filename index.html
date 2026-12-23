@@ -4150,7 +4150,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
 <script src="semantic-search.js?v=20261026g"></script>
 <!-- 므네모시네 대조 — 검색창 채팅. 기록과 총람의 문장을 그대로 돌려준다 -->
 <script src="mnemosyne-chat.js?v=20261209j"></script>
-<script src="mnemosyne-particles.js?v=20261224a"></script>
+<script src="mnemosyne-particles.js?v=20261224c"></script>
 <!-- 접속 점검 화면 — 승인 번호 입력 뒤 -->
 <script src="iba-system-check.js?v=20261224d"></script>
 </head>
@@ -94247,6 +94247,7 @@ function MnemoChat({ onClose, onPick }) {
     q = (q || '').trim();
     if (!q) return;
     if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('key');
+    window.dispatchEvent(new CustomEvent('iba:ask'));   // 므네모시네 입자에 파동이 인다
     let res = { groups: [] };
     const sm = mnemoSmall(q);
     try { const aq = sm ? sm.ask : q; if (aq && window.IBA_MNEMO) res = window.IBA_MNEMO.ask(aq); } catch (e) { console.error(e); }
@@ -94540,7 +94541,7 @@ function SubNav({ tracks, setTracks, query, setQuery, focusedTrack, onFocusTrack
             입자를 누르면 파동이 퍼지며 므네모시네 대조 창이 열린다( / 키도 같다). */}
         <button type="button" className="subnav__mnemo" onClick={openChat} aria-haspopup="dialog" aria-expanded={chat}
                 aria-label="므네모시네 대조 · 질의" title="므네모시네에게 묻기 ( / )">
-          <MnemoParticles/>
+          <MnemoParticles accessMode={accessMode}/>
         </button>
         {chat && ReactDOM.createPortal(<MnemoChat onClose={closeChat} onPick={pickNode}/>, document.body)}   {/* 확대 중 머리 패널이 접혀도 창은 남게 body에 띄운다 */}
       </div>
@@ -94549,18 +94550,18 @@ function SubNav({ tracks, setTracks, query, setQuery, focusedTrack, onFocusTrack
 }
 
 // 므네모시네 입자 그림판 (mnemosyne-particles.js)
-// 기본은 구형. 사이트 동작(iba:react — 효과음이 울리는 지점)에는 형태가 잠깐 바뀌었다 돌아오고, 관내 방송에는 음성에 맞춰 물결친다
-function MnemoParticles() {
-  const host = useRef(null);
+// 기본은 구형. 무작위 시각에 스스로 움직이고, 관내 방송에는 음성에 맞춰 물결치며, 대응요원 접속에서는 일부가 붉어진다. 클릭에는 반응하지 않는다
+function MnemoParticles({ accessMode }) {
+  const host = useRef(null), view = useRef(null);
   useEffect(() => {
     if (!host.current || !window.MnemosyneParticles) return;
-    const p = window.MnemosyneParticles.mount(host.current, { level: window.VESTIGIA.voiceLevel });
-    const onAct = (e) => p.react(e.detail);
+    const p = view.current = window.MnemosyneParticles.mount(host.current, { level: window.VESTIGIA.voiceLevel });
     const onBc = (e) => p.broadcast(!!e.detail);
-    window.addEventListener('iba:react', onAct);
     window.addEventListener('vestigia-bc', onBc);
-    return () => { window.removeEventListener('iba:react', onAct); window.removeEventListener('vestigia-bc', onBc); p.destroy(); };
+    window.addEventListener('iba:ask', p.wave);
+    return () => { window.removeEventListener('iba:ask', p.wave); window.removeEventListener('vestigia-bc', onBc); view.current = null; p.destroy(); };
   }, []);
+  useEffect(() => { if (view.current) view.current.alert(accessMode === 'response'); }, [accessMode]);
   return <span className="subnav__mnemo-stage" ref={host}/>;
 }
 
@@ -98012,12 +98013,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
    늘어나면 모바일에서 리소스 문제가 생기므로 엔진 하나만 쓴다.
    ============================================================ */
 (function () {
-  /* 효과음이 울리는 동작을 므네모시네 입자에도 알린다(iba:react). 음소거 중에도 보낸다 */
-  var A = window.DENDRO_AUDIO, play = A && A.sfx;
-  if (play) A.sfx = function (name) {
-    window.dispatchEvent(new CustomEvent('iba:react', { detail: name }));
-    return play.apply(A, arguments);
-  };
   /* 열림·닫힘 소리는 상태 핸들러(openSync/closeSync 등)가 직접 낸다.
      여기서 또 울리면 같은 소리가 두 번 겹치므로 아래 요소는 위임에서 제외한다. */
   var SKIP = '.notice-actions button, .btn-sync, .sync-close, .detail__close, .tl-mapmodal__close,' +
