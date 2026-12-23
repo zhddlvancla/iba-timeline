@@ -111,3 +111,9 @@ Related: [timeline-labels-always-visible](timeline-labels-always-visible.md)
   - `window.TimelineCanvas = React.memo(TimelineCanvas)`로 감쌌다. App 상태(접속 전환 연출 띠, 기록 열람 창, 도판 확대)만 바뀔 때 노드 천여 개를 다시 만들지 않는다. 접속 전환 한 번에 만들던 요소가 약 3.4만 개에서 1.4만 개로 줄었다. TimelineCanvas에 넘기는 함수는 App에서 `useCallback`으로 고정해야 효과가 유지된다(`openMapRecord`).
   - `tablet.css` 손가락 화면 블록: 기록줄기 SVG 선의 빛 번짐 필터(`filter="url(#tva-glow)"`)를 끄고, 위험 노드 맥박을 box-shadow 애니메이션 대신 `::after` 빛 고리의 투명도 애니메이션(`tl-risk-glow`)으로 바꿨다. PC는 예전 그대로다.
   - 남은 선택지(사용자 결정 필요): JSX를 미리 변환해 두면 첫 로드에서 Babel(약 3MB) 내려받기·변환이 빠진다. 대신 수정할 때마다 변환 단계가 생긴다.
+
+## 기록줄기 머리 오른쪽 칸 — 므네모시네 입자 (2026-12-23 사용자 지시)
+
+- 「IBA · 기록보관소」 현황 표(ACTIVE·NODES·RANGE·FOCUS)와 「므네모시네 대조 · 질의」 줄을 없애고 사용자가 준 므네모시네 입자를 넣었다(`mnemosyne-particles.js`, `MnemoParticles`). 대응요원 접속도 같다.
+- 입자를 누르면 파동이 퍼지며 대조 창이 열린다. `/` 키도 그대로다. 대조 창으로 들어가는 길이 이 둘뿐이므로 누르기 동작을 빼지 않는다.
+- 입자 수와 밀어내는 힘은 칸 크기에 맞춘다. 화면 주사율이 낮으면 입자가 줄어 성기게 보이므로 원본의 자동 품질 조절은 쓰지 않는다.

@@ -698,6 +698,10 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
 .subnav__lead{display:none}
 
 /* --- MIDDLE: side meta panel --- */
+.subnav__mnemo{position:relative;flex:1;width:100%;min-height:120px;padding:0;border:0;background:transparent;cursor:pointer;display:block;overflow:hidden}
+.subnav__mnemo:focus-visible{outline:1.5px solid var(--amber);outline-offset:-2px}
+.subnav__mnemo-stage{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(63,174,116,.13) 0%,rgba(63,174,116,.05) 36%,rgba(63,174,116,0) 66%)}
+.subnav__mnemo-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .subnav__sidemeta{
   display:flex;flex-direction:column;justify-content:center;gap:3px;
   padding:6px 10px;
@@ -4428,6 +4432,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
 <script src="semantic-search.js?v=20261026g"></script>
 <!-- 므네모시네 대조 — 검색창 채팅. 기록과 총람의 문장을 그대로 돌려준다 -->
 <script src="mnemosyne-chat.js?v=20261209j"></script>
+<script src="mnemosyne-particles.js?v=20261223b"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -65169,44 +65174,27 @@ function SubNav({ tracks, setTracks, query, setQuery, focusedTrack, onFocusTrack
       </div>
 
       <div className="subnav__rightcol">
-        <div className="subnav__sidemeta">
-          <div className="subnav__sidemeta-row">
-            <span className="k">{resp ? '▸ IBA · 대응요원 상황실' : '▸ IBA · 기록보관소'}</span>
-          </div>
-          <div className="subnav__sidemeta-row">
-            <span className="k">ACTIVE</span>
-            <span className="v">{activeCount} / 4 TRACKS</span>
-          </div>
-          <div className="subnav__sidemeta-row">
-            <span className="k">NODES</span>
-            <span className="v">{visibleCount} / {totalCount}</span>
-          </div>
-          {/* 대응요원 전용 줄 — 연구원 접속에서도 자리는 비워 두어 모드를 바꿔도 패널 높이가 같다 */}
-          <div className="subnav__sidemeta-row" style={resp ? null : { visibility: 'hidden' }} aria-hidden={!resp}>
-            <span className="k">RISK</span>
-            <span className="v" style={{color:'var(--red)'}}>{riskCount} 건 · CONDITORES</span>
-          </div>
-          <div className="subnav__sidemeta-row">
-            <span className="k">RANGE</span>
-            <span className="v">선사 → 현대</span>
-          </div>
-          <div className="subnav__sidemeta-row">
-            <span className="k">FOCUS</span>
-            <span className="v">{focusedTrack ? (TRACK_KO[focusedTrack] || focusedTrack) : '— ALL —'}</span>
-          </div>
-        </div>
-
-        <div className="subnav__search subnav__search--ask" onClick={openChat}>
-          <Icon.Search style={{color:'var(--amber)'}}/>
-          <button type="button" className="subnav__ask" aria-haspopup="dialog" aria-expanded={chat}
-                  title="므네모시네에게 묻기 ( / ) · 기록줄기 기록과 관리국 총람에서 찾아 그대로 돌려준다">
-            므네모시네 대조 · 질의
-          </button>
-        </div>
+        {/* 므네모시네 입자 (2026-12-23 사용자 지시) — 기록보관소 현황 표와 검색 줄을 없애고 입자를 둔다.
+            입자를 누르면 파동이 퍼지며 므네모시네 대조 창이 열린다( / 키도 같다). */}
+        <button type="button" className="subnav__mnemo" onClick={openChat} aria-haspopup="dialog" aria-expanded={chat}
+                aria-label="므네모시네 대조 · 질의" title="므네모시네에게 묻기 ( / )">
+          <MnemoParticles/>
+        </button>
         {chat && ReactDOM.createPortal(<MnemoChat onClose={closeChat} onPick={pickNode}/>, document.body)}   {/* 확대 중 머리 패널이 접혀도 창은 남게 body에 띄운다 */}
       </div>
     </div>
   );
+}
+
+// 므네모시네 입자 그림판 (mnemosyne-particles.js)
+function MnemoParticles() {
+  const host = useRef(null);
+  useEffect(() => {
+    if (!host.current || !window.MnemosyneParticles) return;
+    const p = window.MnemosyneParticles.mount(host.current);
+    return () => p.destroy();
+  }, []);
+  return <span className="subnav__mnemo-stage" ref={host}/>;
 }
 
 // ===== MEMORY DETAIL PANEL =====
@@ -65267,7 +65255,7 @@ function MemoryDetail({ event, onSync, onJumpTo, onClose, accessMode = 'research
   const hasDb = !!(dbe && Object.keys(dbe).some(k => k !== 'annex'));   // 부속 자료만 등재된 서브 노드는 DB 배지를 켜지 않는다
   const showSubAnnex = !!e.noSync && !e.linkTo;
   const subAnnexN = dbe && Array.isArray(dbe.annex) ? dbe.annex.filter(a => a && a.type !== '제한' && a.type !== '봉인').length : 0;
-  const subSealed = !!(dbe && Array.isArray(dbe.annex) && dbe.annex.some(a => a && a.type === '봉인'));
+  const subSealed = !!(dbe && Array.isArray(dbe.annex) && dbe.annex.some(a => a && (a.type === '제한' || a.type === '봉인')));
   const openSubAnnex = () => {
     if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('open');
     if (window.VESTIGIA) window.VESTIGIA.say(subAnnexN ? 'V-RD-010' : 'V-RD-011');
