@@ -116,4 +116,5 @@ Related: [timeline-labels-always-visible](timeline-labels-always-visible.md)
 
 - 「IBA · 기록보관소」 현황 표(ACTIVE·NODES·RANGE·FOCUS)와 「므네모시네 대조 · 질의」 줄을 없애고 사용자가 준 므네모시네 입자를 넣었다(`mnemosyne-particles.js`, `MnemoParticles`). 대응요원 접속도 같다.
 - 입자를 누르면 파동이 퍼지며 대조 창이 열린다. `/` 키도 그대로다. 대조 창으로 들어가는 길이 이 둘뿐이므로 누르기 동작을 빼지 않는다.
+- 형태는 모래시계(기본)·구형·흩어짐 셋을 모두 쓴다. 입자 아래 단추로 고르며, 접속하는 동안 `sessionStorage iba.mnemo.shape`에 기억한다. 형태 단추는 대조 창을 열지 않는다. 흩어짐은 칸 위아래에서 잘리지 않게 크기를 줄여 그린다.
 - 입자 수와 밀어내는 힘은 칸 크기에 맞춘다. 화면 주사율이 낮으면 입자가 줄어 성기게 보이므로 원본의 자동 품질 조절은 쓰지 않는다.

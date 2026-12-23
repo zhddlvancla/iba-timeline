@@ -1,11 +1,12 @@
 /* 므네모시네 입자 — 기록줄기 머리 오른쪽 칸(2026-12-23 사용자 지시).
  * 사용자가 준 「MNEMOSYNE 실시간 입자」 코드에서 입자 계산·그리기만 옮기고, 조절판·마이크·내려받기는 뺐다.
  * 입자 수·반응 세기는 칸 크기에 맞춘다. 모래시계 형태·심록 색 비율·흐름 속도 0.5는 원본 기본값 그대로다.
- * window.MnemosyneParticles.mount(host) → { wave, destroy } */
+ * 형태는 모래시계(hourglass)·구형(sphere)·흩어짐(scatter) 셋이며, 바꾸면 입자가 부드럽게 옮겨 가고 색 비율도 함께 바뀐다.
+ * window.MnemosyneParticles.mount(host, shape) → { setShape, wave, destroy } */
 (function () {
   "use strict";
   window.MnemosyneParticles = { mount: mount };
-  function mount(host) {
+  function mount(host, firstShape) {
     var canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
     host.appendChild(canvas);
@@ -162,7 +163,7 @@
     var PROFILE_X = [0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1];
     var PROFILES = {
       hourglass: [0.035, 0.24, 0.5, 0.72, 0.82, 0.78, 0.55, 0.16],
-      sphere:    [0.84, 0.834, 0.813, 0.77, 0.7, 0.6, 0.44, 0.03],
+      sphere:    [0.96, 0.953, 0.93, 0.88, 0.802, 0.686, 0.506, 0.03],   /* 원본 값은 세로로 길쭉해 세로 0.96에 맞춰 둥글게 고쳤다 */
       scatter:   [0.3, 0.42, 0.55, 0.68, 0.78, 0.82, 0.78, 0.55]
     };
     /* ---------- 형태별 색 비율 (초록 계열만) ----------
@@ -213,6 +214,15 @@
     var scatterAmt = 0;
     var scatterTarget = 0;
     var shape = "hourglass";
+    function setShape(name) {
+      if (!PROFILES[name] || name === shape) return;
+      shape = name;
+      targetProfile = PROFILES[name];
+      scatterTarget = name === "scatter" ? 1 : 0;
+      colorTarget = SHAPE_COLORS[name];
+      colorTransStart = time;
+      colorDirtyAll = true;
+    }
 
     function profileRadius(a) {
       if (a <= 0) return currentProfile[0];
@@ -460,6 +470,7 @@
       var offMax = R * 0.55;
       var offMaxSq = offMax * offMax;
       var scatterOn = scatterAmt > 0.001;
+      var fit = 1 / (1 + 0.36 * scatterAmt);   /* 흩어진 입자가 칸 위아래에서 잘리지 않게 줄인다 */
       /* 실제 표시 수가 적을수록 입자당 밝기를 올려 윤곽을 유지하고,
          100,000개에서는 낮춰 겹침이 뭉개지지 않게 한다 */
       var alphaScale = Math.pow(12000 / Math.max(4000, activeCount), 0.85);
@@ -501,6 +512,7 @@
         if (scatterOn) {
           x += pScatterX[i] * scatterAmt * R * 0.5;
           yy += pScatterY[i] * scatterAmt * R * 0.34;
+          x *= fit; yy *= fit; z *= fit;
         }
         var sx = CX + x;
         var sy = CY + yy + z * 0.16;
@@ -665,9 +677,17 @@
         ctx.globalCompositeOperation = "source-over";
       }
     }
+    if (firstShape && PROFILES[firstShape] && firstShape !== shape) {   /* 처음부터 고른 형태로 시작한다 */
+      setShape(firstShape);
+      currentProfile = targetProfile.slice();
+      scatterAmt = scatterTarget;
+      curAlphaMul = colorTarget.alphaMul;
+      colorTransStart = -10;
+    }
     raf = requestAnimationFrame(frame);
 
     return {
+      setShape: setShape,
       wave: triggerWave,
       destroy: function () {
         cancelAnimationFrame(raf);
