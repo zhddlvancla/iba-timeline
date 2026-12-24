@@ -186,6 +186,8 @@ function sampleSite(site, W, H, scale, max) {
     } else kids(el, cs, clip);
   }
   function kids(el, cs, clip) {
+    const cover = el.querySelector(':scope > .tl-intro');   // 「기록줄기 불러오기」 덮개가 있으면 그 밑의 줄기는 그리지 않는다
+    if (cover) { walk(cover, clip); return; }
     for (const n of el.childNodes) if (n.nodeType === 1) walk(n, clip); else if (n.nodeType === 3 && !(el instanceof SVGElement) && cs.visibility !== 'hidden') text(n, cs, clip);
   }
   base(); walk(site, [0, 0, W, H]);

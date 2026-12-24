@@ -1280,6 +1280,11 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
   color:var(--darkred-2) !important;border-color:var(--darkred) !important;
   background:var(--panel) !important;text-shadow:0 0 4px var(--darkred-glow) !important;
 }
+/* glitch nodes should remain pointer-interactive even during branching phase */
+.tl-viewport--branching .tl-node.is-glitching,
+.tl-viewport--branching .tl-nodelabel.is-glitching{
+  opacity:1 !important;pointer-events:auto !important;
+}
 
 /* sticky label of unfocused tracks: dark red with subtle flicker */
 .tl-stickylabel.is-glitching{
@@ -1473,7 +1478,152 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
 .tl-minimap{opacity:0;pointer-events:none;transition:opacity .45s ease}
 .tl-minimap.is-visible{opacity:1;transition-duration:.12s}
 
-/* ---- 노드·이름표 등장 ---- */
+/* ============================================================
+   INTRO OVERLAY — load sacred timeline gate
+   ============================================================ */
+.tl-intro{
+  position:absolute;inset:0;z-index:20;
+  display:grid;place-items:center;
+  background:
+    radial-gradient(60% 50% at 50% 50%, transparent, transparent 70%),
+    rgba(10,10,18,.92);
+  backdrop-filter:blur(2px);
+  animation:tl-intro-in .35s ease;
+}
+@keyframes tl-intro-in{from{opacity:0}to{opacity:1}}
+.tl-intro--loading{background:rgba(10,10,18,.88)}
+.canvas:has(> .tl-intro) .canvas__era-wrap{visibility:hidden}   /* 시대 단추는 덮개보다 위 층이라 따로 숨긴다 */
+
+/* idle: big call-to-action button */
+.tl-intro__btn{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:36px 64px 32px;
+  background:var(--panel);
+  border:2px solid var(--amber);
+  color:var(--amber);
+  font-family:var(--font-mono);
+  text-transform:uppercase;
+  box-shadow:0 0 28px var(--amber-glow), inset 0 0 14px rgba(47,174,94,.05);
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+}
+.tl-intro__btn::before,.tl-intro__btn::after{
+  content:'';position:absolute;width:18px;height:18px;
+  border:2px solid var(--amber-2);
+  filter:drop-shadow(0 0 4px var(--amber));
+}
+.tl-intro__btn::before{top:-3px;left:-3px;border-right:0;border-bottom:0}
+.tl-intro__btn::after{bottom:-3px;right:-3px;border-left:0;border-top:0}
+.tl-intro__btn:hover{
+  background:rgba(47,174,94,.10);
+  box-shadow:0 0 36px var(--amber-glow), inset 0 0 18px rgba(47,174,94,.10);
+  transform:translateY(-1px);
+}
+.tl-intro__btn:active{transform:translateY(1px)}
+.tl-intro__btn-k{
+  font-size:12px;letter-spacing:.30em;color:var(--amber-dim);
+  white-space:nowrap;
+}
+.tl-intro__btn-l{
+  font-family:var(--font-ko);
+  font-size:32px;color:var(--amber-2);
+  letter-spacing:.06em;
+  text-shadow:0 0 14px var(--amber-glow);
+  white-space:nowrap;
+}
+.tl-intro__btn-hint{
+  margin-top:4px;
+  font-size:12px;letter-spacing:.24em;color:var(--amber-dim);
+  white-space:nowrap;
+}
+
+/* loading: status block */
+.tl-intro__status{
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+  padding:32px 48px;
+  text-align:center;min-width:520px;
+}
+.tl-intro__status-icon{
+  font-family:var(--font-display);font-size:42px;
+  color:var(--amber);
+  text-shadow:0 0 18px var(--amber-glow);
+  animation:tl-icon-pulse 1.2s ease-in-out infinite;
+}
+@keyframes tl-icon-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.9)}}
+.tl-intro__status-k{
+  font-family:var(--font-mono);font-size:12px;
+  letter-spacing:.28em;color:var(--amber);
+  text-transform:uppercase;
+  text-shadow:0 0 6px var(--amber-glow);
+  white-space:nowrap;
+}
+.tl-intro__status-l{
+  font-family:var(--font-ko);font-size:24px;
+  color:var(--amber-2);letter-spacing:.04em;
+  text-shadow:0 0 12px var(--amber-glow);
+  white-space:nowrap;
+}
+.tl-intro__bar{
+  width:480px;height:6px;background:var(--panel-2);
+  border:1px solid var(--amber);position:relative;overflow:hidden;
+}
+.tl-intro__bar-fill{
+  position:absolute;left:0;top:0;height:100%;width:0%;
+  background:var(--amber);box-shadow:0 0 12px var(--amber-glow);
+  animation:tl-bar-fill 2.5s cubic-bezier(.6,.05,.4,1) forwards;
+}
+@keyframes tl-bar-fill{0%{width:0%}100%{width:100%}}
+.tl-intro__logs{
+  display:flex;flex-direction:column;gap:4px;
+  font-family:var(--font-mono);font-size:12px;
+  letter-spacing:.18em;color:var(--amber-dim);
+  text-transform:uppercase;text-align:left;
+  width:480px;
+  min-height:96px;
+}
+.tl-intro__logs span{opacity:0;transform:translateY(-2px);animation:tl-log-in .25s ease forwards}
+.tl-intro__logs span:nth-child(1){animation-delay:.2s}
+.tl-intro__logs span:nth-child(2){animation-delay:.8s}
+.tl-intro__logs span:nth-child(3){animation-delay:1.4s}
+.tl-intro__logs span:nth-child(4){animation-delay:2.0s;color:var(--amber)}
+@keyframes tl-log-in{to{opacity:1;transform:none}}
+
+/* ---- Branch drawing animation tied to phase ---- */
+.tl-viewport--idle .tl-trunk path,
+.tl-viewport--idle .tl-trunk line,
+.tl-viewport--loading .tl-trunk path,
+.tl-viewport--loading .tl-trunk line{
+  stroke-dasharray:1400;stroke-dashoffset:1400;
+}
+.tl-viewport--branching .tl-trunk path,
+.tl-viewport--branching .tl-trunk line{
+  stroke-dasharray:1400;stroke-dashoffset:1400;
+  animation:tl-branch-draw 2s cubic-bezier(.5,.05,.3,1) forwards;
+}
+.tl-viewport--branching .tl-trunk line{animation-delay:.1s}
+.tl-viewport--branching .tl-trunk path:nth-of-type(1){animation-delay:.4s}
+.tl-viewport--branching .tl-trunk path:nth-of-type(2){animation-delay:.7s}
+.tl-viewport--branching .tl-trunk path:nth-of-type(3){animation-delay:1.0s}
+.tl-viewport--branching .tl-trunk path:nth-of-type(4){animation-delay:1.3s}
+.tl-viewport--ready .tl-trunk path,
+.tl-viewport--ready .tl-trunk line{stroke-dashoffset:0}
+@keyframes tl-branch-draw{to{stroke-dashoffset:0}}
+
+/* origin diamond hidden until branching */
+.tl-viewport--idle .tl-trunk g,
+.tl-viewport--loading .tl-trunk g{opacity:0}
+.tl-viewport--branching .tl-trunk g{opacity:0;animation:tl-origin-fadein .35s ease .15s forwards}
+.tl-viewport--ready .tl-trunk g{opacity:1}
+@keyframes tl-origin-fadein{to{opacity:1}}
+
+/* nodes and labels — hidden until ready, then stagger in */
+.tl-viewport--idle .tl-node,
+.tl-viewport--idle .tl-nodelabel,
+.tl-viewport--loading .tl-node,
+.tl-viewport--loading .tl-nodelabel,
+.tl-viewport--branching .tl-node,
+.tl-viewport--branching .tl-nodelabel{opacity:0;pointer-events:none}
 .tl-viewport--ready .tl-nodelabel{pointer-events:auto}
 .tl-viewport--ready .tl-node,
 .tl-viewport--ready .tl-nodelabel{
@@ -1483,6 +1633,7 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
 .tl-viewport--ready .tl-nodelabel{animation:tl-label-fadein .5s ease forwards}
 @keyframes tl-label-fadein{from{opacity:0;transform:translate(-50%,calc(-100% + 8px))}to{opacity:1;transform:translate(-50%,-100%)}}
 /* 지시선 — 라벨과 함께 나타난다 */
+.tl-viewport--idle .tl-leader,.tl-viewport--loading .tl-leader,.tl-viewport--branching .tl-leader{opacity:0}
 .tl-viewport--ready .tl-leader{animation:tl-fade-in .5s ease forwards}
 /* 등장이 끝나면 애니메이션을 떼고 그 마지막 모습(불투명도 1, 아래 transform)을 그대로 고정한다 — 겉모습 변화 없음.
    끝난 forwards 애니메이션 2천여 개가 남아 이동 때마다 합성되던 것을 없앤다 (2026-12-02 아이패드 이동 끊김) */
@@ -1493,7 +1644,44 @@ html.tl-tight.zoom .subnav.subnav--tracks{display:none}
 .tl-viewport--settled .tl-node:not(.is-glitching):not(.is-alwayslit):not(.is-risk){transform:translate(-50%,-50%) scale(1) !important}
 .tl-viewport--settled .tl-nodelabel:not(.is-glitching){transform:translate(-50%,-100%) !important}
 
+/* sticky labels and ticks too — visible from branching onward */
+.tl-viewport--idle .tl-stickylabel,
+.tl-viewport--idle .tl-tick,
+.tl-viewport--loading .tl-stickylabel,
+.tl-viewport--loading .tl-tick{opacity:0}
+.tl-viewport--branching .tl-tick{opacity:0;animation:tl-fade-in .6s ease 1.6s forwards}
+.tl-viewport--branching .tl-stickylabel{opacity:0;animation:tl-stickylabel-slidein .5s ease forwards}
+.tl-viewport--branching .tl-stickylabel:nth-child(1){animation-delay:1.7s}
+.tl-viewport--branching .tl-stickylabel:nth-child(2){animation-delay:1.85s}
+.tl-viewport--branching .tl-stickylabel:nth-child(3){animation-delay:2.0s}
+.tl-viewport--branching .tl-stickylabel:nth-child(4){animation-delay:2.15s}
+.tl-viewport--ready .tl-stickylabel,
+.tl-viewport--ready .tl-tick{opacity:1}
 @keyframes tl-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes tl-stickylabel-slidein{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+
+/* branching-phase status banner */
+.tl-branching-status{
+  position:absolute;top:18px;left:50%;transform:translateX(-50%);
+  z-index:15;
+  display:flex;align-items:center;gap:14px;
+  padding:8px 18px;
+  background:var(--panel);
+  border:1.5px solid var(--amber);
+  font-family:var(--font-mono);font-size:12px;
+  letter-spacing:.24em;color:var(--amber);
+  text-transform:uppercase;text-shadow:0 0 6px var(--amber-glow);
+  box-shadow:0 0 18px var(--amber-glow);
+  animation:tl-branching-in .4s ease;
+}
+.tl-branching-status > :last-child{font-family:var(--font-ko);color:var(--amber-2);letter-spacing:.04em;text-transform:none}
+.tl-branching-status__dot{
+  width:8px;height:8px;border-radius:50%;background:var(--amber-2);
+  box-shadow:0 0 8px var(--amber);
+  animation:pulse 1s ease-in-out infinite;
+}
+@keyframes tl-branching-in{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+
 /* ============================================================
    MAP — 시대별 지구본과 위치 확인 버튼
    ============================================================ */
@@ -3553,6 +3741,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
 .tl-stickylabel::before,.tl-stickylabel::after,
 .tl-origin::before,.tl-origin::after,
 .tl-vrail::before,.tl-vrail::after,
+.tl-intro__btn::before,.tl-intro__btn::after,
 .detail::before,.detail::after,
 .sync-corner,.sync-art__corner,
 .briefing-view .bf-win::before,.briefing-view .bf-win::after,
@@ -4150,7 +4339,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
 <script src="mnemosyne-chat.js?v=20261209j"></script>
 <script src="mnemosyne-particles.js?v=20261224c"></script>
 <!-- 접속 점검 화면 — 승인 번호 입력 뒤 -->
-<script src="iba-system-check.js?v=20261224f"></script>
+<script src="iba-system-check.js?v=20261224g"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -95508,16 +95697,41 @@ function PanBound({ store, render }) {
   useEffectTC(() => { setP(store.v); return store.sub(setP); }, [store]);
   return render(p);
 }
-function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onFocusTrack, onOpenMapRecord, accessMode = 'researcher' }) {
+function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onFocusTrack, onOpenMapRecord, accessMode = 'researcher', study }) {
   const [scale, setScale] = useStateTC(1);
   const axis = useMemoTC(() => focusedTrack ? buildFocusedAxis(focusedTrack) : BASE_TIMELINE_AXIS, [focusedTrack]);
   const projectYear = useCallbackTC(year => axis.xAtYear(year) * scale, [axis, scale]);
   const totalW = axis.width * scale;
+  const [phase, setPhase] = useStateTC(study ? 'ready' : 'idle'); // 열람용은 「기록줄기 불러오기」를 눌러야 idle → loading → branching → ready
+  const loadTrunk = () => {
+    setPhase('loading');
+    if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('archiveLoad');   // 묵직한 서고 기계음 → 줄기가 퍼질 때 깊은 울림
+  };
+  useEffectTC(() => {   // 단추에 적힌 [ENTER] — 접속 점검 입자가 걷히기 전이거나 다른 칸에 초점이 있으면 받지 않는다
+    if (phase !== 'idle') return;
+    const onKey = (e) => {
+      if (e.key !== 'Enter' || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target !== document.body || document.querySelector('.syscheck')) return;
+      e.preventDefault(); loadTrunk();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [phase]);
+  useEffectTC(() => {
+    if (phase !== 'loading' && phase !== 'branching') return;
+    const t = setTimeout(() => {
+      if (phase === 'branching') { setPhase('ready'); return; }
+      setPhase('branching');
+      if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('archiveSpread');
+    }, phase === 'loading' ? 2600 : 2400);
+    return () => clearTimeout(t);
+  }, [phase]);
   const [settled, setSettled] = useStateTC(false);   // 노드 등장 애니메이션(.5s)이 끝난 뒤
   useEffectTC(() => {
+    if (phase !== 'ready') { setSettled(false); return; }
     const t = setTimeout(() => setSettled(true), 900);
     return () => clearTimeout(t);
-  }, []);
+  }, [phase]);
   const [mapModal, setMapModal] = useStateTC(null); // 선택한 지부와 현재 연도
   const [eraMenu, setEraMenu] = useStateTC(false);   // 머리줄 시대 이름 → 시대 이동 메뉴
   const eraWrapRef = useRefTC(null);
@@ -96317,7 +96531,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
       </div>
 
       <div
-        className={`tl-viewport tl-viewport--quad ${focusedTrack ? 'has-focus' : ''} tl-viewport--ready ${settled ? 'tl-viewport--settled' : ''} ${accessMode === 'response' ? 'tl-viewport--response' : ''}`}
+        className={`tl-viewport tl-viewport--quad ${focusedTrack ? 'has-focus' : ''} tl-viewport--${phase} ${settled ? 'tl-viewport--settled' : ''} ${accessMode === 'response' ? 'tl-viewport--response' : ''}`}
         data-focus={focusedTrack || ''}
         role="region"
         aria-label="기록줄기. 좌우로 밀어 이동하고 노드 이름을 눌러 열람합니다."
@@ -96704,6 +96918,42 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
 
       {mapModal && <IbaGlobeDialog track={mapModal.track} startYear={mapModal.year} startRecord={mapModal.reference} label={trackMeta[mapModal.track].ko}
         onClose={closeTrackMap} onOpenRecord={onOpenMapRecord}/>}
+
+      {/* Intro overlay — idle: button to load; loading: progress; branching: gone */}
+      {(phase === 'idle' || phase === 'loading') && (
+        <div className={`tl-intro tl-intro--${phase}`} aria-live="polite">
+          {phase === 'idle' && (
+            <button className="tl-intro__btn" onClick={loadTrunk}>
+              <span className="tl-intro__btn-k">▸ LOAD RECORD ARCHIVE</span>
+              <span className="tl-intro__btn-l">기록줄기 불러오기</span>
+              <span className="tl-intro__btn-hint">[ENTER] · 4 RECORD TRUNKS · {TIMELINE_DATA.events.filter(ev => !ev.hidden).length} NODES</span>
+            </button>
+          )}
+          {phase === 'loading' && (
+            <div className="tl-intro__status">
+              <div className="tl-intro__status-icon">◆</div>
+              <div className="tl-intro__status-k">▶ INITIALIZING RECORD ARCHIVE</div>
+              <div className="tl-intro__status-l">선사부터 현대까지 기록줄기를 불러옵니다…</div>
+              <div className="tl-intro__bar"><div className="tl-intro__bar-fill"/></div>
+              <div className="tl-intro__logs">
+                <span>[T+0.0] handshake established</span>
+                <span>[T+0.6] origin diamond synced · SAC-TL</span>
+                <span>[T+1.2] preparing 4 branches · 한국 · 동아시아 · 유럽·미주 · 서아시아·인도</span>
+                <span>[T+2.0] indexing {TIMELINE_DATA.events.filter(ev => !ev.hidden).length} records…</span>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Branching status (after overlay closes) */}
+      {phase === 'branching' && (
+        <div className="tl-branching-status" aria-live="polite">
+          <span>▶ CONNECTING RECORD TRUNKS</span>
+          <span className="tl-branching-status__dot"/>
+          <span>4개 기록줄기 동기화 중…</span>
+        </div>
+      )}
     </section>
   );
 }
@@ -97825,7 +98075,7 @@ function Terminal({ study, live, onReboot }) {
           selectedId={selectedId} onSelect={setSelectedId}
           focusedTrack={focusedTrack} onFocusTrack={onFocusTrack}
           onOpenMapRecord={openMapRecord}
-          accessMode={accessMode}
+          accessMode={accessMode} study={study}
         />
         <MemoryDetail event={selected} accessMode={accessMode} onSync={openSync} onJumpTo={jumpToNode} onClose={() => { if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('close'); setSelectedId(null); }}/>
       </div>
