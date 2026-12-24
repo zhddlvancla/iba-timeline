@@ -1,5 +1,5 @@
 /* IBA 접속 점검 화면 — 맹세 다음에 나온다(2026-12-23 사용자 지시, 2026-12-24 순서·연출 변경).
- * 1. 대기: 접힌 입자 구체(므네모시네)가 누르기를 기다린다. 클릭·Enter·Space를 하면 파동이 구체 전체를 지나간 뒤 입자가 퍼지고 점검이 시작된다.
+ * 1. 대기: 접힌 입자 구체(므네모시네)가 누르기를 기다린다. 누른 자리에서 물결이 일어(Enter·Space는 정면) 구체 전체를 지나간 뒤 입자가 퍼지고 점검이 시작된다.
  * 2. 점검: 펼쳐진 입자가 항목을 하나씩 확인하고 CONNECT를 기다린다. 도중의 클릭·Enter·Space는 끝으로 건너뛴다.
  * 3. CONNECT(Enter·Space·C): 입자가 화면 가득 퍼지고 → 그 뒤에서 기록줄기를 띄운 다음(onConnect) →
  *    실제 화면의 글자·테두리·줄기를 읽어 입자가 그 자리로 모이며 화면을 이루고 → 진짜 화면으로 바뀐다(onDone).
@@ -20,6 +20,7 @@ precision highp float;
 uniform float N,uPh,uOpen,uRad,uCloud,uGold,uGrain,uRip,uGlow,uPx,uClk;
 uniform vec2 uC,uS;           // 중심(px), 화면(px)
 uniform float uU;             // 화면 높이 단위(px)
+uniform vec3 uHit;            // 누른 자리(구면 방향) — 물결이 시작되는 곳
 uniform float uBurst,uGather,uDot; uniform int uTn; uniform highp sampler2D uT; uniform sampler2D uTc;   // CONNECT 연출: 퍼짐·모임·목표점
 out vec3 vC;
 float h(uint x){x+=uint(gl_VertexID)*8u;x=x*747796405u+2891336453u;x=((x>>((x>>28u)+4u))^x)*277803737u;x=(x>>22u)^x;return float(x)/4294967295.;}
@@ -49,9 +50,9 @@ void main(){
   vec3 rest=n*(1.04+.125*lump(n,uPh*.8));
   vec3 sn=normalize(cross(na*(1.04+.125*lump(na,uPh*.8))-rest,nb*(1.04+.125*lump(nb,uPh*.8))-rest));
   sn*=sign(dot(sn,n));                       // 변형된 표면의 실제 법선
-  float d=length(n-normalize(vec3(-.25,-.9,.5)));
-  float w=exp(-pow((d-uRip*2.6)*3.2,2.))*step(uRip,1.4)*(1.-uRip*.6);
-  rest+=n*w*.05*sin(d*42.-uRip*30.);
+  float d=length(n-uHit),fr=d-uRip*2.6;     // fr: 물결 앞머리까지의 거리. 앞은 짧게, 지나간 뒤는 길게 남아 동심원이 여러 겹 보인다
+  float w=exp(-pow(fr*(fr>0.?3.4:2.2),2.))*step(uRip,1.4)*(1.-uRip*.6),wv=sin(d*38.-uRip*62.);
+  rest+=n*w*.055*wv;
   rest*=.19;
   // 열린 상태
   vec3 o=fold(n*1.02,uPh);
@@ -77,10 +78,10 @@ void main(){
   vec2 gc=vec2(sin(uClk*1.7)*.12-.18,-.28);
   float gw=exp(-dot(u-gc,u-gc)*9.)*uGlow;
   col=mix(col,vec3(.56,1.,.72),gw*.8);
-  col=mix(col,vec3(.56,1.,.72),clamp(w*.9,0.,1.)*(1.-e));
+  col=mix(col,vec3(.56,1.,.72),clamp(w*(.6+.4*wv),0.,1.)*(1.-e));
   float b=mix(.34+.34*max(n.z,0.)*smoothstep(-.7,.5,dot(u,vec2(-.6,.6))+.4*n.z),.50,e);
   b*=mix(smoothstep(-.1,.25,sn.z)*(.42+.6*max(sn.z,0.)),1.,e);   // 뒷면은 어둡게 → 속이 찬 덩어리로 보인다
-  b*=1.+gw*1.3+w*1.6*(1.-e);
+  b*=1.+gw*1.3+w*(1.3+1.2*wv)*(1.-e);
   b*=mix(1.,(.62+.75*exp(-dot(u,u)*2.5))*min(1.,pow(k/max(m,1e-4),3.2)*1.1),uCloud*e);
   float big=step(1.-.22*uGrain,r2);             // 말하는 동안 알갱이가 굵고 성기게 보인다
   b*=mix(1.,mix(.55,1.7,big),uGrain*e);
@@ -210,7 +211,7 @@ function sampleSite(site, W, H, scale, max) {
 
 function mount(host, opt) {
   const N = opt.rows.length, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, slow = calm ? .35 : 1;
-  const sfx = k => window.DENDRO_AUDIO && window.DENDRO_AUDIO.sfx(k);
+  const sfx = (k, v) => window.DENDRO_AUDIO && window.DENDRO_AUDIO.sfx(k, v);
 
   /* ── 화면 ── */
   const root = document.createElement('div');
@@ -250,6 +251,7 @@ function mount(host, opt) {
   /* ── 상태 ── */
   const P = { open: 0, rad: .3, cloud: 0, hud: 0, gold: 0, grain: 0, speed: .3, glow: 0 };
   let started = false, run = -1, phase = 3.1, clock = 0, ripple = 9, dead = false;
+  let hit = [0, 0, 1];   // 물결이 시작되는 곳. 기본은 정면
   let leaving = false, leave = 0, entered = 0, gather = 0, veil = 1, done = false, limitTimer = 0, fadeTimer = 0;   // CONNECT 뒤
   const said = lines.reduce((a, l) => a + l.t.length, 0) * .045 + 1.2;   // 안내 문장이 찍히는 동안 알갱이가 거칠어진다
   function targets() {
@@ -300,7 +302,22 @@ function mount(host, opt) {
   }
 
   /* ── 동작 ── */
-  function start() { started = true; run = 0; ripple = 0; root.classList.remove('is-waiting'); sfx('open'); }
+  function start() { started = true; run = 0; ripple = 0; root.classList.remove('is-waiting'); sfx('orbTouch'); }
+  /* 화면의 누른 점 → 대기 구체 표면의 방향. 셰이더(VS)의 lump·원근 식과 같아야 한다. 구체 밖이면 가장 가까운 가장자리 */
+  function lump(x, y, z, t) {
+    const S = Math.sin, a = x + .25 * S(2 * y + t * .7), b = y + .25 * S(2 * z + t * .7), c = z + .25 * S(2 * x + t * .7);
+    const v = S(4.1 * a + t) * S(3.8 * b + 1.3 - t * .6) + S(3.9 * b + 2 + t * .5) * S(4.1 * c + t * .8) + S(3.7 * c + .7) * S(4 * a + 4 - t * .7);
+    return Math.sqrt(v * v + .22) - .72;
+  }
+  function hitAt(e) {
+    const b = root.getBoundingClientRect(), k = W / Math.max(1, b.width);
+    const sx = ((e.clientX - b.left) * k - CX) / U, sy = (CY - (e.clientY - b.top) * k) / U;
+    for (let z = .3; z > -.12; z -= .002) {   // 앞에서 뒤로 가며 처음 닿는 표면
+      const q = 1 - z * .55, x = sx * q, y = sy * q, m = Math.hypot(x, y, z) || 1e-6;
+      if (m <= .19 * (1.04 + .125 * lump(x / m, y / m, z / m, phase * .8))) return [x / m, y / m, z / m];
+    }
+    const m = Math.hypot(sx, sy) || 1; return [sx / m, sy / m, 0];
+  }
   function skip() { if (run > T.open && run < T.clear) run = T.clear; }
   function connect() {
     if (leaving || run < T.clear) return;
@@ -317,7 +334,7 @@ function mount(host, opt) {
     if (!started) { if (go) start(); } else if (run >= T.clear) connect(); else if (go) skip();
   }
   addEventListener('keydown', onKey);
-  root.addEventListener('click', e => { if (!started) start(); else if (el.connect.contains(e.target)) connect(); else skip(); });
+  root.addEventListener('click', e => { if (!started) { hit = hitAt(e); start(); } else if (el.connect.contains(e.target)) connect(); else skip(); });
 
   /* ── 글자 갱신: 값이 바뀔 때만 DOM을 만진다 ── */
   const cache = {};
@@ -325,25 +342,25 @@ function mount(host, opt) {
   const rowAt = i => T.rows + i * T.step;
   function paint() {
     const r = run, ready = r >= T.clear;
-    set('place', r > T.open, place);
-    set('panel', r > T.panel, v => { el.panel.hidden = !v; });
+    set('place', r > T.open, v => { place(); if (v) sfx('orbSpread'); });
+    set('panel', r > T.panel, v => { el.panel.hidden = !v; if (v && !ready) sfx('checkOn'); });
     let vis = 0;
     rows.forEach((li, i) => {
       const a = r - rowAt(i); if (a > 0) vis++;
       set('r' + i, a <= 0 ? 0 : a < T.step ? 1 : a < T.step * 2 ? 2 : 3, s => {
         li.hidden = !s; li.className = ['', '', 'hit', 'ok'][s];
-        if (s === 2) sfx('key');
+        if (s === 2 && !ready) sfx('checkRow', i / Math.max(1, N - 1));
       });
     });
     set('count', vis ? `${Math.min(N, vis)} / ${N}` : '접속 점검', v => { el.count.textContent = v; });
     set('clear', ready, v => {
       el.clear.hidden = !v; el.skip.style.visibility = v ? 'hidden' : '';
-      if (v) { sfx('chime'); el.connect.focus({ preventScroll: true }); }
+      if (v) { sfx('checkClear'); el.connect.focus({ preventScroll: true }); }
     });
     let n = Math.max(0, Math.floor((r - T.clear - .3) / .045));
     lines.forEach((l, i) => {
       const k = Math.min(l.t.length, n); n = Math.max(0, n - l.t.length - 6);
-      set('s' + i, k, v => { l.p.textContent = l.t.slice(0, v); });
+      set('s' + i, k, v => { l.p.textContent = l.t.slice(0, v); if (v % 3 === 1 && !leaving) sfx('sayTick'); });
     });
     set('to', leaving ? 2 : ready ? 1 : 0, v => { if (v === 1) el.to.textContent = '베스티기움(VESTIGIUM) 접속 준비 완료'; });
     set('hud', P.hud.toFixed(2), v => { el.hud.style.opacity = v; });
@@ -369,7 +386,7 @@ function mount(host, opt) {
   function initGL() {
     hdr = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
     prog = program(VS, FS); quad = program(VQ, FQ);
-    UL = locs(prog, 'N uPh uOpen uRad uCloud uGold uGrain uRip uGlow uPx uClk uC uS uU uBurst uGather uDot uTn uT uTc');
+    UL = locs(prog, 'N uPh uOpen uRad uCloud uGold uGrain uRip uGlow uPx uClk uC uS uU uHit uBurst uGather uDot uTn uT uTc');
     QL = locs(quad, 'T uC uS uU uHalo uBg uPart uSharp');
     gl.bindVertexArray(gl.createVertexArray());
     tex = fbo = null;
@@ -424,7 +441,7 @@ function mount(host, opt) {
     f('uU', px); f('uPx', Math.max(1.5, px / 620));
     f('uBurst', leaving ? Math.min(1, leave / X.burst) : 0); f('uGather', gather); f('uDot', Math.max(1, dpr) * 1.25);
     gl.uniform1i(UL.uTn, Math.max(0, TN)); gl.uniform1i(UL.uT, 1); gl.uniform1i(UL.uTc, 2);
-    gl.uniform2f(UL.uC, CX * dpr, (H - CY) * dpr); gl.uniform2f(UL.uS, cv.width, cv.height);
+    gl.uniform3fv(UL.uHit, hit); gl.uniform2f(UL.uC, CX * dpr, (H - CY) * dpr); gl.uniform2f(UL.uS, cv.width, cv.height);
     gl.drawArrays(gl.POINTS, 0, count);
     gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);

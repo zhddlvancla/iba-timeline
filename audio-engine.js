@@ -120,6 +120,37 @@ var SFX={
     RB(t,1.8,0.12,180,0.25);
     N(t+0.1,1.7,0.035,180,1400,M,0.6);
   },
+  /* 접속 점검 화면(iba-system-check.js) — 묵직한 저음은 DG로, 작은 스피커에서도 들리도록 100~250Hz 몸통을 함께 낸다 */
+  /* 구체를 누른 순간(약 1.3초) — 두꺼운 것을 누른 쿵 소리, 물결처럼 낮게 되울리는 여운 */
+  orbTouch: function(t){
+    SW(120,42,t,0.95,0.40,DG,360,0.006); SW(210,96,t,0.42,0.20,DG,520,0.005); N(t,0.07,0.10,300,130,M,1.0);
+    SW(150,88,t,0.8,0.09,V,420,0.01);
+    for(var i=1;i<4;i++) SW(148-i*14,104-i*10,t+i*0.2,0.42,0.10/i,DG,380,0.09);
+    RB(t,1.2,0.10,170,0.12);
+  },
+  /* 입자가 퍼질 때(약 1.9초) — 밀려나는 저음, 위로 번지는 바람, 흩어지는 알갱이 */
+  orbSpread: function(t){
+    SW(70,150,t,1.1,0.20,DG,420,0.35); RB(t,1.7,0.13,240,0.3);
+    N(t,1.5,0.13,240,2400,M,0.7); N(t+0.1,1.7,0.06,500,3400,V,0.8);
+    for(var i=0;i<22;i++){ var p=Math.pow(Math.random(),0.7)*1.3; N(t+0.08+p,0.03,0.07*(1.3-p*0.6),1500+Math.random()*2600,null,M,4); }
+  },
+  /* 점검판이 켜질 때 — 계전기가 붙고 화면이 깨어나는 소리 */
+  checkOn: function(t){
+    SW(130,70,t,0.30,0.22,DG,420,0.005); N(t,0.03,0.10,1300,700,M,1.4); N(t+0.09,0.025,0.06,1900,null,M,2);
+    SW(165,220,t+0.08,0.5,0.045,M,700,0.12,'triangle');
+  },
+  /* 점검 항목 하나 — 계전기 딸깍임과 짧은 확인음. p(0~1): 뒤 항목일수록 조금씩 높아진다 */
+  checkRow: function(t,p){
+    N(t,0.022,0.085,1500,900,M,1.6); SW(170,110,t,0.10,0.11,DG,480,0.004);
+    T(392*Math.pow(2,(p||0)*7/12),t+0.015,0.13,'triangle',0.06,M,1800);
+  },
+  /* 점검 완료(약 2초) — 잠금장치가 풀리는 쿵 소리와 낮은 화음. 관내 방송 차임과 겹치지 않게 따로 둔다 */
+  checkClear: function(t){
+    SW(105,50,t,0.7,0.32,DG,340,0.007); SW(190,120,t,0.25,0.14,DG,520,0.005); N(t,0.06,0.09,520,220,M,1.1); N(t+0.13,0.03,0.06,1200,null,M,2);
+    [146.8,220,293.7,440].forEach(function(f,i){ SW(f,f,t+0.12+i*0.05,1.9,[0.07,0.05,0.04,0.018][i],M,1500,0.08,'triangle'); SW(f,f,t+0.12+i*0.05,1.7,0.02,V,1500,0.08); });
+  },
+  /* 안내 문장이 찍히는 소리 — 아주 작게 */
+  sayTick: function(t){ N(t,0.018,0.17,1700+Math.random()*500,null,M,2.2); },
   click: function(t){ T(320,t,0.06,'square',0.075,M,1400); T(200,t,0.09,'triangle',0.055,M,900); },
   select: function(t){ T(660,t,0.06,'triangle',0.06,M,3000); T(988,t+0.05,0.10,'triangle',0.05,M,3400); },
   open: function(t){ N(t,0.26,0.055,600,2600,M); T(440,t,0.16,'triangle',0.04,M,2000); },
@@ -398,7 +429,13 @@ var SFX_LABEL={
   key: '타자기 타건 1회',
   carriageReturn: '캐리지 리턴',
   archiveLoad: '기록줄기 불러오기',
-  archiveSpread: '기록줄기 펼침'
+  archiveSpread: '기록줄기 펼침',
+  orbTouch: '므네모시네 누름',
+  orbSpread: '므네모시네 입자 퍼짐',
+  checkOn: '점검판 켜짐',
+  checkRow: '점검 항목 확인',
+  checkClear: '점검 완료',
+  sayTick: '안내 문장 찍힘'
 };
 
 /* ── 공개 인터페이스 ─────────────────────────────────── */
@@ -411,12 +448,12 @@ function ready(){
 
 var API={
   /* 효과음 1회 재생. 키 목록은 DENDRO_AUDIO.list() 참조 */
-  sfx:function(key){
+  sfx:function(key,arg){
     if(!ready()) return false;
     if(TYPE_KEYS[key]&&!typeOn) return false;
     var f=SFX[key];
     if(!f){ if(global.console) console.warn('[DENDRO_AUDIO] 알 수 없는 효과음: '+key); return false; }
-    f(AC.currentTime); return true;
+    f(AC.currentTime,arg); return true;
   },
   list:function(){ return Object.keys(SFX); },
   label:function(key){ return SFX_LABEL[key]||key; },
