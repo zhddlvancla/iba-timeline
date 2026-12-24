@@ -2810,8 +2810,6 @@ html.lecture .sync-pane--notes b.cloze.is-open{animation:cloze-open .25s steps(4
 .sc-id b{font-family:var(--font-mono);font-weight:700;font-size:max(18px,calc(var(--u)*2.4));letter-spacing:.3em;margin-right:-.3em;color:var(--amber-2);text-shadow:0 0 12px var(--amber-glow)}
 .sc-id span{font-size:max(13px,calc(var(--u)*1.55));color:var(--amber-dim)}
 .sc-id .sc-to{font-size:max(15px,calc(var(--u)*1.9));color:var(--amber)}
-.sc-start{margin-top:max(8px,calc(var(--u)*1.2));padding:max(9px,var(--u)) max(20px,calc(var(--u)*2.4));cursor:pointer;pointer-events:auto;border:1px solid var(--amber);background:rgba(47,174,94,.10);color:var(--amber-2);font:inherit;font-size:max(14px,calc(var(--u)*1.7));animation:sc-call 2.4s ease-in-out infinite}
-.sc-start:hover,.sc-start:focus-visible{background:rgba(47,174,94,.24);outline:none}
 .syscheck.is-waiting{cursor:pointer}
 @keyframes sc-call{50%{box-shadow:0 0 18px var(--amber-glow)}}
 .sc-panel{position:absolute;top:50%;right:max(24px,calc(var(--u)*3));transform:translateY(-50%);width:max(290px,calc(var(--u)*33));height:max(470px,calc(var(--u)*56));animation:sc-in .25s both}
@@ -3780,7 +3778,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
    목록에 없는 상황에는 문장을 새로 만들지 않는다(없는 id는 V-ER-001). [n] 슬롯은 화면에 숫자를 넣는다.
    VESTIGIA.say(id, { n })  — 관내 방송 띠(하단 바·기록 열람 창·관리국 문서 창·대문)에 한 줄 표시
    VESTIGIA.chain([id…])    — 차례로 표시 (접속 완료처럼 이어지는 문형)
-   VESTIGIA.broadcast(true) — V-BC 50개를 한 회차마다 한 번씩 무작위 방송 (간격 90~180초)
+   VESTIGIA.broadcast(true) — V-BC 50개를 한 회차마다 한 번씩 무작위 방송 (간격 90~180초). 둘째 값은 첫 방송까지의 ms
    'vestigia' 이벤트(detail = 현재 줄)로 알린다. 음성 파일은 V-BC 관내 방송에만 사용한다. */
 (function () {
   var LINES = {
@@ -4086,7 +4084,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
     return bcDeck.pop() || null;
   }
   function lectureOn() { return document.documentElement.classList.contains('lecture'); }
-  function bcNext() {
+  function bcNext(first) {
     if (!bcOn || lectureOn()) return;   // 강의 모드 — 관내 방송 순환 정지 (DENDRO P1-1)
     bcTimer = setTimeout(function () {
       bcTimer = null;
@@ -4095,12 +4093,12 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
       if (!pick) return;
       say(pick); bcLast = pick;
       bcNext();
-    }, (90 + Math.random() * 90) * 1000);
+    }, first || (90 + Math.random() * 90) * 1000);
   }
-  function broadcast(on) {
+  function broadcast(on, first) {   // first = 첫 방송까지의 시간(ms). 없으면 순환 간격을 따른다
     bcOn = !!on;
     clearTimeout(bcTimer); bcTimer = null;
-    if (on) bcNext();
+    if (on) bcNext(first);
     else {
       clearTimeout(bcVoiceTimer);
       bcCur = null;
@@ -4152,7 +4150,7 @@ html.zoom .d2doc{width:min(1180px, calc(95vw / var(--lz)));height:min(880px, cal
 <script src="mnemosyne-chat.js?v=20261209j"></script>
 <script src="mnemosyne-particles.js?v=20261224c"></script>
 <!-- 접속 점검 화면 — 승인 번호 입력 뒤 -->
-<script src="iba-system-check.js?v=20261224d"></script>
+<script src="iba-system-check.js?v=20261224e"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -93661,7 +93659,7 @@ function D2Doc({ onClose, initialTab }) {
   );
 }
 
-function TopBar({ accessMode = 'researcher', onAccessMode, study = false, onReboot } = {}) {
+function TopBar({ accessMode = 'researcher', onAccessMode, study = false, live = true, onReboot } = {}) {
   const [time, setTime] = useState(new Date());
   // 기관 안내 — 인장을 누르면 뜨는 플로팅 창
   const [about, setAbout] = useState(false);
@@ -93676,7 +93674,7 @@ function TopBar({ accessMode = 'researcher', onAccessMode, study = false, onRebo
   window.useEscLayer(about, closeAbout);
   useEffect(() => { const id = setInterval(() => setTime(new Date()), 1000); return () => clearInterval(id); }, []);
 
-  /* ── 지속 채널 상태 — 배경음악·앰비언트 모두 기록줄기 화면이 뜰 때 함께 자동 재생.
+  /* ── 지속 채널 상태 — 배경음악은 맹세에서 「베스티기움 접속」을 누를 때(App.startMusic), 앰비언트는 기록줄기 화면에 들어섰을 때(live) 자동 재생.
         사용자가 끈 채널(musOn/ambOn=false 저장)은 그 세션에서 다시 자동 재생하지 않는다.
         설정은 sessionStorage에 저장해 화면 전환(REBOOT 등)에도 유지된다. ── */
   const load = (k, d) => {
@@ -93735,7 +93733,7 @@ function TopBar({ accessMode = 'researcher', onAccessMode, study = false, onRebo
       const { ambient, music } = audioPrefs.current;
       if (A.typing) A.typing(ambient);
       setMusOn(music ? !!(A.state().music || A.music(true)) : false);
-      setAmbOn(ambient ? !!(A.state().ambient || A.ambient(true)) : false);
+      setAmbOn(ambient ? !!(A.state().ambient || (live && A.ambient(true))) : false);
     };
     const onLecture = ({ detail: { on } }) => {
       setLecture(on);
@@ -93748,7 +93746,7 @@ function TopBar({ accessMode = 'researcher', onAccessMode, study = false, onRebo
     if (!window.IBA_LECTURE.on()) resumeChannels();
     window.addEventListener('iba:lecture', onLecture);
     return () => window.removeEventListener('iba:lecture', onLecture);
-  }, []);
+  }, [live]);
 
   /* 재생 중인 채널이 있을 때만 패널 밖 클릭으로 닫는다 */
   useEffect(() => {
@@ -97701,7 +97699,7 @@ function SystemCheck({ onConnect, onDone }) {
 // ====================================================================
 // TIMELINE TERMINAL — the existing IBA app
 // ====================================================================
-function Terminal({ study, onReboot }) {
+function Terminal({ study, live, onReboot }) {
   const [tracks, setTracks] = useStateApp({ korea: true, eastasia: true, west: true, westasia: true });
   const [query, setQuery] = useStateApp('');
   const [selectedId, setSelectedId] = useStateApp(null);
@@ -97737,7 +97735,6 @@ function Terminal({ study, onReboot }) {
   useEffectApp(() => {
     const V = window.VESTIGIA;
     V.chain(['V-SYS-009', 'V-SYS-010']);
-    if (!study) V.broadcast(true);
     let idle = null;
     const arm = () => { clearTimeout(idle); idle = setTimeout(() => V.say('V-SYS-015'), 180000); };
     const evs = ['pointerdown', 'keydown', 'wheel'];
@@ -97745,6 +97742,8 @@ function Terminal({ study, onReboot }) {
     arm();
     return () => { V.broadcast(false); clearTimeout(idle); evs.forEach(ev => window.removeEventListener(ev, arm)); };
   }, [study]);
+  /* 관내 방송 — 접속 연출이 끝나 기록줄기에 들어선 뒤(live) 첫 방송을 곧 내보내고, 그 뒤로 순환한다 */
+  useEffectApp(() => { if (!study && live) window.VESTIGIA.broadcast(true, 5000); }, [study, live]);
 
   useEffectApp(() => {
     const onKey = (e) => {
@@ -97813,7 +97812,7 @@ function Terminal({ study, onReboot }) {
           {sweep.bands.map(([top, h, d], i) => <i key={i} style={{top: top + '%', height: h + '%', animationDelay: d + 's'}}/>)}
         </div>
       )}
-      <TopBar accessMode={accessMode} onAccessMode={changeAccessMode} study={study} onReboot={onReboot}/>
+      <TopBar accessMode={accessMode} onAccessMode={changeAccessMode} study={study} live={live} onReboot={onReboot}/>
       <SubNav
         tracks={tracks} setTracks={setTracks}
         query={query} setQuery={setQuery}
@@ -97968,6 +97967,15 @@ function App() {
     if (window.DENDRO_AUDIO) window.DENDRO_AUDIO.sfx('connect');
   }, []);
 
+  /* 배경음악 — 맹세에서 「베스티기움 접속」을 누르는 순간 시작한다. 사용자가 꺼 둔 채널은 켜지 않고, 저장된 음량을 먼저 맞춘다 */
+  const startMusic = () => {
+    const A = window.DENDRO_AUDIO; if (!A) return;
+    const saved = (k) => { try { return JSON.parse(sessionStorage.getItem('iba.aud.' + k)); } catch (e) { return null; } };
+    if (saved('musOn') === false) return;
+    ['master', 'music'].forEach(ch => { const v = saved(ch); if (v !== null) A.volume(ch, v); });
+    A.music(true);
+  };
+
   const enterStudy = () => {
     window.setGuestAgent(false);
     window.VESTIGIA.clear();
@@ -97991,12 +97999,12 @@ function App() {
 
   if (view === 'notice')   return <Notice onStudy={enterStudy} onRead={() => setView('portal')}/>;
   if (view === 'portal')   return <Portal   rebooted={rebootRef.current} onBypass={() => { rebootRef.current = false; setView('briefing'); }}/>;
-  if (view === 'briefing') return <Briefing onEnter={() => { bootAudio(); setView('check'); }}/>;
+  if (view === 'briefing') return <Briefing onEnter={() => { bootAudio(); startMusic(); setView('check'); }}/>;
   /* 접속 점검(check) → CONNECT(enter: 점검 화면의 입자 뒤에 기록줄기를 띄운다) → 기록줄기(terminal).
      입자가 끊기지 않게 두 화면을 key로 고정한 한 나무에서 그린다 */
   return (
     <>
-      {view !== 'check' && <Terminal key="terminal" study={study} onReboot={reboot}/>}
+      {view !== 'check' && <Terminal key="terminal" study={study} live={view !== 'enter'} onReboot={reboot}/>}
       {(view === 'check' || view === 'enter') &&
         <SystemCheck key="check" onConnect={() => { window.VESTIGIA.clear(); setView('enter'); }} onDone={() => setView('terminal')}/>}
     </>

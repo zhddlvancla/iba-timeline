@@ -1,5 +1,5 @@
 /* IBA 접속 점검 화면 — 맹세 다음에 나온다(2026-12-23 사용자 지시, 2026-12-24 순서·연출 변경).
- * 1. 대기: 접힌 입자 구체(므네모시네)가 누르기를 기다린다. 클릭·Enter·Space를 해야 입자가 퍼지고 점검이 시작된다.
+ * 1. 대기: 접힌 입자 구체(므네모시네)가 누르기를 기다린다. 클릭·Enter·Space를 하면 파동이 구체 전체를 지나간 뒤 입자가 퍼지고 점검이 시작된다.
  * 2. 점검: 펼쳐진 입자가 항목을 하나씩 확인하고 CONNECT를 기다린다. 도중의 클릭·Enter·Space는 끝으로 건너뛴다.
  * 3. CONNECT(Enter·Space·C): 입자가 화면 가득 퍼지고 → 그 뒤에서 기록줄기를 띄운 다음(onConnect) →
  *    실제 화면의 글자·테두리·줄기를 읽어 입자가 그 자리로 모이며 화면을 이루고 → 진짜 화면으로 바뀐다(onDone).
@@ -10,7 +10,7 @@
 window.IBA_SYSCHECK = { mount };
 
 /* 시각(초). 0 = 구체를 누른 순간 */
-const T = { open: .12, panel: .7, rows: 1.3, step: .19, hud: 3.9, clear: 4.5 };
+const T = { open: 1, panel: 1.6, rows: 2.2, step: .19, hud: 4.8, clear: 5.4 };   // open: 누른 파동이 구체를 다 지나간(약 1초) 뒤에 펼친다. 줄이면 파동이 중간에 끊긴다
 /* CONNECT 뒤의 시각(초): 퍼짐 → enter에 기록줄기를 띄움(1초쯤 멈추므로 다 퍼진 뒤에) → 등장 애니메이션이 끝난 뒤(settle) 화면을 읽음 → 모임 → 걷힘 */
 const X = { burst: 1.1, enter: 1.15, settle: .6, gather: 1.7, veil: .7, limit: 9000 };
 const TAU = { open: .42, rad: .2, cloud: .24, hud: .3, gold: 1.2, grain: .5, speed: .3, glow: .35 };
@@ -225,7 +225,6 @@ function mount(host, opt) {
     <div class="sc-id">
       <b>MNEMOSYNE</b><span>므네모시네 · VESTIGIUM 색인 및 대조 체계</span>
       <span class="sc-to" data-e="to">국제기록보존기구 관리국 베스티기움(VESTIGIUM)에 접속합니다</span>
-      <button type="button" class="sc-start" data-e="start">므네모시네를 눌러 접속 시작</button>
     </div>
     <section class="sc-panel" data-e="panel" hidden aria-label="접속 점검">
       <h1>SYSTEM CHECK</h1>
@@ -301,8 +300,8 @@ function mount(host, opt) {
   }
 
   /* ── 동작 ── */
-  function start() { started = true; run = 0; ripple = 0; root.classList.remove('is-waiting'); el.start.remove(); place(); sfx('open'); }
-  function skip() { if (run < T.clear) run = T.clear; }
+  function start() { started = true; run = 0; ripple = 0; root.classList.remove('is-waiting'); sfx('open'); }
+  function skip() { if (run > T.open && run < T.clear) run = T.clear; }
   function connect() {
     if (leaving || run < T.clear) return;
     leaving = true; root.classList.add('is-leaving'); removeEventListener('keydown', onKey);
@@ -326,6 +325,7 @@ function mount(host, opt) {
   const rowAt = i => T.rows + i * T.step;
   function paint() {
     const r = run, ready = r >= T.clear;
+    set('place', r > T.open, place);
     set('panel', r > T.panel, v => { el.panel.hidden = !v; });
     let vis = 0;
     rows.forEach((li, i) => {
@@ -389,7 +389,7 @@ function mount(host, opt) {
   /* 이름표 자리 — 구체가 접혀 있을 때와 펼쳐졌을 때 */
   function place() {
     root.style.setProperty('--cx', CX + 'px');
-    root.style.setProperty('--ny', CY + U * (started ? .4 : .25) + 'px');
+    root.style.setProperty('--ny', CY + U * (run > T.open ? .4 : .25) + 'px');
   }
   function resize() {
     W = host.clientWidth || innerWidth; H = host.clientHeight || innerHeight;
