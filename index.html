@@ -96926,7 +96926,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
             <button className="tl-intro__btn" onClick={loadTrunk}>
               <span className="tl-intro__btn-k">▸ LOAD RECORD ARCHIVE</span>
               <span className="tl-intro__btn-l">기록줄기 불러오기</span>
-              <span className="tl-intro__btn-hint">[ENTER] · 4 RECORD TRUNKS · {TIMELINE_DATA.events.filter(ev => !ev.hidden).length} NODES</span>
+              <span className="tl-intro__btn-hint">[ENTER] · 4 RECORD STREAMS · {TIMELINE_DATA.events.filter(ev => !ev.hidden).length} NODES</span>
             </button>
           )}
           {phase === 'loading' && (
@@ -96937,7 +96937,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
               <div className="tl-intro__bar"><div className="tl-intro__bar-fill"/></div>
               <div className="tl-intro__logs">
                 <span>[T+0.0] handshake established</span>
-                <span>[T+0.6] origin diamond synced · SAC-TL</span>
+                <span>[T+0.6] origin diamond synced</span>
                 <span>[T+1.2] preparing 4 branches · 한국 · 동아시아 · 유럽·미주 · 서아시아·인도</span>
                 <span>[T+2.0] indexing {TIMELINE_DATA.events.filter(ev => !ev.hidden).length} records…</span>
               </div>
@@ -96949,7 +96949,7 @@ function TimelineCanvas({ tracks, query, selectedId, onSelect, focusedTrack, onF
       {/* Branching status (after overlay closes) */}
       {phase === 'branching' && (
         <div className="tl-branching-status" aria-live="polite">
-          <span>▶ CONNECTING RECORD TRUNKS</span>
+          <span>▶ CONNECTING RECORD STREAMS</span>
           <span className="tl-branching-status__dot"/>
           <span>4개 기록줄기 동기화 중…</span>
         </div>
