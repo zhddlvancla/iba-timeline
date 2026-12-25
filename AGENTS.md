@@ -30,7 +30,7 @@ Claude Code는 저장소 루트의 `CLAUDE.md`를 통해 이 안내서를 읽는
 | `iba-system-check.js` | 맹세 뒤의 접속 점검 화면(WebGL2 입자와 점검 목록)과 CONNECT 뒤 입자가 기록줄기 화면을 이루는 연출. 항목 값은 `index.html`의 `systemCheckRows()`가 실제 자료에서 센다 |
 | `semantic-search.js`, `semantic-worker.js`, `search-index.js` | 대조 창의 「뜻이 가까운 기록 대조」 의미 검색(e5-small) |
 | `assets/w1/<시대>/…` | 역사 노드 이미지(webp). 시대 폴더는 고대·중세·근세·근현대 |
-| `웹사이트 반영 소스/이미지/` | 총람 도판 전용. `management/` 관리국, `conditores/` 콘디토레스, `archive/` 서고 사진. 목록은 `웹사이트 반영 소스/이미지/README.md`. 폴더 바로 아래의 인장·대표 이미지는 공개하지 않는다 |
+| `웹사이트 반영 소스/이미지/` | 총람 도판 전용. `management/` 관리국, `lumina/` 루미나, `archive/` 서고 사진. 목록은 `웹사이트 반영 소스/이미지/README.md`. 폴더 바로 아래의 인장·대표 이미지는 공개하지 않는다 |
 | `웹사이트 반영 소스/관내 음성/` | 므네모시네 관내 방송 음성 `V-BC-001~050.mp3`, `manifest.json`, README |
 | `웹사이트 반영 소스/배경 음악/` | 배경음악을 합성하는 `audio-engine.js`의 보관용 사본(공개하지 않음). 사이트는 루트의 `audio-engine.js`를 쓰므로 수정은 루트 파일에 하고 사본을 맞춘다 |
 | `tools/` | 데이터·이미지 작업 도구(아래 5절) |
@@ -66,10 +66,10 @@ Claude Code는 저장소 루트의 `CLAUDE.md`를 통해 이 안내서를 읽는
 6. **글자 크기:** 최소 12px, 기록 본문 16px 이상.
 7. **화면 겹침 0:** 1280×800, 1440, 1500×960, 1920×1080에서 연구원 접속과 대응요원 접속 두 모드 모두 확인한다.
 8. **세계관 용어:**
-   - **CONDITORES는 적(역사를 왜곡하려는 세력)의 이름이다. 작전명으로 쓰지 않는다.**
+   - **LUMINA는 적(역사를 왜곡하려는 세력)의 이름이다. 작전명으로 쓰지 않는다.**
    - 「제3층」은 관리국 복원 규정의 허구 재구성 층(허구 표시 의무)이다. 왜곡과 다르다.
-   - 옛 용어 지역국, 지부 BR-n, DENDRO, TVA, AC, LUMINA, 개축, PL(팔림프세스트), 아그라폰은 화면에 쓰지 않는다. 총람상 관리국에는 지부가 없으므로 네 트랙은 「기록줄기」라 부른다(현재 용어: VESTIGIUM, MNEMOSYNE, CONDITORES, 증축, OD, 스퀴발론).
-   - CONDITORES는 관리국의 집과 제0열람실을 쓰지 않는다(총람 제10장 「저들은 어떻게 오는가」). 위험 노드 보고서에 「제0열람실」 경로나 「재접근」을 쓰지 않고, 서고 대조에서 감지된 위치만 적는다.
+   - 옛 용어 지역국, 지부 BR-n, DENDRO, TVA, AC, CONDITORES, 증축, OD, 스퀴발론은 화면에 쓰지 않는다. 총람상 관리국에는 지부가 없으므로 네 트랙은 「기록줄기」라 부른다(현재 용어: VESTIGIUM, MNEMOSYNE, LUMINA, 개축, PL(팔림프세스트), 아그라폰 — 2026-12-25 사용자 결정).
+   - LUMINA는 관리국의 집과 제0열람실을 쓰지 않는다(총람 제10장 「저들은 어떻게 오는가」). 위험 노드 보고서에 「제0열람실」 경로나 「재접근」을 쓰지 않고, 서고 대조에서 감지된 위치만 적는다.
    - 화면 문구에 학번·학교 같은 현실 메타 단어를 쓰지 않는다.
    - 자세한 내용은 `docs/handoff/timeline-dendro-canon.md`에 있다.
 9. **보안:**
@@ -113,7 +113,7 @@ python3 tools/audit_notes.py       # 정리본 원문 보존 감사
   - **메인 노드:** `kind:'turning'`, 기록 열람 있음.
   - **서브 노드:** `noSync:true`, 본문(`body`)만 있음.
   - **기간 노드:** `hidden:true`이고 `NODE_GROUPS`의 괄호 표시로만 보인다. 기록 열람이 있고 `syncRatio`가 필요하다.
-  - **위험 노드:** `risk:{by:'CONDITORES', kind, level, note}`. 대응요원 접속에서만 적색으로 보인다.
+  - **위험 노드:** `risk:{by:'LUMINA', kind, level, note}`. 대응요원 접속에서만 적색으로 보인다.
 - **기록(`TIMELINE_DB[id]`):**
   - `notes`(요약 = 사용자 정리본)
   - `overview{summary, terms, timeline}`(상세. summary는 '이름 — …'으로 시작)
