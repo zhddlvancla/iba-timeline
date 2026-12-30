@@ -140,3 +140,12 @@ Related: [timeline-node-terminology](timeline-node-terminology.md)
   3. 파르테논 전시(`exhibits/parthenon/`, `w-athens`)는 삭제했다.
   4. 판니니 「판테온 내부」는 로마 전시에서 떼어 `exhibits/pantheon/`으로 만들고 `w-rome-found`(로마)에 붙였다. `w-rome-emp`(로마 제정)에는 「고대 로마」 한 점만 남는다.
 - 루브르 소장 유화 두 점은 위키미디어 커먼즈의 PD-Art 촬영본을 썼다(작품 고르기만 Arts & Culture라는 원칙과 별개로, 사용자가 작품을 직접 지정했다).
+
+### 유적 3D 도판 — 2026-12-30
+
+- 사용자 지시로 세 유적의 3D 도판을 문명 노드의 「도판 열람」에 붙였다.
+  - `w-egypt-civ`(이집트 문명) → `exhibits/giza/`, `s-mesopotamia`(메소포타미아 문명) → `exhibits/ur/`, `s-indus`(인도 문명) → `exhibits/mohenjo/`
+- 세 폴더는 Mac의 작업 폴더(`pyramid`·`ziggurat`·`mohenjo`, 공개하지 않음)에서 `python3 work/blender/kit/site_put.py <날짜>`로 만든다. **`exhibits/` 안을 바로 고치면 다음에 덮인다.** 날짜는 새 파일을 받게 하는 `?v=` 값이다.
+- 글을 고칠 때는 작업 폴더와 `work/blender/out/before-1230c/`의 같은 파일을 함께 고친다. 장면을 다시 만들면 뒤의 파일에서 새로 쓴다.
+- 사실 점검에서 도판의 글과 교과서 기록이 다른 곳: 우르의 지구라트는 도판이 21세기 BCE(우르 제3왕조), 상세 탭의 교과서 문장이 2200 BCE경이다. 교과서 문장은 고치지 않는다.
+- 화면에 출처나 정확도 표시를 넣지 않는다.

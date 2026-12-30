@@ -9,7 +9,9 @@
 | rome | 조반니 파올로 판니니 「고대 로마」, 1757 | 메트로폴리탄 미술관 52.63.1 (object 437244) | 퍼블릭 도메인(Met Open Access) | https://artsandculture.google.com/asset/HAHG4CbK2dGWmA?childAssetId=RwE6nIGw5x-pDQ | images.metmuseum.org DT1418 |
 | pantheon | 조반니 파올로 판니니 「판테온 내부」, 1734년경 | 워싱턴 국립미술관 1939.1.24 | CC0 | https://artsandculture.google.com/asset/interior-of-the-pantheon-rome-giovanni-paolo-panini/1AHJFNF8OkfG9Q | NGA IIIF 0584680b-b08b-4186-ab2f-56bd80e4524d |
 | liberty | 외젠 들라크루아 「민중을 이끄는 자유의 여신」, 1830, 유화(2024년 복원 뒤) | 루브르 박물관 RF 129 | 퍼블릭 도메인(PD-Art) | — | 위키미디어 커먼즈 File:La Liberté guidant le peuple - Eugène Delacroix - Musée du Louvre Peintures RF 129 - après restauration 2024.jpg (3840px 썸네일을 2000px로 축소) |
-| giza | 기자의 대피라미드 3D 재현(그림 파일 없음) | — | 코드로 직접 그림. 외부 그림·사진·3D 모형을 쓰지 않음 | — | — |
+| giza | 기자의 대피라미드 3D 재현(그림 파일 없음) | — | 코드와 Blender로 직접 만듦. 돌과 땅의 결은 Poly Haven의 스캔 자료(CC0)를 가공해 씀 | — | — |
+| ur | 우르의 지구라트 3D 재현(그림 파일 없음) | — | 코드와 Blender로 직접 만듦. 흙과 벽의 결은 Poly Haven의 스캔 자료(CC0)를 가공해 씀 | — | — |
+| mohenjo | 모헨조다로 유적 3D 재현(그림 파일 없음) | — | 코드와 Blender로 직접 만듦. 흙과 벽의 결은 Poly Haven의 스캔 자료(CC0)를 가공해 씀 | — | — |
 
 ## 설명 근거
 
@@ -28,3 +30,4 @@
 - 미노아 「소 뛰어넘기」 벽화 조각(대영박물관): © Trustees of the British Museum.
 - 제롬 「죽은 카이사르」(NGA, CC0): 인물 하나뿐인 습작이라 장면 구성이 되지 않는다.
 - 다비드 「호라티우스 형제의 맹세」(톨레도 판), 콜 「제국의 행로」: 기관의 공개 표시를 확인하지 못했다.
+- Poly Haven(CC0): Clay Plaster, Excavated Soil Wall, Rock Boulder Dry, Sandy Gravel 02, Worn Rock Natural 01. `giza`·`ur`·`mohenjo`의 `tex.js`에 가공해 담았다.
