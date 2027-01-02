@@ -63,9 +63,9 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i)
 float fb(vec2 p){return ns(p)*.5+ns(p*2.1+7.)*.3+ns(p*4.3+3.)*.2;}
 vec3 sky(vec3 d){float m=max(d.y,0.),s=max(dot(d,uSun),0.),e=exp(-m*2.0),s2=s*s,s6=s2*s2*s2,t=s6*s6,u=t*t;vec3 c=mix(vec3(.96,1.01,1.05),vec3(.42,.70,1.12),1.-e*e*e*e);c=mix(c,vec3(.09,.28,.74),1.-e);
  return c+vec3(1.,.80,.52)*(.20*s6+.5*u*u*t)*(1.-.4*m);}
-${AIR.lib}vec3 light(vec3 A,vec3 P,vec3 N,float ao,float sh){float l=max(dot(N,uSun),0.);
+${AIR.lib}vec3 light(vec3 A,vec3 P,vec3 N,float ao,float sh){if(!(dot(N,N)<1e3))N=vec3(0.,1.,0.);if(!(abs(ao)<1e3))ao=.5;float l=max(dot(N,uSun),0.);
  vec3 amb=mix(SAND*vec3(.95,.86,.74),SKYC,(N.y*.5+.5)*.86)*(.66+.38*max(dot(N,normalize(vec3(uSun.x,0.,uSun.z))),0.));
- return A*(SUNC*l*sh*mix(1.,ao,.35)+amb*ao*mix(1.40,.56,smoothstep(0.,.35,l*sh)));}   // 그늘은 땅에서 되비친 빛으로 밝힌다
+ return clamp(A*(SUNC*l*sh*mix(1.,ao,.35)+amb*ao*mix(1.40,.56,smoothstep(0.,.35,l*sh))),vec3(0.),vec3(1e3));}   // 그늘은 땅에서 되비친 빛으로 밝힌다
 vec2 mq(vec2 zy){return vec2((zy.x-(${f(mb.z0)}))/${f(mb.z1 - mb.z0)},(zy.y-(${f(mb.y0)}))/${f(mb.y1 - mb.y0)});}
 vec4 relief(vec2 u){return texture2D(tS,u);}
 // 벽돌: x = 줄눈까지의 거리, y = 벽돌마다 다른 값, zw = 벽돌 안의 자리
@@ -310,10 +310,11 @@ function shadows() {
   U.uPass.value = 0; U.uSh.value = shRT.depthTexture; U.uSh2.value = shRT2.depthTexture; U.uHm.value = hmRT.depthTexture; see.forEach(([o, v]) => o.visible = v); shDirty = false;
 }
 
-/* ───────── 화면: HDR → 누적 → 빛번짐, 필름 색조 ───────── */
+/* ───────── 화면: HDR → 누적 → 빛번짐, 필름 색조 ─────────
+   깨진 화소(NaN·Inf)는 누적 혼합을 타고 번져 화면을 검게 굳힌다. 누적에 넣기 전에 둘레 화소로 메우고, 새로 겹치기 시작할 때마다 누적을 비운다 */
 const hdr = new T.WebGLMultisampleRenderTarget(4, 4, { type: T.HalfFloatType, format: T.RGBAFormat, minFilter: T.NearestFilter, magFilter: T.NearestFilter, stencilBuffer: true }); hdr.samples = 4;   // 스텐실을 켜야 깊이가 24비트가 된다
 const acc = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, format: T.RGBAFormat, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, generateMipmaps: true, depthBuffer: false });
-const mixU = { t: { value: hdr.texture }, k: F(1) }, toAcc = pass(new T.ShaderMaterial({ uniforms: mixU, vertexShader: quadV, fragmentShader: 'varying vec2 v;uniform sampler2D t;uniform float k;void main(){gl_FragColor=vec4(min(texture2D(t,v).rgb,vec3(12.)),k);}', transparent: true, depthTest: false, depthWrite: false }), acc);
+const mixU = { t: { value: hdr.texture }, k: F(1) }, toAcc = pass(new T.ShaderMaterial({ uniforms: mixU, vertexShader: quadV, fragmentShader: 'varying vec2 v;uniform sampler2D t;uniform float k;bool bad(vec3 c){return !(c.r+c.g+c.b>=-1.&&c.r+c.g+c.b<1e5)||any(isnan(c))||any(isinf(c));}void main(){vec3 c=texture2D(t,v).rgb;if(bad(c)){c=vec3(0.);float n=0.;for(int i=0;i<8;i++){float a=float(i)*.7854;vec3 q=texelFetch(t,ivec2(gl_FragCoord.xy)+ivec2(round(vec2(cos(a),sin(a))*2.)),0).rgb;if(!bad(q)){c+=q;n++;}}c/=max(n,1.);}gl_FragColor=vec4(min(c,vec3(12.)),k);}', transparent: true, depthTest: false, depthWrite: false }), acc);
 const outU = { t: { value: acc.texture }, uS: { value: new T.Vector2(1, 1) }, uE: F(.62) };
 const out = pass(new T.ShaderMaterial({ uniforms: outU, vertexShader: quadV, depthTest: false, depthWrite: false, fragmentShader: `varying vec2 v;uniform sampler2D t;uniform vec2 uS;uniform float uE;
 vec3 L(vec2 p,float l){vec2 e=exp2(l)/uS*.5;return .25*(textureLod(t,p+e,l).rgb+textureLod(t,p-e,l).rgb+textureLod(t,p+vec2(e.x,-e.y),l).rgb+textureLod(t,p+vec2(-e.x,e.y),l).rgb);}
@@ -333,7 +334,7 @@ const api = {
   probe(k) { if (clouds()) dirty = true; if (k !== key || dirty) { key = k; dirty = false; n = 0; } return n < api.MAX; },
   draw(target = null) {
     if (n < api.MAX) {
-      if (shDirty) shadows(); U.uCam.value.copy(cam.position); U.uFrame.value = n % 32; gl.setRenderTarget(hdr); gl.setClearColor(0, 1); gl.clear(); gl.render(scene, cam); mixU.k.value = 1 / ++n; toAcc();
+      if (shDirty) shadows(); U.uCam.value.copy(cam.position); U.uFrame.value = n % 32; gl.setRenderTarget(hdr); gl.setClearColor(0, 1); gl.clear(); gl.render(scene, cam); if (!n) { gl.setRenderTarget(acc); gl.clear(); } mixU.k.value = 1 / ++n; toAcc();
     }
     out(target);
   },
